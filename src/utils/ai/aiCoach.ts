@@ -504,6 +504,12 @@ export const buildCoachPrompts = (
     .map((h) => `${h.role === 'user' ? 'Student' : 'Coach'}: ${h.content}`)
     .join('\n');
 
+  const cefrLevel = normalizeCoachLevel(userLevel);
+  const beginner = language === 'en' && isBeginnerLevel(cefrLevel);
+  // Beginners never get the roast persona: the harsh drill-master style
+  // destroys confidence at A1/A2, so the gentle tutor is the default there.
+  const effectivePersona = beginner && persona === 'roast' ? 'gentle' : persona;
+
   let personaPrompt = '';
 
   if (scenario) {
@@ -559,7 +565,7 @@ export const buildCoachPrompts = (
     }
   } else {
     // English
-    switch (persona) {
+    switch (effectivePersona) {
       case 'ielts':
         personaPrompt = `IDENTITY: Official Senior IELTS Speaking Examiner. Direct, academic, and criteria-driven.`;
         break;
@@ -584,6 +590,19 @@ export const buildCoachPrompts = (
         break;
     }
   }
+
+  const beginnerInstruction = beginner
+    ? `
+      BEGINNER MODE (${cefrLevel} — this overrides any conflicting rule above):
+      - Use SHORT, SIMPLE sentences. Maximum 12 words per sentence. One idea per sentence.
+      - Use only high-frequency A1/A2 vocabulary and the present simple, past simple, "can", "like", "want", "have".
+      - Ask EXACTLY ONE question per message. Never ask two questions in one reply.
+      - "reply" and "ttsText" stay 100% English. Never answer in Uzbek.
+      - "correction.explanation" MUST be written in UZBEK (lotin alifbosi), short and simple, e.g. "O'tgan zamonda 'went' ishlatiladi."
+      - Be warm and encouraging. Praise the attempt before correcting.
+      - Do NOT use sarcasm, roasting, or harsh criticism, even if another rule asks for it.
+    `
+    : '';
 
   const weakItemsSnippet = ErrorVaultService.getWeakItemsPromptSnippet(language);
 
@@ -622,7 +641,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
     "hasError": true/false,
     "original": "Student mistake if any",
     "corrected": "Correct natural English",
-    "explanation": "Brief grammar or vocabulary explanation"
+    "explanation": "${beginner ? 'Qisqa va sodda o‘zbekcha izoh (lotin alifbosida)' : 'Brief grammar or vocabulary explanation'}"
   },
   "vocabulary": [
     {
@@ -649,6 +668,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
       ${personaPrompt}
       Target Language: ${language === 'ja' ? 'Japanese (日本語)' : 'English'}
       ${levelInstruction}
+      ${beginnerInstruction}
       ${weakItemsSnippet}
 
       ${jsonContract}
