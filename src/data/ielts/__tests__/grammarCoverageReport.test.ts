@@ -75,10 +75,20 @@ describe('T10 — GRAMMAR_COVERAGE.md covers the whole database', () => {
       ['C1', 12],
     ] as const;
 
+    const levelRow = (level: string): string[] | undefined =>
+      report
+        .split('\n')
+        .filter((line) => line.trim().startsWith(`| ${level}`))
+        .map((line) => line.split('|').map((cell) => cell.trim()))
+        .find((cells) => cells[1] === level);
+
     for (const [level, count] of rows) {
       const actual = IELTS_GRAMMAR_DATABASE.filter((t) => t.level === level).length;
       expect(actual).toBe(count);
-      expect(report).toContain(`| ${level} | ${count} |`);
+
+      const cells = levelRow(level);
+      expect(cells, `no coverage row for ${level}`).toBeDefined();
+      expect(cells?.[2]).toBe(String(count));
     }
 
     expect(rows.reduce((sum, [, count]) => sum + count, 0)).toBe(76);
