@@ -187,3 +187,71 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
   id/title nomuvofiqligi, daraja bo'yicha yig'indi, kitob matni yo'qligi).
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   171 fayl / 1507 test pass, 4 skip, exit 0.
+
+---
+
+## T6–T10 dan keyingi tuzatish — kod haqiqiy oqimga ulandi
+
+T6–T10 bajarilgandan keyin tekshiruv bir muammoni ko'rsatdi: **T6 va T7 kodi hech qayerdan
+chaqirilmasdi.** `generateDailyBlockPlan`, `buildGrammarReviewSchedule`, `getDueGrammarReviews`
+butun `src` bo'ylab faqat test fayllarida uchraydi. Ya'ni testlar o'tardi, lekin foydalanuvchi
+60 daqiqalik rejani ham, 1/3/7 kunlik takrorlashni ham ko'rmasdi. T8 ulangan edi
+(`SpeakingCoachPage`), T9 esa faqat migratsiya fayli bilan cheklangan edi.
+
+### T6 — 60 daqiqalik reja sahifada ko'rinadi
+
+- Yangi `src/components/plan/DailyBlockPlanCard.tsx`: `LearningOrchestrator.getUserLearningState()`
+  bilan holat oladi, `AdaptivePlanService.generateDailyBlockPlan()` chaqiradi, 5 blokni
+  (Takrorlash / Grammatika / Mashq / So'z va tinglash / AI suhbat) daqiqalari bilan chiqaradi,
+  jami `allocated / 60` ko'rsatiladi. Har blokda "Boshlash" havolasi — `item.route`.
+- Takrorlash bloki `metadata.isReview` bo'lsa "TAKRORLASH" belgisi bilan ajralib turadi.
+- `src/pages/PersonalPlanPage.tsx:87` da `<DailyBlockPlanCard />` qo'shildi.
+- AI chaqiruvi yo'q: karta AI'siz ham chiziladi (test buni tekshiradi).
+
+### T7 — xato javob jadvalni haqiqatan boshlaydi
+
+- Yangi `src/utils/storage/grammarReviewStorage.ts`: `GrammarReviewStorage.load/save/clear/recordMistake`,
+  kalit `ielts_talk_grammar_review_{userId||'guest'}`, `GRAMMAR_REVIEW_MAX_ENTRIES = 100`.
+  Bir mavzuda qayta xato qilinsa jadval **qaytadan** boshlanadi (ikkita jadval ustma-ust tushmaydi).
+- `src/components/ielts/IeltsGrammarMaster.tsx`: noto'g'ri javob shoxobchasida
+  `GrammarReviewStorage.recordMistake(topicId, user?.id, new Date(), buildGrammarReviewSchedule)`.
+  To'g'ri javob shoxobchasida chaqirilmaydi (test bilan qo'riqlanadi).
+- `DailyBlockPlanCard` jadvalni `GrammarReviewStorage.load(user?.id)` dan o'qib rejaga beradi.
+
+### T9 — anon yozish kodda ham yopildi
+
+- `src/services/ScenarioService.ts`: `effectiveUserId` bo'lmasa insert'gacha `return` — mehmon
+  sessiyasi faqat localStorage'da qoladi (u allaqachon yozilgan).
+- `src/hooks/useSessions.ts`: `speaking_sessions` insert'i `activeUserId` haqiqiy UUID bo'lmasa
+  bajarilmaydi; `speaking_coach_sessions` va lokal saqlash yo'li o'zgarmadi.
+- Migratsiya fayli (`20261203000000_close_anon_speaking_sessions.sql`) o'zgarmadi, bazaga
+  qo'llanmadi.
+
+### Test fixture tuzatishi (majburiy)
+
+- `src/utils/__tests__/speaking_coach_admin_real_data_persistence.test.ts` "User A saqlaydi" deb
+  ataladi, lekin id'lari `'user-a-uuid-1234'` — haqiqiy UUID emas. Eski kod shu sababli
+  **ownersiz** qator yozardi. Fixture'lar haqiqiy v4 UUID'ga o'tkazildi; test endi o'z nomiga mos
+  ishlaydi. Bu testni yumshatish emas: u avval noto'g'ri holatni tasdiqlab turgan edi.
+
+### Yangi testlar
+
+- `src/utils/storage/__tests__/grammarReviewStorage.test.ts` — **12 test**: kalit, bo'sh holat,
+  1/3/7 sanalari, qayta yuklash, foydalanuvchilar ajratilishi, jadvalning qayta boshlanishi,
+  ikki mavzu yonma-yon, 100 ta chegara, buzuq JSON, buzuq yozuvlarni tashlash, rejaga ulanish,
+  `clear` faqat bitta foydalanuvchiga ta'sir qilishi.
+- `src/services/__tests__/beginnerModeWiring.test.ts` — **8 test**: sahifa kartani chizishi,
+  karta `generateDailyBlockPlan` + jadval bilan ishlashi, AI'siz chizilishi, xato javob jadvalni
+  boshlashi, to'g'ri javob boshlamasligi, `ScenarioService` va `useSessions` qo'riqchilari
+  insert'dan oldin turishi, migratsiyada `REVOKE ... FROM anon` va `TO authenticated` borligi.
+
+### Darvozalar (oxirgi holat)
+
+- `npm run build` → exit 0, `✓ built in 2.92s`
+- `npx eslint . --max-warnings 0` → exit 0, chiqish 0 qator
+- `npx vitest run` → exit 0, **173 fayl / 1527 test pass, 4 skip**
+- Bir marta to'liq suite'da 8 fayl 5s timeout bilan yiqildi (`LessonService`,
+  `LearningOrchestrator`, `LearningSignalService`, `Phase19E2ELearningLoop`,
+  `performance_scalability_audit`, `LessonPlayerPage`). Har biri yakka holda o'tadi
+  (`LessonService` + `LearningOrchestrator` → 21 passed); keyingi to'liq run'da hammasi o'tdi.
+  Bu parallel yuklamadagi mavjud flaky, bu o'zgarishlar bilan aloqasi yo'q.

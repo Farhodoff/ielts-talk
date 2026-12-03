@@ -152,7 +152,12 @@ export const useSessions = (awardXP?: (amount: number) => Promise<void>) => {
     const createdAt = session.createdAt || new Date().toISOString();
 
     // 1. Primary insert to speaking_sessions
+    // T9: no owner means no row. The anon surface on this table is being closed,
+    // and the local copy below already keeps the session for a guest.
     try {
+      if (!activeUserId || !isUuid(activeUserId)) {
+        throw new Error('no authenticated owner');
+      }
       const speakingPayload: any = {
         id: sessionId,
         persona_title: personaTitle,

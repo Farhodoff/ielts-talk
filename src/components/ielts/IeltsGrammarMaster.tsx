@@ -23,9 +23,11 @@ import {
 } from '../../hooks/useEnglishGrammarMastery';
 import { toast } from '../../hooks/use-toast';
 import { getOrEnsureLanguageSubject } from '../../utils/subjectResolver';
+import { GrammarReviewStorage } from '../../utils/storage/grammarReviewStorage';
+import { buildGrammarReviewSchedule } from '../../services/AdaptivePlanService';
 
 export const IeltsGrammarMaster: React.FC = () => {
-  const { addFlashcardsBatch, awardXP, subjects, addSubject, addSession } = useStudyData();
+  const { addFlashcardsBatch, awardXP, subjects, addSubject, addSession, user } = useStudyData();
   const { topics: rawTopics } = useGrammarLessons('en');
   const { getItemStatus, setItemStatus, getStatsForLevel } = useEnglishGrammarMastery();
 
@@ -185,6 +187,13 @@ export const IeltsGrammarMaster: React.FC = () => {
     } else {
       setMissedQuestions((prev) => [...prev, currentItem]);
       setItemStatus(currentItem.topic.id, 'hard');
+      // T7: a wrong answer starts the 1/3/7-day review ladder for this topic.
+      GrammarReviewStorage.recordMistake(
+        currentItem.topic.id,
+        user?.id,
+        new Date(),
+        buildGrammarReviewSchedule,
+      );
     }
   };
 

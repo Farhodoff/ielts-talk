@@ -254,6 +254,13 @@ export class ScenarioService {
       }
     }
 
+    // T9: the anon surface on speaking_sessions is being closed, so a guest
+    // session stays local instead of being written without an owner. The
+    // localStorage copy above already holds it.
+    if (!effectiveUserId) {
+      return;
+    }
+
     try {
       const payload: any = {
         language: (result as any).language || 'en',
