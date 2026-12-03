@@ -3,6 +3,7 @@ import { DailyStudyPlan, DailyPlanItem } from '../types/dailyPlan';
 import { CurriculumLessonResolver } from './CurriculumLessonResolver';
 import { IELTS_GRAMMAR_DATABASE, IeltsGrammarTopic } from '../data/ielts/ielts_grammar_data';
 import { mapIeltsBandToCefr } from '../utils/curriculum/ieltsLevelCalibrator';
+import { addCalendarDays } from '../utils/srs';
 
 /**
  * The fixed 60-minute daily study block (TASKS.md T6).
@@ -67,6 +68,62 @@ export const pickNextMurphyTopic = (
   if (ordered.length === 0) return null;
   const done = new Set(completedTopicIds);
   return ordered.find((topic) => !done.has(topic.id)) || ordered[0];
+};
+
+/**
+ * TASKS.md T7 — a grammar topic answered wrong comes back on day 1, 3 and 7.
+ * The ladder is fixed on purpose: it is a review schedule, not SM-2.
+ */
+export const GRAMMAR_REVIEW_OFFSETS_DAYS = [1, 3, 7] as const;
+
+export interface GrammarReviewEntry {
+  topicId: string;
+  /** Calendar date (YYYY-MM-DD) the mistake was recorded. */
+  failedOn: string;
+  /** Calendar dates (YYYY-MM-DD) this topic must reappear in the daily plan. */
+  reviewDates: string[];
+}
+
+/** Today as a plain calendar date, so comparisons never drift with the clock. */
+export const toCalendarDate = (date: string | Date = new Date()): string => {
+  if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(date)) {
+    return date.substring(0, 10);
+  }
+  const d = date instanceof Date ? date : new Date(date);
+  if (isNaN(d.getTime())) throw new RangeError('Invalid time value');
+  const year = d.getUTCFullYear();
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Builds the 1/3/7-day review ladder for a grammar topic the learner got wrong.
+ */
+export const buildGrammarReviewSchedule = (
+  topicId: string,
+  failedOn: string | Date = new Date(),
+): GrammarReviewEntry => {
+  const failedDate = toCalendarDate(failedOn);
+  return {
+    topicId,
+    failedOn: failedDate,
+    reviewDates: GRAMMAR_REVIEW_OFFSETS_DAYS.map(
+      (offset) => addCalendarDays(failedDate, offset).dueDate,
+    ),
+  };
+};
+
+/**
+ * Which grammar topics are due for review on `today`.
+ * A topic is due when today matches one of its 1/3/7-day review dates.
+ */
+export const getDueGrammarReviews = (
+  entries: GrammarReviewEntry[],
+  today: string | Date = new Date(),
+): GrammarReviewEntry[] => {
+  const todayDate = toCalendarDate(today);
+  return entries.filter((entry) => entry.reviewDates.includes(todayDate));
 };
 
 export const AdaptivePlanService = {
@@ -323,6 +380,10 @@ export const AdaptivePlanService = {
     options?: {
       completedGrammarTopicIds?: string[];
       grammarDatabase?: IeltsGrammarTopic[];
+      /** T7: grammar mistakes whose 1/3/7-day review has come due. */
+      dueGrammarReviews?: GrammarReviewEntry[];
+      /** The day the plan is generated for. Defaults to today. */
+      today?: string | Date;
     },
   ): DailyStudyPlan {
     const isJa = state.primaryLanguage === 'ja';
@@ -354,11 +415,20 @@ export const AdaptivePlanService = {
     });
 
     // --- 2. Grammar: 20 minutes, exactly one Murphy unit ------------------
-    const grammarTopic = pickNextMurphyTopic(
-      level,
-      options?.completedGrammarTopicIds || [],
-      options?.grammarDatabase,
-    );
+    // T7: a topic the learner got wrong returns on day 1, 3 and 7 and takes
+    // precedence over the next new unit for that day.
+    const database = options?.grammarDatabase || IELTS_GRAMMAR_DATABASE;
+    const dueReviews = options?.dueGrammarReviews?.length
+      ? getDueGrammarReviews(options.dueGrammarReviews, options.today ?? new Date())
+      : [];
+    const dueReviewTopic =
+      dueReviews.length > 0
+        ? database.find((topic) => topic.id === dueReviews[0].topicId) || null
+        : null;
+
+    const grammarTopic =
+      dueReviewTopic ||
+      pickNextMurphyTopic(level, options?.completedGrammarTopicIds || [], database);
     items.push({
       id: 'block-grammar',
       type: 'lesson',
@@ -369,13 +439,17 @@ export const AdaptivePlanService = {
         : isJa
           ? 'Grammatika: navbatdagi Murphy unit'
           : 'Grammar: next Murphy unit',
-      reason: grammarTopic
+      reason: dueReviewTopic
         ? isJa
-          ? `Murphy ${getMurphyUnitNumber(grammarTopic.id)}-unit — ${level} darajangiz uchun navbatdagi mavzu.`
-          : `Murphy unit ${getMurphyUnitNumber(grammarTopic.id)} — the next topic for your ${level} level.`
-        : isJa
-          ? 'Murphy unit tartibida navbatdagi grammatika mavzusi.'
-          : 'The next grammar topic in Murphy unit order.',
+          ? "Takrorlash: bu mavzuda xato qilgansiz — 1/3/7 kunlik jadval bo'yicha qaytdi."
+          : 'Review: you got this topic wrong, so it is back on the 1/3/7-day schedule.'
+        : grammarTopic
+          ? isJa
+            ? `Murphy ${getMurphyUnitNumber(grammarTopic.id)}-unit — ${level} darajangiz uchun navbatdagi mavzu.`
+            : `Murphy unit ${getMurphyUnitNumber(grammarTopic.id)} — the next topic for your ${level} level.`
+          : isJa
+            ? 'Murphy unit tartibida navbatdagi grammatika mavzusi.'
+            : 'The next grammar topic in Murphy unit order.',
       estimatedMinutes: DAILY_BLOCK_MINUTES.grammar,
       priority: 95,
       route: grammarTopic ? `/ielts?tab=grammar&topic=${grammarTopic.id}` : '/ielts?tab=grammar',
@@ -386,6 +460,8 @@ export const AdaptivePlanService = {
         grammarTopicId: grammarTopic?.id ?? null,
         murphyUnit: grammarTopic ? getMurphyUnitNumber(grammarTopic.id) : null,
         quizCount: grammarTopic?.quizQuestions?.length ?? 0,
+        isReview: Boolean(dueReviewTopic),
+        reviewFailedOn: dueReviewTopic ? dueReviews[0].failedOn : null,
       },
     });
 

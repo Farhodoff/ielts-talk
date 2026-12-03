@@ -77,3 +77,24 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   166 fayl / 1446 test pass, 4 skip, exit 0.
 - Commit: `851f7ca fix(coach): scope the weak-items snippet to the signed-in user`.
+
+## 2-bosqich: kunlik o'rganish
+
+### T6 — [x] 60 daqiqalik kunlik reja
+
+- Yangi servis yozilmadi. `AdaptivePlanService` (mavjud) ga `generateDailyBlockPlan()` qo'shildi.
+  U `LearningOrchestrator` ning `UserLearningState` shaklini va `CurriculumLessonResolver` ni
+  ishlatadi. `generateDailyPlan()` hech qayerdan chaqirilmasdi (faqat testlarda) — yangi metod
+  shu servisning ichida.
+- Tarkib: `DAILY_BLOCK_MINUTES` = review 10 + grammar 20 + practice 15 + vocabListening 10 +
+  aiConversation 5 = **60** (`DAILY_BLOCK_TOTAL_MINUTES`).
+- Grammatika: `pickNextMurphyTopic()` `IELTS_GRAMMAR_DATABASE` dan **Murphy unit raqami bo'yicha
+  tartiblangan** mavzuni oladi (`getMurphyUnitNumber`, `getMurphyOrderedTopics`), CEFR darajaga
+  filtrlaydi va tugatilgan mavzularni o'tkazib yuboradi. Kuniga **bitta** mavzu.
+- Amaliyot bloki: eng zaif ko'nikma (`masteryProfile.topWeaknesses[0]`) yoki navbatdagi dars.
+- AI ishlamasa ham reja chiqadi: metodda hech qanday AI/network chaqiruvi yo'q, deterministik.
+- Test: `src/services/__tests__/DailyBlockPlan.test.ts` — 15 test (jami 60 daqiqa, 10/20/15/10/5
+  taqsimoti, bitta Murphy mavzusi, tartib, determinizm, AI'siz ishlashi, unit tartibi, keyingi unit).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  167 fayl / 1461 test pass, 4 skip, exit 0.
+- Commit: `0efde16 feat(plan): 60-minute daily block on the existing plan services`.
