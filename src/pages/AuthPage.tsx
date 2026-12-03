@@ -1,5 +1,5 @@
 import { ensurePasswordRecoverySession } from '../services/PasswordRecoveryService';
-import { isPasswordRecoveryLocation, getPasswordRecoveryRedirect } from '../utils/passwordRecovery';
+import { isPasswordRecoveryLocation } from '../utils/passwordRecovery';
 import { Loader2, Lock, Mail, User, Eye, EyeOff, ArrowLeft, Sparkles } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
