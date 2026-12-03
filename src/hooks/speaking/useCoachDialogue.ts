@@ -191,6 +191,7 @@ export const useCoachDialogue = ({
           },
           abortController.signal,
           userLevel,
+          user?.id,
         );
         endStreamPlayback();
       } catch (streamErr: any) {
@@ -207,7 +208,7 @@ export const useCoachDialogue = ({
           updatedHistory.map((h) => ({ role: h.role, content: h.content })),
           languageRef.current,
           personaRef.current,
-          undefined,
+          user?.id,
           activeScenarioRef.current,
           userLevel,
         );

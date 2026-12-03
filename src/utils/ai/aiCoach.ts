@@ -497,6 +497,7 @@ export const buildCoachPrompts = (
   persona: string = 'roast',
   scenario?: ConversationScenario | null,
   userLevel: string = 'A1',
+  userId?: string | null,
 ): { systemPrompt: string; userPrompt: string } => {
   // Keep last 6 messages to optimize token usage & ensure fast responses
   const recentHistory = history.slice(-6);
@@ -604,7 +605,10 @@ export const buildCoachPrompts = (
     `
     : '';
 
-  const weakItemsSnippet = ErrorVaultService.getWeakItemsPromptSnippet(language);
+  // Always pass an explicit owner key. Without it ErrorVaultService falls back to
+  // whatever user happens to sit in `ielts_talk_user_cache`, which can leak
+  // another account's mistakes into this learner's prompt.
+  const weakItemsSnippet = ErrorVaultService.getWeakItemsPromptSnippet(language, userId || 'guest');
 
   const jsonContract =
     language === 'ja'
@@ -708,7 +712,7 @@ export const converseWithCoachStructured = async (
   history: { role: 'user' | 'assistant'; content: string }[],
   language: 'en' | 'ja' = 'en',
   persona: string = 'roast',
-  _userKey?: string,
+  userKey?: string,
   scenario?: ConversationScenario | null,
   userLevel: string = 'A1',
 ): Promise<CoachStructuredResponse> => {
@@ -719,6 +723,7 @@ export const converseWithCoachStructured = async (
     persona,
     scenario,
     userLevel,
+    userKey,
   );
 
   const dsResult = await callSelectedAIProvider(userPrompt, systemPrompt, true);

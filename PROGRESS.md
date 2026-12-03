@@ -43,3 +43,20 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   164 fayl / 1429 test pass, 4 skip, exit 0.
 - Commit: `b03b477 feat(coach): pass the learner's CEFR level into the AI tutor prompt`.
+
+### T4 — [x] A1/A2 uchun tutor uslubi
+
+- `buildCoachPrompts` da `beginner = language === 'en' && isBeginnerLevel(cefrLevel)`.
+  A1/A2 da `persona === 'roast'` → `effectivePersona = 'gentle'` (Sarah, kind ESL tutor).
+  B2 da `roast` o'z holida qoladi.
+- `BEGINNER MODE` bloki qo'shildi: jumla maksimum 12 so'z, faqat A1/A2 lug'ati va
+  present/past simple, **bitta xabarda bitta savol**, reply/ttsText 100% inglizcha,
+  `correction.explanation` **o'zbekcha** (lotin), maqtov + yumshoq tuzatish, roast taqiqlangan.
+- Ingliz JSON kontraktida `explanation` maydoni beginner uchun o'zbekcha izoh talab qiladi.
+- Yapon tili rejimi tegilmadi: `beginner` faqat `language === 'en'` da true, JLPT matni
+  va yapon personalari (`鬼先生`, `ケン先生`) o'zgarishsiz.
+- Test: `src/utils/ai/__tests__/coachBeginnerStyle.test.ts` — 12 test (A1/A2/B1/B2 personasi,
+  BEGINNER MODE bloki, bitta savol, o'zbekcha izoh, yapon rejimi o'zgarmasligi).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  165 fayl / 1441 test pass, 4 skip, exit 0.
+- Commit: `d5031b6 feat(coach): gentle beginner tutor style for A1/A2`.
