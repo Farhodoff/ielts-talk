@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ShieldAlert, X } from 'lucide-react';
 import { extractSpeechAudioText } from '../utils/ai';
+import { normalizeCoachLevel } from '../utils/ai/aiCoach';
+import { LearningProgressionService } from '../services/LearningProgressionService';
 import { useStudyData } from '../context/IeltsTalkContext';
 import { isAdminEmail, isSuperAdmin } from '../utils/admin';
 import { useSEO } from '../hooks/useSEO';
@@ -146,6 +148,12 @@ const SpeakingCoachPage: React.FC = () => {
   };
 
   const [persona, setPersona] = useState<CoachPersona>('ielts');
+
+  // Learner's current CEFR level, resolved from the profile / diagnostic track.
+  // Unknown or unparsable levels fall back to A1 (never B2).
+  const userLevel = normalizeCoachLevel(
+    LearningProgressionService.getCurrentLevel(user?.id || 'guest', 'en'),
+  );
   const [targetBand, setTargetBand] = useState<'5.0' | '6.0' | '7.0' | '7.5' | '8.0' | '9.0'>(
     '7.5',
   );
@@ -307,6 +315,7 @@ const SpeakingCoachPage: React.FC = () => {
     transcriptBufferRef,
     setError,
     user,
+    userLevel,
   });
 
   // Session Manager Hook
@@ -576,7 +585,7 @@ const SpeakingCoachPage: React.FC = () => {
               audioVolume={audioVolume}
               transcript={currentTranscript}
               errors={liveErrors}
-              activeCefrLevel="B2"
+              activeCefrLevel={userLevel}
               activeJlptLevel={language === 'ja' ? 'N3' : undefined}
               onBargeIn={handleBargeIn}
               onToggleRecording={toggleMic}

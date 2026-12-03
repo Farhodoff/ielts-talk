@@ -449,13 +449,54 @@ export const parseCoachResponse = (
   };
 };
 
+export type CoachCefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
+/**
+ * Normalizes whatever the profile / diagnostic layer stored into a CEFR level.
+ *
+ * Sources in this codebase are inconsistent: `LearningTrackStorage` keeps CEFR
+ * codes but the diagnostic flow writes IELTS band strings ("5.5", "7.0 – 8.0")
+ * into the same slot. Anything that cannot be resolved falls back to A1, which
+ * is the safe beginner default — never B2.
+ */
+export const normalizeCoachLevel = (rawLevel?: string | null): CoachCefrLevel => {
+  const value = String(rawLevel ?? '')
+    .trim()
+    .toUpperCase();
+  if (!value) return 'A1';
+
+  const direct = value.match(/\b([ABC][12])\b/);
+  if (direct) return direct[1] as CoachCefrLevel;
+
+  if (value.includes('ZERO') || value === '0') return 'A1';
+
+  // IELTS band string, e.g. "5.5", "BAND 6", "7.0 – 8.0" (first number wins).
+  const bandMatch = value.match(/\d+(?:\.\d+)?/);
+  if (bandMatch) {
+    const band = parseFloat(bandMatch[0]);
+    if (Number.isFinite(band)) {
+      if (band < 4.0) return 'A1';
+      if (band <= 5.0) return 'A2';
+      if (band <= 6.0) return 'B1';
+      if (band <= 7.5) return 'B2';
+      if (band <= 8.5) return 'C1';
+      return 'C2';
+    }
+  }
+
+  return 'A1';
+};
+
+/** True for the beginner tiers that get the gentle, scaffolding-heavy tutor style. */
+export const isBeginnerLevel = (level: CoachCefrLevel): boolean => level === 'A1' || level === 'A2';
+
 export const buildCoachPrompts = (
   message: string,
   history: { role: 'user' | 'assistant'; content: string }[],
   language: 'en' | 'ja' = 'en',
   persona: string = 'roast',
   scenario?: ConversationScenario | null,
-  userLevel: string = 'B2',
+  userLevel: string = 'A1',
 ): { systemPrompt: string; userPrompt: string } => {
   // Keep last 6 messages to optimize token usage & ensure fast responses
   const recentHistory = history.slice(-6);
@@ -649,6 +690,7 @@ export const converseWithCoachStructured = async (
   persona: string = 'roast',
   _userKey?: string,
   scenario?: ConversationScenario | null,
+  userLevel: string = 'A1',
 ): Promise<CoachStructuredResponse> => {
   const { systemPrompt, userPrompt } = buildCoachPrompts(
     message,
@@ -656,6 +698,7 @@ export const converseWithCoachStructured = async (
     language,
     persona,
     scenario,
+    userLevel,
   );
 
   const dsResult = await callSelectedAIProvider(userPrompt, systemPrompt, true);
@@ -674,6 +717,7 @@ export const converseWithCoach = async (
   persona: string = 'roast',
   userKey?: string,
   scenario?: ConversationScenario | null,
+  userLevel: string = 'A1',
 ): Promise<string> => {
   const structured = await converseWithCoachStructured(
     message,
@@ -682,6 +726,7 @@ export const converseWithCoach = async (
     persona,
     userKey,
     scenario,
+    userLevel,
   );
   return structured.reply || structured.rawText || '';
 };

@@ -38,6 +38,8 @@ interface UseCoachDialogueOptions {
   transcriptBufferRef: React.MutableRefObject<string>;
   setError: (err: string | null) => void;
   user: { id: string } | null;
+  /** Resolved CEFR level of the learner; drives the tutor's difficulty. */
+  userLevel?: string;
 }
 
 export const useCoachDialogue = ({
@@ -62,6 +64,7 @@ export const useCoachDialogue = ({
   transcriptBufferRef,
   setError,
   user,
+  userLevel = 'A1',
 }: UseCoachDialogueOptions) => {
   const [isThinking, setIsThinking] = useState(false);
   const [liveErrors, setLiveErrors] = useState<ErrorTag[]>([]);
@@ -187,6 +190,7 @@ export const useCoachDialogue = ({
             enqueueStreamSentence(sentence);
           },
           abortController.signal,
+          userLevel,
         );
         endStreamPlayback();
       } catch (streamErr: any) {
@@ -205,6 +209,7 @@ export const useCoachDialogue = ({
           personaRef.current,
           undefined,
           activeScenarioRef.current,
+          userLevel,
         );
       }
 

@@ -31,8 +31,8 @@ export const RealtimeVoiceOverlay: React.FC<RealtimeVoiceOverlayProps> = React.m
     isAiSpeaking,
     transcript,
     errors,
-    activeCefrLevel: _activeCefrLevel,
-    activeJlptLevel: _activeJlptLevel,
+    activeCefrLevel,
+    activeJlptLevel,
     audioVolume = 0,
     onToggleRecording: _onToggleRecording,
     onCommitNow,
@@ -126,6 +126,15 @@ export const RealtimeVoiceOverlay: React.FC<RealtimeVoiceOverlayProps> = React.m
 
           {/* Right: Level Badges, Hands-Free Toggle & Barge-in */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Active target level the tutor is adapting to */}
+            {(isJa ? activeJlptLevel : activeCefrLevel) && (
+              <span
+                className="rounded-lg border border-border bg-muted px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-muted-foreground sm:text-[11px]"
+                title={isJa ? 'JLPT maqsad darajasi' : 'CEFR maqsad darajasi'}
+              >
+                {isJa ? activeJlptLevel : activeCefrLevel}
+              </span>
+            )}
             {/* Barge-in Stop Button if AI is speaking */}
             {isAiSpeaking && onBargeIn && (
               <button
