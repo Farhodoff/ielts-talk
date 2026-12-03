@@ -115,3 +115,50 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   168 fayl / 1475 test pass, 4 skip, exit 0.
 - Commit: `1f735ad feat(plan): bring failed grammar topics back on day 1, 3 and 7`.
+
+### T8 — [x] Suhbat tarixi sahifa yangilanganda yo'qolmaydi
+
+- Yangi modul: `src/utils/storage/coachHistoryStorage.ts` (mavjud `safeLocalStorage`
+  ustida — quota xatosiga chidamli, hech qachon throw qilmaydi).
+- Kalit: `ielts_talk_coach_history_{userId||'guest'}_{lang}` — **foydalanuvchi bo'yicha
+  alohida** (va til bo'yicha ham). `COACH_HISTORY_MAX_MESSAGES = 50`; `trimCoachHistory()`
+  oxirgi 50 xabarni qoldiradi va buzuq yozuvlarni tashlaydi.
+- `SpeakingCoachPage.tsx`: `useState` boshlang'ich qiymati endi `CoachHistoryStorage.load(user?.id, 'en')`
+  dan tiklanadi; `useEffect` har o'zgarishda `save()` qiladi.
+- Buzuq JSON, mavjud bo'lmagan localStorage — barchasi bo'sh suhbatga tushadi, sahifa buzilmaydi.
+- Test: `src/utils/storage/__tests__/coachHistoryStorage.test.ts` — 12 test (saqlash/tiklash,
+  50 xabar chegarasi, foydalanuvchi va til bo'yicha ajratish, guest bucket, buzuq payload,
+  noto'g'ri yozuvlarni tashlash, clear, storage yo'qligi, correction/translation round-trip).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  169 fayl / 1487 test pass, 4 skip, exit 0.
+- Commit: `5ec74fb feat(speaking): persist coach conversation across page refresh`.
+
+### T9 — [x] `speaking_sessions` uchun anonim SELECT/INSERT yopiladi (faqat migratsiya fayli)
+
+- **Kod tekshiruvi (avval talab qilingan):** anonim yozish ishlatiladimi?
+  - `src/services/ScenarioService.ts:saveSessionResult()` — user topilmasa `payload.user_id`
+    **qo'shilmaydi** va insert baribir bajariladi → bu anon INSERT.
+  - `src/hooks/useSessions.ts:addCoachSession()` — xuddi shunday, `user_id` faqat haqiqiy UUID
+    bo'lsa qo'shiladi.
+  - Ikkala joyda ham insert `try/catch` ichida; xato yutiladi va sessiya localStorage'da qoladi
+    (`ScenarioService` `history.slice(0,50)` bilan saqlaydi). Ya'ni **hech qanday ishlaydigan
+    yo'l anon yozishga bog'liq emas** — yopilsa, foydalanuvchi hech narsa yo'qotmaydi.
+- **Mavjud teshik:** `20260812_speaking_sessions_and_scenarios.sql` `USING (true)` /
+  `WITH CHECK (true)` bilan "Public read/insert/update" yaratgan;
+  `20260907000000_fix_admin_sessions_rls_and_rpc.sql` read policyni `TO authenticated, anon`
+  qilib qayta yaratgan va `GRANT SELECT ... TO anon` bergan. `20260912000000_...` read qismini
+  yopgan, lekin anon INSERT va anon grantlar qolgan.
+- **Yozilgan fayl:** `supabase/migrations/20261203000000_close_anon_speaking_sessions.sql`
+  - RLS yoqiladi; tarixda ishlatilgan **barcha** permissiv policylar `DROP POLICY IF EXISTS`
+    bilan o'chiriladi (idempotent).
+  - Faqat `TO authenticated` policylar: SELECT/INSERT/UPDATE/DELETE, `auth.uid() = user_id`,
+    admin uchun `public.is_admin()` ko'rish huquqi.
+  - `REVOKE ALL ... FROM anon` va `FROM PUBLIC`; `GRANT ... TO authenticated` va `service_role`.
+  - Fayl oxirida tekshirish uchun `pg_policy` / `role_table_grants` so'rovlari izohda.
+- **Bazaga qo'llanmadi** (topshiriq qoidasi). `supabase db push` / `migration up` ishlatilmadi.
+- Test: `src/services/__tests__/speakingSessionsAnonPolicy.test.ts` — 11 test (fayl mavjudligi,
+  `TO anon` yo'qligi, `USING (true)` yo'qligi, REVOKE'lar, legacy policylarning drop'i,
+  authenticated policylar, admin ko'rish huquqi, idempotentlik, kodning anon insertga
+  bog'liq emasligi).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  170 fayl / 1498 test pass, 4 skip, exit 0.
