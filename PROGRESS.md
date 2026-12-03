@@ -60,3 +60,20 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   165 fayl / 1441 test pass, 4 skip, exit 0.
 - Commit: `d5031b6 feat(coach): gentle beginner tutor style for A1/A2`.
+
+### T5 — [x] getWeakItemsPromptSnippet ga to'g'ri userId
+
+- Muammo: `buildCoachPrompts` `getWeakItemsPromptSnippet(language)` ni userIdsiz chaqirardi.
+  `ErrorVaultService.getStorageKey()` userId bo'lmasa `ielts_talk_user_cache` dagi
+  foydalanuvchiga tushadi → boshqa akkaunt xatolari promptga tushishi mumkin edi.
+  `converseWithCoachStructured` esa `_userKey` ni umuman ishlatmasdi.
+- `buildCoachPrompts(..., userId)` qo'shildi va snippet doim aniq egalik kaliti bilan
+  chaqiriladi (`userId || 'guest'`).
+- `converseWithCoachStructured` `userKey` ni uzatadi; `streamCoachDialogue` va
+  `useCoachDialogue` `user.id` ni beradi.
+- Test: `src/utils/ai/__tests__/coachWeakItemsIsolation.test.ts` — 5 test. User A ning
+  xatosi B ning promptiga tushmasligi, eski `ielts_talk_user_cache` orqali sizib chiqmasligi,
+  guest promptida login qilgan foydalanuvchi xatosi yo'qligi, til bo'yicha filtrlash.
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  166 fayl / 1446 test pass, 4 skip, exit 0.
+- Commit: `851f7ca fix(coach): scope the weak-items snippet to the signed-in user`.

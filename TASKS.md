@@ -14,21 +14,21 @@
 
 ## 1-bosqich: asosni tuzatish
 
-- [ ] T1. Commit qilinmagan o'zgarishlarni saqlash: `work/beginner-mode` branch och.
+- [x] T1. Commit qilinmagan o'zgarishlarni saqlash: `work/beginner-mode` branch och.
       `.perch/` ni .gitignore ga qo'sh. Fayllarda maxfiy kalit yo'qligini tekshirib commit qil.
       Tayyor: `git status` toza. (Build bu paytda yiqilishi normal.)
-- [ ] T2. AuthPage.tsx dagi ishlatilmagan importni tuzat. Avval parol tiklashda bu funksiya
+- [x] T2. AuthPage.tsx dagi ishlatilmagan importni tuzat. Avval parol tiklashda bu funksiya
       kerak bo'lib, chaqirilmay qolganmi, tekshir.
       Tayyor: build, lint, test o'tadi.
-- [ ] T3. Foydalanuvchi darajasini AI tutorga uzat (profil/diagnostika -> SpeakingCoachPage ->
+- [x] T3. Foydalanuvchi darajasini AI tutorga uzat (profil/diagnostika -> SpeakingCoachPage ->
       converseWithCoachStructured -> buildCoachPrompts). Hardcoded B2 qolmasin,
       daraja noma'lum bo'lsa A1.
       Tayyor: A1 uchun promptda "USER LEVEL: A1" borligini tekshiruvchi test o'tadi.
-- [ ] T4. A1/A2 uchun tutor uslubi: standart persona "gentle" ("roast" emas), inglizcha gaplar
+- [x] T4. A1/A2 uchun tutor uslubi: standart persona "gentle" ("roast" emas), inglizcha gaplar
       qisqa va sodda, `correction.explanation` o'zbek tilida, bitta xabarda bitta savol.
       `reply` va `ttsText` inglizcha qoladi. Yapon tili rejimi o'zgarmasin.
       Tayyor: A1 va B2 promptlari uchun testlar o'tadi.
-- [ ] T5. getWeakItemsPromptSnippet ga to'g'ri userId uzat.
+- [x] T5. getWeakItemsPromptSnippet ga to'g'ri userId uzat.
       Tayyor: boshqa foydalanuvchi xatolari promptga tushmasligini tekshiruvchi test o'tadi.
 
 ## 2-bosqich: kunlik o'rganish
