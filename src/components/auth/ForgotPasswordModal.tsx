@@ -32,7 +32,19 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
       setSuccess(true);
       setEmail('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Emailni yuborishda xatolik yuz berdi');
+      const msg = err instanceof Error ? err.message : 'Emailni yuborishda xatolik yuz berdi';
+      const lower = msg.toLowerCase();
+      if (
+        lower.includes('rate limit') ||
+        lower.includes('over_email_send_rate_limit') ||
+        lower.includes('security purposes')
+      ) {
+        setError("Xavfsizlik chegarasi: juda ko'p urinish bo'ldi. Iltimos, 1-2 daqiqa kuting.");
+      } else if (lower.includes('user not found') || lower.includes('user_not_found')) {
+        setError('Bu email manziliga tegishli hisob topilmadi.');
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -80,9 +92,13 @@ export default function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordM
             <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
               Email yuborildi!
             </h3>
-            <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">
-              Emailingizni tekshiring va parolni tiklash havolasiga bosing
+            <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">
+              Emailingizni tekshiring va parolni tiklash havolasiga bosing.
             </p>
+            <div className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-left text-xs text-amber-700 dark:text-amber-300">
+              ⚠️ <strong>Eslatma:</strong> Agar xat asosiy pochtada ko‘rinmasa,{' '}
+              <strong>Spam (Keraksiz xatlar)</strong> papkasini ham albatta tekshiring.
+            </div>
             <Button onClick={handleClose} className="w-full">
               Yopish
             </Button>

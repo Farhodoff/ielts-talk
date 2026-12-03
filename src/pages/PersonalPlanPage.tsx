@@ -1,3 +1,4 @@
+import { LearningCoachCard } from '../components/plan/LearningCoachCard';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
@@ -82,6 +83,7 @@ export const PersonalPlanPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl max-w-full space-y-6 overflow-x-hidden p-3.5 duration-200 animate-in fade-in sm:space-y-8 sm:p-4 md:p-8">
+      <LearningCoachCard />
       {!activeGoal ? (
         <PlanGoalWizard
           isUz={isUz}

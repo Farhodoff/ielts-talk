@@ -271,9 +271,9 @@ export default async function handler(req, res) {
     );
   }
 
-  // --- Degraded fallback: direct DeepSeek with the server key ---------------
+  // --- Degraded fallback: direct DeepSeek or Gemini with server keys -------
   const rawServerKey = process.env.DEEPSEEK_API_KEY;
-  if (rawServerKey && rawServerKey.trim().length > 10) {
+  if (rawServerKey && rawServerKey.trim().startsWith('sk-') && rawServerKey.trim().length > 10) {
     try {
       const cleanKey = rawServerKey
         .trim()
@@ -293,13 +293,89 @@ export default async function handler(req, res) {
         return await pipeEventStream(directRes, res);
       }
 
-      const directData = await directRes.json().catch(() => ({}));
-      return res.status(directRes.status).json(directData);
+      if (directRes.ok) {
+        const directData = await directRes.json().catch(() => ({}));
+        return res.status(directRes.status).json(directData);
+      }
     } catch (directApiErr) {
       console.error(
         '[api/deepseek] Direct DeepSeek API fallback error:',
         directApiErr?.message || directApiErr,
       );
+    }
+  }
+
+  // --- Gemini fallback (Google AI Studio Key) -----------------------------
+  const geminiKey = (
+    process.env.GEMINI_API_KEY ||
+    (rawServerKey && !rawServerKey.startsWith('sk-') ? rawServerKey : '')
+  )
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/^Bearer\s+/i, '');
+
+  if (geminiKey && geminiKey.length > 15) {
+    try {
+      const systemMsg = payload.messages.find((m) => m.role === 'system')?.content || '';
+      const userMessages = payload.messages.filter((m) => m.role !== 'system');
+
+      const contents = userMessages.map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content || '' }],
+      }));
+
+      const geminiBody = {
+        contents: contents.length > 0 ? contents : [{ role: 'user', parts: [{ text: 'Hello' }] }],
+        generationConfig: {
+          temperature: payload.temperature ?? 0.7,
+          maxOutputTokens: Math.max(350, (payload.max_tokens || 800) * 2),
+          thinkingConfig: { thinkingBudget: 0 },
+        },
+      };
+
+      if (systemMsg) {
+        geminiBody.systemInstruction = {
+          parts: [{ text: systemMsg }],
+        };
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+      const geminiRes = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(geminiBody),
+      });
+
+      if (geminiRes.ok) {
+        const data = await geminiRes.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        return res.status(200).json({
+          id: `chatcmpl-gemini-${Date.now()}`,
+          object: 'chat.completion',
+          created: Math.floor(Date.now() / 1000),
+          model: 'gemini-2.5-flash',
+          choices: [
+            {
+              index: 0,
+              message: {
+                role: 'assistant',
+                content: text,
+              },
+              finish_reason: 'stop',
+            },
+          ],
+          usage: {
+            prompt_tokens: data?.usageMetadata?.promptTokenCount || 0,
+            completion_tokens: data?.usageMetadata?.candidatesTokenCount || 0,
+            total_tokens: data?.usageMetadata?.totalTokenCount || 0,
+          },
+        });
+      } else {
+        const errText = await geminiRes.text();
+        console.error('[api/deepseek] Gemini fallback error:', geminiRes.status, errText);
+      }
+    } catch (geminiErr) {
+      console.error('[api/deepseek] Gemini fallback execution error:', geminiErr?.message || geminiErr);
     }
   }
 

@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { LessonService } from '../../services/LessonService';
+import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LessonPlayerPage } from '../LessonPlayerPage';
@@ -28,6 +29,9 @@ vi.mock('../../utils/audioTts', () => ({
 }));
 
 describe('LessonPlayerPage', () => {
+  beforeAll(async () => {
+    await LessonService.loadLessonById('en-b2-u1-l1');
+  });
   beforeEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
@@ -106,8 +110,19 @@ describe('LessonPlayerPage', () => {
     // Advance to step 3
     fireEvent.click(screen.getByRole('button', { name: /Davom etish/i }));
 
-    // Finish lesson
-    fireEvent.click(screen.getByRole('button', { name: /Yakunlash 🎉/i }));
+    // The footer must not bypass the actual test.
+    expect(screen.getByRole('button', { name: /Yakunlash 🎉/i })).toBeDisabled();
+    const questions = LessonService.getLessonById('en-b2-u1-l1')!.steps[2].testData!.questions;
+    for (const [index, question] of questions.entries()) {
+      fireEvent.click(
+        screen.getByText(question.options[question.correctAnswerIndex], { exact: true }),
+      );
+      fireEvent.click(
+        screen.getByRole('button', {
+          name: index === questions.length - 1 ? /^Yakunlash$/ : /Keyingisi/,
+        }),
+      );
+    }
 
     await waitFor(
       () => {

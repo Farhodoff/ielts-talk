@@ -55,6 +55,44 @@ function getTaskTypeIcon(type) {
   }
 }
 
+async function generateAiDailyTip(userName, goalName, pendingCount, dueCardsCount, streak) {
+  const geminiKey = (
+    process.env.GEMINI_API_KEY ||
+    process.env.DEEPSEEK_API_KEY ||
+    ''
+  )
+    .trim()
+    .replace(/^Bearer\s+/i, '');
+  if (!geminiKey || geminiKey.length < 15) return null;
+
+  try {
+    const prompt = `You are a supportive IELTS & English coach. In 1-2 sharp, motivating sentences in Uzbek (Latin script), give ${userName} a personalized study tip for today. Context: Target: ${goalName}, Pending tasks: ${pendingCount}, Due flashcards: ${dueCardsCount}, Current streak: ${streak} days. Output plain text only, no quotes, no markdown formatting. Keep under 35 words.`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          maxOutputTokens: 100,
+          temperature: 0.7,
+          thinkingConfig: { thinkingBudget: 0 },
+        },
+      }),
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      return text || null;
+    }
+  } catch (e) {
+    console.warn('[notify-daily] AI daily tip generation error:', e?.message);
+  }
+  return null;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
@@ -248,12 +286,26 @@ export default async function handler(req, res) {
       let messageText = '';
       let replyMarkup = null;
 
+      // Generate personalized AI coach tip (token-optimized)
+      const aiTip = await generateAiDailyTip(
+        userName,
+        goalName,
+        pendingItems.length,
+        dueCardsCount,
+        streak,
+      );
+      const aiSection = aiTip
+        ? `\n\n💡 <b>AI Murabbiy maslahati:</b>\n<i>«${escapeHTML(aiTip)}»</i>`
+        : '';
+
       if (isMorning) {
         // --- MORNING STUDY PLAN NOTIFICATION ---
-        const taskLines = pendingItems.map((t, i) => {
-          const icon = getTaskTypeIcon(t.type);
-          return `  <b>${i + 1}.</b> ${icon} ${escapeHTML(t.title)} <i>(~${t.duration} daq)</i>`;
-        }).join('\n');
+        const taskLines = pendingItems
+          .map((t, i) => {
+            const icon = getTaskTypeIcon(t.type);
+            return `  <b>${i + 1}.</b> ${icon} ${escapeHTML(t.title)} <i>(~${t.duration} daq)</i>`;
+          })
+          .join('\n');
 
         let srsStatus = '';
         if (dueCardsCount > 0) {
@@ -262,13 +314,17 @@ export default async function handler(req, res) {
 
         let speakingStatus = `\n🎙️ <b>Speaking Coach:</b> Bugungi 10 daqiqalik jonli muloqot mashqi kutilmoqda.`;
 
-        messageText = `🌅 <b>Xayrli tong, ${userName}! Bugungi dars rejangiz:</b>\n\n` +
+        messageText =
+          `🌅 <b>Xayrli tong, ${userName}! Bugungi dars rejangiz:</b>\n\n` +
           `🎯 <b>Maqsad:</b> ${escapeHTML(goalName)} <i>(${weekNum}-hafta)</i>\n` +
           `📅 <b>Bugungi kun:</b> ${dayNameUz}, ${tashkentDate}\n` +
           (totalMinutes > 0 ? `⏱️ <b>Rejalashtirilgan vaqt:</b> ~${totalMinutes} daqiqa\n\n` : '\n') +
-          (pendingItems.length > 0 ? `📋 <b>Bugun bajarilishi kerak bo'lgan vazifalar (${pendingItems.length} ta):</b>\n${taskLines}\n` : `🎉 Bugun uchun rejalashtirilgan barcha vazifalar bajarilgan!\n`) +
+          (pendingItems.length > 0
+            ? `📋 <b>Bugun bajarilishi kerak bo'lgan vazifalar (${pendingItems.length} ta):</b>\n${taskLines}\n`
+            : `🎉 Bugun uchun rejalashtirilgan barcha vazifalar bajarilgan!\n`) +
           srsStatus +
           speakingStatus +
+          aiSection +
           `\n\n🔥 <i>Joriy o'quv seriyangiz: <b>${streak} kun</b>! Bugun ham faollikni saqlang!</i> 💪`;
 
         replyMarkup = {
@@ -305,6 +361,7 @@ export default async function handler(req, res) {
           `📊 <b>Bugungi natija:</b> <b>${completedCount}/${totalCount}</b> vazifa bajarildi (${progressPct}%)\n` +
           habitStatus +
           flashcardStatus +
+          aiSection +
           `\n` +
           remainingSection;
 

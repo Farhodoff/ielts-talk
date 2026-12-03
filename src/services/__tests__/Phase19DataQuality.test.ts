@@ -19,7 +19,7 @@ describe('Phase 19 - Real Content Data Quality Audit', () => {
       for (const step of lesson.steps) {
         expect(step.id).toBeTruthy();
         expect(step.title).toBeTruthy();
-        expect(['learn', 'practice', 'test']).toContain(step.type);
+        expect(['learn', 'practice', 'test', 'listen', 'speak']).toContain(step.type);
 
         if (step.type === 'learn') {
           expect(step.learnData).toBeDefined();
@@ -43,6 +43,14 @@ describe('Phase 19 - Real Content Data Quality Audit', () => {
               expect(ex.correctAnswer).toBeLessThan(opts.length);
             }
           }
+        } else if (step.type === 'listen') {
+          expect(step.listenData?.audioText).toBeTruthy();
+          expect(step.listenData?.translation).toBeTruthy();
+          expect(step.listenData?.exercises.length).toBeGreaterThan(0);
+        } else if (step.type === 'speak') {
+          expect(step.speakingData?.objective).toBeTruthy();
+          expect(step.speakingData?.questions.length).toBeGreaterThan(0);
+          expect(step.speakingData?.ieltsQuestion).toBeTruthy();
         } else if (step.type === 'test') {
           expect(step.testData).toBeDefined();
           expect(step.testData?.instructions).toBeTruthy();

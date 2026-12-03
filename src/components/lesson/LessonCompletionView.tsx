@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Trophy, Zap, ArrowRight, Home, Sparkles, Layers, AlertCircle } from 'lucide-react';
 import { Lesson } from '../../types/lesson';
 import { LessonService } from '../../services/LessonService';
+import { AIGuidanceCard } from '../common/AIGuidanceCard';
 
 interface LessonCompletionViewProps {
   lesson: Lesson;
@@ -119,6 +120,16 @@ export const LessonCompletionView: React.FC<LessonCompletionViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* AI Coach Adaptive Guidance */}
+      <AIGuidanceCard
+        lessonTitle={lesson.title}
+        level={lesson.level || 'A1'}
+        percentage={scoreData?.percentage ?? 100}
+        mistakesCount={mistakesCount}
+        newCardsCount={newCardsCount}
+        onActionClick={handleContinue}
+      />
 
       {/* Action Buttons */}
       <div className="space-y-2.5 pt-1 sm:space-y-3 sm:pt-2">

@@ -92,3 +92,6 @@ supabase/.temp/
 src/data/decks/backups/
 scripts/live_session.json
 node_modules
+
+# Perch local workspace config
+.perch/

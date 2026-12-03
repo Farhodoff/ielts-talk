@@ -1,6 +1,6 @@
 export type SupportedLanguage = 'en' | 'ja';
 
-export type LessonStepType = 'learn' | 'practice' | 'test' | 'listen';
+export type LessonStepType = 'learn' | 'practice' | 'test' | 'listen' | 'speak';
 
 export interface ListenContent {
   title: string;
@@ -60,6 +60,21 @@ export interface TestQuestion {
   explanation: string;
 }
 
+export interface SpeakingContent {
+  objective: string;
+  phrases: string[];
+  questions: {
+    id: string;
+    prompt: string;
+    translation: string;
+    sampleAnswer: string;
+    sampleTranslation: string;
+  }[];
+  ieltsQuestion: string;
+  ieltsSample: string;
+  ieltsSampleTranslation: string;
+}
+
 export interface LessonStep {
   id: string;
   title: string;
@@ -76,6 +91,7 @@ export interface LessonStep {
     questions: TestQuestion[];
   };
   listenData?: ListenContent;
+  speakingData?: SpeakingContent;
 }
 
 export interface Lesson {

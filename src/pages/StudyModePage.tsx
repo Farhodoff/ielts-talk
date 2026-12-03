@@ -1,3 +1,4 @@
+import { getLessonFlashcards } from '../utils/lessonFlashcards';
 import { ArrowLeft, CheckCircle2, Copy, Loader2, Volume2, Trash2, Edit3, X } from 'lucide-react';
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -138,6 +139,7 @@ const StudyModePage: React.FC = () => {
   const [editBack, setEditBack] = useState('');
 
   const [allAvailableCards, setAllAvailableCards] = useState<StudyCard[]>([]);
+  const [includeScheduled, setIncludeScheduled] = useState(false);
   const [batchLimit, setBatchLimit] = useState<'10' | '25' | '50' | 'all'>('25');
 
   const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
@@ -193,7 +195,7 @@ const StudyModePage: React.FC = () => {
     loadCurriculumLessonById(lessonId)
       .then((lesson) => {
         if (cancelled) return;
-        const vocabulary = lesson?.steps.flatMap((step) => step.learnData?.vocabulary ?? []) ?? [];
+        const vocabulary = lesson ? getLessonFlashcards(lesson) : [];
         const now = new Date().toISOString();
         const cards: StudyCard[] = vocabulary
           .filter((item) => item.term.trim() && item.meaning.trim())
@@ -294,11 +296,11 @@ const StudyModePage: React.FC = () => {
       if (subjectId) {
         const subjectCards = pool.filter((c: Flashcard) => c.subjectId === subjectId);
         const due = subjectCards.filter((c: Flashcard) => new Date(c.nextReviewDate) <= new Date());
-        targetSet = due.length > 0 ? due : subjectCards;
+        targetSet = includeScheduled || due.length === 0 ? subjectCards : due;
       } else {
         // Global study mode across all decks / subjects (with language filter if active)
         const due = pool.filter((c: Flashcard) => new Date(c.nextReviewDate) <= new Date());
-        targetSet = due.length > 0 ? due : pool;
+        targetSet = includeScheduled || due.length === 0 ? pool : due;
       }
       setAllAvailableCards(targetSet);
       const limitNum = batchLimit === 'all' ? targetSet.length : parseInt(batchLimit, 10);
@@ -314,6 +316,7 @@ const StudyModePage: React.FC = () => {
     isQueueInitialized,
     loading,
     batchLimit,
+    includeScheduled,
     langFilter,
     subjects,
     matchedPresetDeck,
@@ -770,10 +773,40 @@ const StudyModePage: React.FC = () => {
             </button>
           </div>
 
+          {!lessonId && !matchedPresetDeck && (
+            <button
+              type="button"
+              className="rounded-xl border border-border px-3 py-2 text-xs font-semibold"
+              onClick={() => {
+                setIncludeScheduled((value) => !value);
+                setIsQueueInitialized(false);
+                setCurrentCardIndex(0);
+                setIsFlipped(false);
+                setIsFinished(false);
+              }}
+            >
+              {includeScheduled
+                ? 'Muddati kelgan kartalarga qaytish'
+                : 'Barcha kartalarni mashq qilish'}
+            </button>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {lessonId
+              ? 'Darsdagi kartalar'
+              : includeScheduled
+                ? 'Barcha kartalar'
+                : 'Tanlangan kartalar'}
+            {' · '}
+            {allAvailableCards.length} ta.
+            {!lessonId &&
+              !matchedPresetDeck &&
+              !includeScheduled &&
+              ' Takrorlash muddati kelgan kartalar birinchi tanlanadi.'}
+          </p>
           {/* Configurable Batch Size Selector */}
           <div className="flex items-center gap-1 rounded-xl border border-border bg-muted/70 p-1">
             <span className="hidden px-1.5 text-[10px] font-bold text-muted-foreground sm:inline">
-              Hajm:
+              Ko‘pi bilan:
             </span>
             {(['10', '25', '50', 'all'] as const).map((option) => (
               <button

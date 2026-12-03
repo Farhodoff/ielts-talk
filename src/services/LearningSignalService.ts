@@ -1,3 +1,4 @@
+import { getLessonFlashcards } from '../utils/lessonFlashcards';
 import type {
   LearningSignal,
   VocabularySignal,
@@ -185,6 +186,13 @@ export const LearningSignalService = {
 
       try {
         localStorage.setItem(key, JSON.stringify(updated));
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent('learning-signals-updated', {
+              detail: { userId },
+            }),
+          );
+        }
       } catch (e) {
         console.error('[LearningSignalService] Failed to save signals to localStorage:', e);
       }
@@ -241,12 +249,7 @@ export const LearningSignalService = {
     const emittedSignals: LearningSignal[] = [];
 
     // 1. Extract vocabulary from all "learn" steps in this lesson
-    const allVocab: VocabItem[] = [];
-    lesson.steps.forEach((step) => {
-      if (step.type === 'learn' && step.learnData?.vocabulary) {
-        allVocab.push(...step.learnData.vocabulary);
-      }
-    });
+    const allVocab = getLessonFlashcards(lesson);
 
     // 2. Fetch existing cards to perform duplicate protection check
     let existingCards: Flashcard[] = [];

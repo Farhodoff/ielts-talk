@@ -128,20 +128,14 @@ export async function loadCurriculumLessonById(id: string): Promise<Lesson | und
     return loadedLessonsById.get(id);
   }
 
-  // 2. Check legacy sample lessons
-  const legacySample = SAMPLE_LESSONS.find((l) => l.id === id);
-  if (legacySample) {
-    return legacySample;
-  }
-
-  // 3. Extract level and load chunk
-  const level = extractLevelFromLessonId(id);
-  if (level) {
-    await loadCurriculumLevel(level);
+  // Registered lessons always win over old samples with the same ID.
+  if (getCurriculumLessonMetaById(id)) {
+    const level = extractLevelFromLessonId(id);
+    if (level) await loadCurriculumLevel(level);
     return loadedLessonsById.get(id);
   }
 
-  return undefined;
+  return SAMPLE_LESSONS.find((lesson) => lesson.id === id);
 }
 
 /**
@@ -152,6 +146,7 @@ export function getCurriculumLessonById(id: string): Lesson | undefined {
   if (loadedLessonsById.has(id)) {
     return loadedLessonsById.get(id);
   }
+  if (getCurriculumLessonMetaById(id)) return undefined;
   return SAMPLE_LESSONS.find((l) => l.id === id);
 }
 

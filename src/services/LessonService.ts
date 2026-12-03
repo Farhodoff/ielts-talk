@@ -1,5 +1,4 @@
 import { Lesson, UserLessonProgress, SupportedLanguage } from '../types/lesson';
-import { SAMPLE_LESSONS } from '../data/curriculum/sampleCurriculum';
 import {
   getCurriculumLessonById,
   getCurriculumLessonsByLanguage,
@@ -9,6 +8,15 @@ import { supabase } from '../lib/supabase';
 import { toDeterministicUUID } from '../utils/uuid';
 
 const PROGRESS_STORAGE_PREFIX = 'ielts_talk_lesson_progress_';
+
+/** New steps remain reachable when a course grows after progress was saved. */
+export function getResumeStepIndex(lesson: Lesson, progress: UserLessonProgress): number {
+  const lastIndex = Math.max(0, lesson.steps.length - 1);
+  const completed = new Set(progress.completedStepIds ?? []);
+  const firstIncomplete = lesson.steps.findIndex((step) => !completed.has(step.id));
+  if (completed.size > 0 && firstIncomplete >= 0) return firstIncomplete;
+  return Math.max(0, Math.min(progress.currentStepIndex || 0, lastIndex));
+}
 
 function normalizeQuizScore(quizScore: { score: number; total: number; percentage?: number }) {
   const total =
@@ -29,9 +37,7 @@ export const LessonService = {
    * Retrieve a lesson by ID synchronously (checks in-memory cache and legacy sample lessons).
    */
   getLessonById(lessonId: string): Lesson | null {
-    return (
-      getCurriculumLessonById(lessonId) || SAMPLE_LESSONS.find((l) => l.id === lessonId) || null
-    );
+    return getCurriculumLessonById(lessonId) || null;
   },
 
   /**

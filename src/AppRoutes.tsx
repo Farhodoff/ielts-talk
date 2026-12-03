@@ -34,6 +34,7 @@ const PricingPage = lazyWithRetry(() =>
 const ExamsManager = lazyWithRetry(() => import('./pages/admin/ExamsManager'));
 const QuestionEditor = lazyWithRetry(() => import('./pages/admin/QuestionEditor'));
 const ExamTake = lazyWithRetry(() => import('./pages/exams/ExamTake'));
+const AuthPage = lazyWithRetry(() => import('./pages/AuthPage'));
 const DeveloperApiPage = lazyWithRetry(() => import('./pages/DeveloperApiPage'));
 const LessonPlayerPage = lazyWithRetry(() => import('./pages/LessonPlayerPage'));
 const RoadmapPage = lazyWithRetry(() => import('./pages/RoadmapPage'));
@@ -151,6 +152,8 @@ export default function AppRoutes() {
           }
         />
         <Route path="exams/:id" element={<ExamTake />} />
+        <Route path="reset-password" element={<AuthPage recovery />} />
+        <Route path="auth/reset-password" element={<AuthPage recovery />} />
         <Route path="auth" element={<Navigate to="/ielts" replace />} />
         <Route path="login" element={<Navigate to="/ielts" replace />} />
         <Route path="register" element={<Navigate to="/ielts" replace />} />

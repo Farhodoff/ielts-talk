@@ -1,9 +1,10 @@
+import { SpeakingStepView } from '../components/lesson/SpeakingStepView';
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { LearningOrchestrator } from '../services/LearningOrchestrator';
 import { Award, BookOpen, BrainCircuit, AlertCircle, ChevronRight, X } from 'lucide-react';
 import { useStudyData } from '../context/IeltsTalkContext';
-import { LessonService } from '../services/LessonService';
+import { getResumeStepIndex, LessonService } from '../services/LessonService';
 import { extractLevelFromLessonId } from '../data/curriculum/curriculumLessons';
 import { LearningSignalService } from '../services/LearningSignalService';
 import { Lesson, LessonStep, UserLessonProgress } from '../types/lesson';
@@ -47,6 +48,12 @@ export const LessonPlayerPage: React.FC = () => {
     }
 
     let isMounted = true;
+    setLoading(true);
+    setLesson(null);
+    setCurrentStepIdx(0);
+    setIsLessonCompleted(false);
+    setQuizResult(undefined);
+    setSessionErrors([]);
 
     // 1. Check synchronous cache first (e.g. legacy sample or already loaded level)
     const cachedLesson = LessonService.getLessonById(lessonId);
@@ -65,9 +72,7 @@ export const LessonPlayerPage: React.FC = () => {
           setIsLessonCompleted(true);
           setQuizResult(savedProgress.quizScore);
         } else if (savedProgress.currentStepIndex !== undefined) {
-          setCurrentStepIdx(
-            Math.min(savedProgress.currentStepIndex, cachedLesson.steps.length - 1),
-          );
+          setCurrentStepIdx(getResumeStepIndex(cachedLesson, savedProgress));
         }
       }
       setLoading(false);
@@ -99,9 +104,7 @@ export const LessonPlayerPage: React.FC = () => {
             setIsLessonCompleted(true);
             setQuizResult(savedProgress.quizScore);
           } else if (savedProgress.currentStepIndex !== undefined) {
-            setCurrentStepIdx(
-              Math.min(savedProgress.currentStepIndex, loadedLesson.steps.length - 1),
-            );
+            setCurrentStepIdx(getResumeStepIndex(loadedLesson, savedProgress));
           }
         }
       }
@@ -148,7 +151,7 @@ export const LessonPlayerPage: React.FC = () => {
   };
 
   const handleNextStep = async () => {
-    if (!lesson) return;
+    if (!lesson || currentStep?.type === 'test') return;
 
     if (currentStepIdx < totalSteps - 1) {
       const nextIdx = currentStepIdx + 1;
@@ -411,6 +414,7 @@ export const LessonPlayerPage: React.FC = () => {
 
             {currentStep.type === 'practice' && currentStep.practiceData && (
               <PracticeStepView
+                key={currentStep.id}
                 instructions={currentStep.practiceData.instructions}
                 exercises={currentStep.practiceData.exercises}
                 onIncorrectAnswer={handlePracticeIncorrectAnswer}
@@ -419,13 +423,25 @@ export const LessonPlayerPage: React.FC = () => {
 
             {currentStep.type === 'listen' && currentStep.listenData && (
               <ListenStepView
+                key={currentStep.id}
                 content={currentStep.listenData}
                 onIncorrectAnswer={handlePracticeIncorrectAnswer}
               />
             )}
 
+            {currentStep.type === 'speak' && currentStep.speakingData && (
+              <SpeakingStepView
+                key={(user?.id || 'guest') + ':' + lesson.id + ':' + currentStep.id}
+                content={currentStep.speakingData}
+                lessonId={lesson.id}
+                userId={user?.id || 'guest'}
+                level={lesson.level}
+              />
+            )}
+
             {currentStep.type === 'test' && currentStep.testData && (
               <TestStepView
+                key={currentStep.id}
                 instructions={currentStep.testData.instructions}
                 questions={currentStep.testData.questions}
                 passingScorePercentage={currentStep.testData.passingScorePercentage}
@@ -450,7 +466,8 @@ export const LessonPlayerPage: React.FC = () => {
 
             <button
               onClick={handleNextStep}
-              className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-xs font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:opacity-90 active:scale-95 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm"
+              disabled={currentStep?.type === 'test'}
+              className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-xs font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm"
             >
               <span>{currentStepIdx === totalSteps - 1 ? 'Yakunlash 🎉' : 'Davom etish'}</span>
               <ChevronRight size={16} />

@@ -34,8 +34,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 1,
     title: 'Am / Is / Are',
     description: 'Darak va inkor gaplar',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -48,8 +48,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 2,
     title: 'Am / Is / Are Questions',
     description: 'Savol va qisqa javoblar',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -62,8 +62,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 3,
     title: 'Present Continuous',
     description: 'Hozir bo‘layotgan ish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -76,8 +76,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 4,
     title: 'Present Continuous Questions',
     description: 'Hozirgi ish haqida savol',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -91,9 +91,9 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Present Simple: Action Verbs (Daily Life)',
     description:
       "Kundalik harakat fe'llari (work, live, study, speak) va 3-shaxs birlikdagi -s/-es qoidasi.",
-    estimatedDurationMinutes: 15,
+    estimatedDurationMinutes: 30,
     icon: '⚡',
-    stepCount: 3,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -107,9 +107,9 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: "Present Simple Negatives (Don't / Doesn't)",
     description:
       "Inkor gaplar: don't va doesn't yordamchi fe'llari orqali xatolarsiz inkor qurish.",
-    estimatedDurationMinutes: 15,
+    estimatedDurationMinutes: 30,
     icon: '⛔',
-    stepCount: 3,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -123,9 +123,9 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Present Simple Questions (Do / Does & Wh-)',
     description:
       "Umumiy va maxsus so'roq gaplar: Do/Does, qisqa javoblar hamda Where, What, When savol so'zlari.",
-    estimatedDurationMinutes: 15,
+    estimatedDurationMinutes: 30,
     icon: '❓',
-    stepCount: 3,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -139,9 +139,9 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Present Simple vs Present Continuous',
     description:
       "Doimiy odatlar (Present Simple) va ayni damdagi harakatlar (Present Continuous) farqi, holat fe'llari (Stative Verbs).",
-    estimatedDurationMinutes: 14,
+    estimatedDurationMinutes: 30,
     icon: '⚖️',
-    stepCount: 3,
+    stepCount: 5,
     skill: 'vocabulary',
   },
   {
@@ -154,8 +154,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 9,
     title: 'Have / Have Got',
     description: 'Egalikni aytish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -168,8 +168,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 10,
     title: 'Was / Were',
     description: 'O‘tgan holat yoki joyni aytish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -182,8 +182,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 11,
     title: 'Past Simple',
     description: 'O‘tmishda tugagan ishni aytish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -196,8 +196,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 12,
     title: 'Past Simple Questions and Negatives',
     description: 'O‘tgan ish haqida savol va inkor',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -210,8 +210,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 13,
     title: 'Past Continuous',
     description: 'O‘tmishda davom etayotgan ishni aytish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -224,8 +224,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 14,
     title: 'Past Simple vs Past Continuous',
     description: 'Davom etayotgan va tugagan ishni farqlash',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -238,8 +238,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 15,
     title: 'Present Perfect',
     description: 'Hozir natijasi bor ish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -252,8 +252,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 16,
     title: 'Just, Already and Yet',
     description: 'Yaqinda yoki kutilgan ish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -266,8 +266,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 17,
     title: 'Have You Ever…?',
     description: 'Hayotiy tajriba',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -280,8 +280,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 18,
     title: 'How Long Have You…?',
     description: 'Hozirgacha davom etgan holat',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -294,8 +294,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 19,
     title: 'For, Since and Ago',
     description: 'Davomiylik, boshlanish va o‘tgan vaqt',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -308,8 +308,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 20,
     title: 'Present Perfect vs Past Simple',
     description: 'Hozirga bog‘liq natija va tugagan vaqt',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -322,8 +322,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 21,
     title: 'Present and Past Passive',
     description: 'Majhul nisbatning hozirgi va o‘tgan shakli',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -336,8 +336,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 22,
     title: 'Continuous and Perfect Passive',
     description: 'Davom etayotgan yoki yakunlangan ishning majhul shakli',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -350,8 +350,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 23,
     title: 'Be, Have and Do',
     description: 'Yordamchi fe’llarni farqlash',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -364,8 +364,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 24,
     title: 'Regular and Irregular Verbs',
     description: 'V2 va V3 shakllarini farqlash',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -378,8 +378,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 25,
     title: 'Used To',
     description: 'O‘tmishdagi odat va holat',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -392,8 +392,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 26,
     title: 'Present Continuous for Future Arrangements',
     description: 'Oldindan kelishilgan reja',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -406,8 +406,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 27,
     title: 'Be Going To',
     description: 'Niyat va belgiga asoslangan taxmin',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -420,8 +420,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 28,
     title: 'Will and Shall for Decisions and Offers',
     description: 'Tezkor qaror, yordam va taklif',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -434,8 +434,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 29,
     title: 'Will and Shall for Predictions',
     description: 'Kelajak haqida fikr va taxmin',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -448,8 +448,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 30,
     title: 'Might',
     description: 'Noaniq ehtimol',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -462,8 +462,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 31,
     title: 'Can and Could',
     description: 'Hozirgi va o‘tmishdagi qobiliyat',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -476,8 +476,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 32,
     title: 'Must, Mustn’t and Needn’t',
     description: 'Majburiyat, taqiq va zarurat yo‘qligi',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -490,8 +490,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 33,
     title: 'Should',
     description: 'Maslahat berish',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -504,8 +504,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 34,
     title: 'Have To',
     description: 'Qoidaga yoki vaziyatga ko‘ra majburiyat',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -518,8 +518,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 35,
     title: 'Would You Like…? and I’d Like…',
     description: 'Muloyim taklif va istak',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -532,8 +532,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 36,
     title: 'There Is and There Are',
     description: 'Birlik uchun there is, ko‘plik uchun there are ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -547,8 +547,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'There in Other Tenses',
     description:
       'O‘tgan zamonda there was/were, kelajakda there will be, hozirga bog‘liq natijada there has/have been ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -561,8 +561,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 38,
     title: 'It as Subject',
     description: 'Vaqt, ob-havo va masofa haqida gapirganda it gap egasi bo‘lib keladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -576,8 +576,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Short Auxiliary Responses',
     description:
       'Takrorni oldini olish uchun qisqa javobda asosiy fe’l o‘rnida yordamchi fe’l qolishi mumkin.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -591,8 +591,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Echo Questions',
     description:
       'Hayron bo‘lganda yoki aniqlik kiritganda tegishli yordamchi fe’lni egadan oldin qo‘yib qisqa savol beriladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -606,8 +606,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Too, Either, So and Neither',
     description:
       'Darak gapga qo‘shilish uchun too yoki so, inkorga qo‘shilish uchun either yoki neither ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -621,8 +621,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Negative Forms',
     description:
       'Be, have va modal fe’llardan keyin not keladi. Present Simple va Past Simple inkorida don’t, doesn’t yoki didn’t ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -635,8 +635,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 43,
     title: 'Question Word Order',
     description: 'Savolda odatda yordamchi fe’l egadan oldin keladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -650,8 +650,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Subject and Object Questions',
     description:
       'Who egani so‘rasa do ishlatilmaydi. To‘ldiruvchini so‘rasa odatiy savol tartibi qo‘llanadi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -665,8 +665,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Questions with Prepositions',
     description:
       'Suhbatda predlog ko‘pincha savol oxirida keladi. What is it like? biror narsaning qandayligini so‘raydi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -680,8 +680,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'What, Which and How',
     description:
       'What ochiq savol beradi, which ma’lum variantlardan tanlatadi, how usul yoki darajani so‘raydi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -694,8 +694,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 47,
     title: 'How Long Does It Take?',
     description: 'How long does it take to…? biror ishga qancha vaqt ketishini so‘raydi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -709,8 +709,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Indirect Questions',
     description:
       'Bilvosita savolda ega fe’ldan oldin keladi. Ha yoki yo‘q savoli uchun if ishlatilishi mumkin.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -724,8 +724,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Reported Speech',
     description:
       'Say dan keyin odamni aytish shart emas. Tell dan keyin xabar kimga aytilgani ko‘rsatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -739,8 +739,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Base Forms and -ing',
     description:
       'Modal fe’ldan keyin asosiy shakl, davomli zamonda be dan keyin -ing shakli keladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -753,8 +753,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 51,
     title: 'To and -ing after Verbs',
     description: 'Want dan keyin to + fe’l, enjoy dan keyin -ing shakli ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -767,8 +767,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 52,
     title: 'Want and Tell with an Object',
     description: 'Want yoki tell dan keyin odam, undan keyin to + fe’l kelishi mumkin.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -781,8 +781,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 53,
     title: 'To Express Purpose',
     description: 'To + fe’l biror ish nima maqsadda qilinganini bildiradi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -796,8 +796,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Go Patterns',
     description:
       'Manzil uchun go to, faoliyat uchun go + -ing, sayr kabi iborada go for ishlatiladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -811,8 +811,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Get',
     description:
       'Get ot bilan olish yoki yetib borish, sifat bilan holat o‘zgarishini anglatishi mumkin.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -826,8 +826,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Do and Make',
     description:
       'Do ko‘pincha ish va vazifa bilan, make biror narsani tayyorlash yoki yaratish bilan keladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -841,8 +841,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Have in Everyday Expressions',
     description:
       'Have egalikdan tashqari ovqatlanish, dam olish va boshqa kundalik harakatlar bilan ham keladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -856,8 +856,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     title: 'Subject and Object Pronouns',
     description:
       'I, he, they ega bo‘ladi. Me, him, them fe’l yoki predlogdan keyin to‘ldiruvchi bo‘ladi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -870,8 +870,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 59,
     title: 'Possessive Adjectives',
     description: 'My, your, his, her, its, our va their otdan oldin kelib egalikni bildiradi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {
@@ -884,8 +884,8 @@ export const CURRICULUM_MANIFEST: LessonManifestItem[] = [
     lessonNumber: 60,
     title: 'Possessive Pronouns',
     description: 'Mine, yours, his, hers, ours va theirs otni takrorlamasdan egalikni bildiradi.',
-    estimatedDurationMinutes: 15,
-    stepCount: 3,
+    estimatedDurationMinutes: 30,
+    stepCount: 5,
     skill: 'grammar',
   },
   {

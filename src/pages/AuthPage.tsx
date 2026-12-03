@@ -1,5 +1,5 @@
 import { ensurePasswordRecoverySession } from '../services/PasswordRecoveryService';
-import { isPasswordRecoveryLocation } from '../utils/passwordRecovery';
+import { isPasswordRecoveryLocation, getPasswordRecoveryRedirect } from '../utils/passwordRecovery';
 import { Loader2, Lock, Mail, User, Eye, EyeOff, ArrowLeft, Sparkles } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
@@ -26,8 +26,15 @@ const formatAuthError = (err: unknown): string => {
   if (lower.includes('password should be at least') || lower.includes('password is too short')) {
     return "Parol kamida 6 ta belgidan iborat bo'lishi kerak.";
   }
-  if (lower.includes('rate limit') || lower.includes('over_email_send_rate_limit')) {
-    return "Xavfsizlik chegarasi: juda ko'p urinish bo'ldi. Biroz kuting yoki Mehmon sifatida kiring.";
+  if (
+    lower.includes('rate limit') ||
+    lower.includes('over_email_send_rate_limit') ||
+    lower.includes('security purposes')
+  ) {
+    return "Xavfsizlik chegarasi: juda ko'p urinish bo'ldi. Iltimos, biroz kuting (soatiga 3 tagacha limit mavjud).";
+  }
+  if (lower.includes('user not found') || lower.includes('user_not_found')) {
+    return 'Bu email manziliga tegishli hisob topilmadi. Iltimos, emailni tekshirib qayta kiriting.';
   }
   if (lower.includes('network') || lower.includes('failed to fetch')) {
     return 'Internet ulanishida uzilish yuz berdi. Iltimos, tarmoq aloqangizni tekshiring.';
@@ -70,6 +77,7 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
   const [recoveryReady, setRecoveryReady] = useState(false);
   const [recoveryProblem, setRecoveryProblem] = useState('');
   const [recoveryAttempt, setRecoveryAttempt] = useState(0);
+
   useEffect(() => {
     if (!isResetPassword) return;
     let active = true;
@@ -358,23 +366,41 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
 
             {/* Form */}
             {isResetPassword && !recoveryReady && (
-              <div className="space-y-3 rounded-xl border border-border p-3" role="status">
-                <p className="text-sm">{recoveryProblem || 'Tiklash havolasi tekshirilmoqda…'}</p>
+              <div
+                className="space-y-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4"
+                role="status"
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="text-lg">ℹ️</span>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-foreground">
+                      {recoveryProblem || 'Tiklash havolasi tekshirilmoqda…'}
+                    </p>
+                    {recoveryProblem && recoveryProblem.toLowerCase().includes('topilmadi') && (
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        Parolni yangilash uchun avval emailingizga tiklash havolasini yuborishingiz
+                        va xatdagi havola orqali kirishingiz kerak.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
                 {recoveryProblem && (
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <button
                       type="button"
-                      className="font-semibold text-primary underline"
+                      className="cursor-pointer rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-all hover:bg-secondary"
                       onClick={() => setRecoveryAttempt((attempt) => attempt + 1)}
                     >
                       Qayta tekshirish
                     </button>
                     <button
                       type="button"
-                      className="font-semibold text-primary underline"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
                       onClick={() => setShowForgotPassword(true)}
                     >
-                      Yangi tiklash havolasini olish
+                      <Mail size={14} />
+                      <span>Yangi tiklash havolasini olish</span>
                     </button>
                   </div>
                 )}
@@ -465,7 +491,7 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
                 </div>
               </div>
 
-              {/* Confirm password for registration and recovery. */}
+              {/* Confirm password for registration and recovery */}
               {(!isLogin || isResetPassword) && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
@@ -577,7 +603,24 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
             </form>
 
             {/* Bottom Switch Link */}
-            {!isResetPassword && (
+            {isResetPassword ? (
+              <div className="mt-8 flex items-center justify-center gap-2 text-xs sm:text-sm">
+                <span className="h-[1px] w-6 bg-border sm:w-10" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsResetPassword(false);
+                    setIsLogin(true);
+                    setError('');
+                    navigate('/login', { replace: true });
+                  }}
+                  className="cursor-pointer font-bold text-primary transition-colors hover:underline"
+                >
+                  Kirish sahifasiga qaytish
+                </button>
+                <span className="h-[1px] w-6 bg-border sm:w-10" />
+              </div>
+            ) : (
               <div className="mt-8 flex items-center justify-center gap-2 text-xs sm:text-sm">
                 <span className="h-[1px] w-6 bg-border sm:w-10" />
                 <span className="text-muted-foreground">

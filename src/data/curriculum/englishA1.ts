@@ -1,6 +1,7 @@
+import { applyFirstFiveSpeaking } from './firstFiveSpeaking';
 import { Lesson } from '../../types/lesson';
 
-export const ENGLISH_A1_LESSONS: Lesson[] = [
+const A1_LESSONS: Lesson[] = [
   {
     id: 'en-a1-u1-l1',
     courseId: 'english-a1',
@@ -23,6 +24,30 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           explanation:
             'I bilan am, he/she/it bilan is, you/we/they bilan are ishlatiladi. Inkor uchun not qo‘shiladi.',
           vocabulary: [
+            {
+              term: 'happy',
+              meaning: 'xursand',
+              exampleSentence: 'I am happy today.',
+              exampleTranslation: 'Men bugun xursandman.',
+            },
+            {
+              term: 'at home',
+              meaning: 'uyda',
+              exampleSentence: 'He is at home.',
+              exampleTranslation: 'U uyda.',
+            },
+            {
+              term: 'from Uzbekistan',
+              meaning: 'O‘zbekistondan',
+              exampleSentence: 'We are from Uzbekistan.',
+              exampleTranslation: 'Biz O‘zbekistondanmiz.',
+            },
+            {
+              term: 'friends',
+              meaning: 'do‘stlar',
+              exampleSentence: 'They are friends.',
+              exampleTranslation: 'Ular do‘stlar.',
+            },
             {
               term: 'Hello!',
               meaning: 'Salom!',
@@ -137,6 +162,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Am / Is / Are Questions',
           explanation: 'Savolda am, is yoki are egadan oldin keladi.',
+          vocabulary: [
+            {
+              term: 'Are you ready?',
+              meaning: 'Tayyormisiz?',
+              exampleSentence: 'Are you ready for the lesson?',
+              exampleTranslation: 'Darsga tayyormisiz?',
+            },
+            {
+              term: 'Yes, I am.',
+              meaning: 'Ha (shunday).',
+              exampleSentence: 'Are you a student? — Yes, I am.',
+              exampleTranslation: 'Talabamisiz? — Ha.',
+            },
+            {
+              term: "No, I'm not.",
+              meaning: 'Yo‘q (unday emas).',
+              exampleSentence: "Are you tired? — No, I'm not.",
+              exampleTranslation: 'Charchadingizmi? — Yo‘q.',
+            },
+            {
+              term: 'Where are you from?',
+              meaning: 'Qayerdansiz?',
+              exampleSentence: 'Where are you from? — I am from Samarkand.',
+              exampleTranslation: 'Qayerdansiz? — Samarqanddanman.',
+            },
+            {
+              term: 'How old are you?',
+              meaning: 'Yoshingiz nechida?',
+              exampleSentence: 'How old are you? — I am twenty.',
+              exampleTranslation: 'Yoshingiz nechida? — Yigirma yoshdaman.',
+            },
+            {
+              term: 'Is it free?',
+              meaning: 'Bu bo‘shmi?',
+              exampleSentence: 'Is this seat free? — Yes, it is.',
+              exampleTranslation: 'Bu o‘rindiq bo‘shmi? — Ha, bo‘sh.',
+            },
+            {
+              term: 'What is your name?',
+              meaning: 'Ismingiz nima?',
+              exampleSentence: 'What is your name? — My name is Anvar.',
+              exampleTranslation: 'Ismingiz nima? — Mening ismim Anvar.',
+            },
+            {
+              term: 'late',
+              meaning: 'kechikkan',
+              exampleSentence: 'Is the bus late today?',
+              exampleTranslation: 'Bugun avtobus kechikdimi?',
+            },
+            {
+              term: 'busy',
+              meaning: 'band',
+              exampleSentence: 'Are you busy right now?',
+              exampleTranslation: 'Hozir bandsizmi?',
+            },
+            {
+              term: 'hungry',
+              meaning: 'qorni ochgan',
+              exampleSentence: 'Are you hungry after the walk?',
+              exampleTranslation: 'Sayrdan keyin qorningiz ochdimi?',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Savolda am, is yoki are egadan oldin keladi.',
@@ -211,6 +298,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Present Continuous',
           explanation: 'Ega + am/is/are + fe’lning -ing shakli. Inkor uchun not qo‘shiladi.',
+          vocabulary: [
+            {
+              term: 'I am reading.',
+              meaning: 'Men o‘qiyapman.',
+              exampleSentence: 'I am reading an interesting book.',
+              exampleTranslation: 'Men qiziqarli kitob o‘qiyapman.',
+            },
+            {
+              term: 'listening to',
+              meaning: 'tinglayotgan',
+              exampleSentence: 'She is listening to music right now.',
+              exampleTranslation: 'U ayni paytda musiqa tinglayapti.',
+            },
+            {
+              term: 'working',
+              meaning: 'ishlayotgan',
+              exampleSentence: 'He is working on his computer.',
+              exampleTranslation: 'U kompyuterida ishlayapti.',
+            },
+            {
+              term: 'writing',
+              meaning: 'yozayotgan',
+              exampleSentence: 'We are writing an essay in class.',
+              exampleTranslation: 'Biz darsda insho yozyapmiz.',
+            },
+            {
+              term: 'cooking',
+              meaning: 'ovqat tayyorlayotgan',
+              exampleSentence: 'Mother is cooking dinner in the kitchen.',
+              exampleTranslation: 'Ona oshxonada kechki ovqat tayyorlayapti.',
+            },
+            {
+              term: 'raining',
+              meaning: 'yomg‘ir yog‘ayotgan',
+              exampleSentence: 'It is raining outside today.',
+              exampleTranslation: 'Bugun tashqarida yomg‘ir yog‘yapti.',
+            },
+            {
+              term: 'waiting for',
+              meaning: 'kutayotgan',
+              exampleSentence: 'They are waiting for the bus.',
+              exampleTranslation: 'Ular avtobusni kutishyapti.',
+            },
+            {
+              term: 'having lunch',
+              meaning: 'tushlik qilayotgan',
+              exampleSentence: 'We are having lunch together.',
+              exampleTranslation: 'Biz birga tushlik qilyapmiz.',
+            },
+            {
+              term: 'right now',
+              meaning: 'ayni paytda',
+              exampleSentence: 'He is sleeping right now.',
+              exampleTranslation: 'U ayni paytda uxlayapti.',
+            },
+            {
+              term: 'at the moment',
+              meaning: 'shu lahzada, hozir',
+              exampleSentence: 'I am not watching TV at the moment.',
+              exampleTranslation: 'Men hozir televizor ko‘rmayapman.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Ega + am/is/are + fe’lning -ing shakli. Inkor uchun not qo‘shiladi.',
@@ -285,6 +434,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Present Continuous Questions',
           explanation: 'Savolda am/is/are egadan oldin, -ing shakli egadan keyin keladi.',
+          vocabulary: [
+            {
+              term: 'What are you doing?',
+              meaning: 'Nima qilyapsiz?',
+              exampleSentence: 'What are you doing now? — I am studying.',
+              exampleTranslation: 'Hozir nima qilyapsiz? — Dars qilyapman.',
+            },
+            {
+              term: 'Where are you going?',
+              meaning: 'Qayerga ketyapsiz?',
+              exampleSentence: 'Where are you going? — To the library.',
+              exampleTranslation: 'Qayerga ketyapsiz? — Kutubxonaga.',
+            },
+            {
+              term: 'Are you listening?',
+              meaning: 'Eshityapsizmi?',
+              exampleSentence: 'Are you listening to me? — Yes, I am.',
+              exampleTranslation: 'Meni eshityapsizmi? — Ha, eshityapman.',
+            },
+            {
+              term: 'Is it raining?',
+              meaning: 'Yomg‘ir yog‘yaptimi?',
+              exampleSentence: "Is it raining outside? — No, it isn't.",
+              exampleTranslation: 'Tashqarida yomg‘ir yog‘yaptimi? — Yo‘q.',
+            },
+            {
+              term: 'Who are you waiting for?',
+              meaning: 'Kimni kutyapsiz?',
+              exampleSentence: 'Who are you waiting for at the station?',
+              exampleTranslation: 'Bekatda kimni kutyapsiz?',
+            },
+            {
+              term: 'Why are you crying?',
+              meaning: 'Nega yig‘layapsiz?',
+              exampleSentence: 'Why are you crying? Are you okay?',
+              exampleTranslation: 'Nega yig‘layapsiz? Yaxshimisiz?',
+            },
+            {
+              term: 'leaving',
+              meaning: 'ketayotgan, jo‘nab ketayotgan',
+              exampleSentence: 'Are they leaving the party now?',
+              exampleTranslation: 'Ular hozir ziyofatdan ketishyaptimi?',
+            },
+            {
+              term: 'coming',
+              meaning: 'kelayotgan',
+              exampleSentence: 'Is your friend coming today?',
+              exampleTranslation: 'Do‘stingiz bugun kelyaptimi?',
+            },
+            {
+              term: 'What is happening?',
+              meaning: 'Nima bo‘lyapti?',
+              exampleSentence: 'What is happening over there?',
+              exampleTranslation: 'U yerda nima bo‘lyapti?',
+            },
+            {
+              term: 'looking for',
+              meaning: 'qidirayotgan',
+              exampleSentence: 'What are you looking for in your bag?',
+              exampleTranslation: 'Sumkangizdan nimani qidiryapsiz?',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Savolda am/is/are egadan oldin, -ing shakli egadan keyin keladi.',
@@ -1241,6 +1452,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Have / Have Got',
           explanation:
             'I/you/we/they bilan have yoki have got, he/she/it bilan has yoki has got ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'have got',
+              meaning: 'bor, ega',
+              exampleSentence: 'I have got a new laptop for my studies.',
+              exampleTranslation: 'Menda o‘qish uchun yangi noutbuk bor.',
+            },
+            {
+              term: 'has got',
+              meaning: 'bor (uchinchi shaxsda)',
+              exampleSentence: 'She has got two brothers and a sister.',
+              exampleTranslation: 'Uning ikkita akasi va bitta singlisi bor.',
+            },
+            {
+              term: "haven't got",
+              meaning: 'yo‘q (inkor)',
+              exampleSentence: "I haven't got enough money today.",
+              exampleTranslation: 'Bugun menda yetarli pul yo‘q.',
+            },
+            {
+              term: "hasn't got",
+              meaning: 'yo‘q (uchinchi shaxsda inkor)',
+              exampleSentence: "He hasn't got a driving license.",
+              exampleTranslation: 'Uning haydovchilik guvohnomasi yo‘q.',
+            },
+            {
+              term: 'Have you got...?',
+              meaning: 'Sizda ... bormi?',
+              exampleSentence: 'Have you got a pen I can borrow?',
+              exampleTranslation: 'Ishlatib turishim uchun ruchkangiz bormi?',
+            },
+            {
+              term: 'headache',
+              meaning: 'bosh og‘rig‘i',
+              exampleSentence: 'I have got a bad headache today.',
+              exampleTranslation: 'Bugun boshim qattiq og‘riyapti.',
+            },
+            {
+              term: 'pet',
+              meaning: 'uy hayvoni',
+              exampleSentence: 'Have you got any pets at home?',
+              exampleTranslation: 'Uyingizda biror uy hayvoni bormi?',
+            },
+            {
+              term: 'free time',
+              meaning: 'bo‘sh vaqt',
+              exampleSentence: "We don't have much free time this week.",
+              exampleTranslation: 'Bu hafta bizda ko‘p bo‘sh vaqt yo‘q.',
+            },
+            {
+              term: 'camera',
+              meaning: 'kamera, fotoapparat',
+              exampleSentence: 'Has he got a digital camera?',
+              exampleTranslation: 'Unda raqamli fotoapparat bormi?',
+            },
+            {
+              term: 'cold',
+              meaning: 'shamollash',
+              exampleSentence: 'She has got a bad cold.',
+              exampleTranslation: 'U qattiq shamollab qolgan.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1319,6 +1592,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Was / Were',
           explanation:
             'I/he/she/it bilan was, you/we/they bilan were ishlatiladi. Inkor uchun wasn’t yoki weren’t qo‘llanadi.',
+          vocabulary: [
+            {
+              term: 'was',
+              meaning: 'edi (I, he, she, it bilan)',
+              exampleSentence: 'I was very tired after work yesterday.',
+              exampleTranslation: 'Kecha ishdan keyin juda charchagan edim.',
+            },
+            {
+              term: 'were',
+              meaning: 'edingiz / edik / edilar (you, we, they bilan)',
+              exampleSentence: 'We were in the library all afternoon.',
+              exampleTranslation: 'Biz tushdan keyingi vaqtning hammasini kutubxonada o‘tkazdik.',
+            },
+            {
+              term: "wasn't",
+              meaning: 'emas edi (birlik)',
+              exampleSentence: "The weather wasn't good on Sunday.",
+              exampleTranslation: 'Yakshanba kuni ob-havo yaxshi emas edi.',
+            },
+            {
+              term: "weren't",
+              meaning: 'emas edingiz / edik / edilar (you, we, they bilan)',
+              exampleSentence: "They weren't at school last Friday.",
+              exampleTranslation: 'Ular o‘tgan juma kuni maktabda emas edilar.',
+            },
+            {
+              term: 'yesterday',
+              meaning: 'kecha',
+              exampleSentence: 'Where were you yesterday evening?',
+              exampleTranslation: 'Kecha kechqurun qayerda edingiz?',
+            },
+            {
+              term: 'last night',
+              meaning: 'kecha tunda',
+              exampleSentence: 'I was at home with my family last night.',
+              exampleTranslation: 'Kecha tunda oilam bilan uyda edim.',
+            },
+            {
+              term: 'born',
+              meaning: 'tug‘ilgan',
+              exampleSentence: 'I was born in Samarkand in 2004.',
+              exampleTranslation: 'Men 2004-yilda Samarqandda tug‘ilganman.',
+            },
+            {
+              term: 'absent',
+              meaning: 'qatnashmagan, yo‘q',
+              exampleSentence: 'Why were you absent from class?',
+              exampleTranslation: 'Nega darsda yo‘q edingiz?',
+            },
+            {
+              term: 'closed',
+              meaning: 'yopiq',
+              exampleSentence: 'The shops were closed in the evening.',
+              exampleTranslation: 'Kechqurun do‘konlar yopiq edi.',
+            },
+            {
+              term: 'open',
+              meaning: 'ochiq',
+              exampleSentence: 'The museum was open yesterday.',
+              exampleTranslation: 'Muzey kecha ochiq edi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1397,6 +1732,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Past Simple',
           explanation:
             'Ko‘p fe’llarga -ed qo‘shiladi. Noto‘g‘ri fe’llar shakli o‘zgaradi: go → went, get → got.',
+          vocabulary: [
+            {
+              term: 'went',
+              meaning: 'bordi / bordim (go o‘tgan zamoni)',
+              exampleSentence: 'I went to the supermarket this morning.',
+              exampleTranslation: 'Bugun ertalab supermarketga bordim.',
+            },
+            {
+              term: 'bought',
+              meaning: 'sotib oldi / oldim (buy o‘tgan zamoni)',
+              exampleSentence: 'She bought a new English dictionary.',
+              exampleTranslation: 'U yangi ingliz tili lug‘atini sotib oldi.',
+            },
+            {
+              term: 'saw',
+              meaning: 'ko‘rdi / ko‘rdim (see o‘tgan zamoni)',
+              exampleSentence: 'We saw our teacher at the park.',
+              exampleTranslation: 'Biz bog‘da o‘qituvchimizni ko‘rdik.',
+            },
+            {
+              term: 'visited',
+              meaning: 'ziyorat qildi, bordi',
+              exampleSentence: 'They visited their grandparents on Sunday.',
+              exampleTranslation: 'Ular yakshanba kuni bobo-buvisini ziyorat qilishdi.',
+            },
+            {
+              term: 'stayed',
+              meaning: 'qoldi, to‘xtadi',
+              exampleSentence: 'He stayed at home because it rained.',
+              exampleTranslation: 'Yomg‘ir yog‘gani sababli u uyda qoldi.',
+            },
+            {
+              term: 'arrived',
+              meaning: 'yetib keldi',
+              exampleSentence: 'The train arrived on time.',
+              exampleTranslation: 'Poyezd o‘z vaqtida yetib keldi.',
+            },
+            {
+              term: 'met',
+              meaning: 'uchratdi / uchrashdi (meet o‘tgan zamoni)',
+              exampleSentence: 'I met my best friend ten years ago.',
+              exampleTranslation: 'Men eng yaqin do‘stimni o‘n yil oldin uchratganman.',
+            },
+            {
+              term: 'ate',
+              meaning: 'yedi (eat o‘tgan zamoni)',
+              exampleSentence: 'We ate delicious pilaf for lunch.',
+              exampleTranslation: 'Tushlikka mazali palov yedik.',
+            },
+            {
+              term: 'last week',
+              meaning: 'o‘tgan hafta',
+              exampleSentence: 'I passed my driving test last week.',
+              exampleTranslation: 'O‘tgan hafta haydovchilik imtihonimdan o‘tdim.',
+            },
+            {
+              term: 'finished',
+              meaning: 'tugatdi, yakunladi',
+              exampleSentence: 'She finished her homework before dinner.',
+              exampleTranslation: 'U kechki ovqatdan oldin uy vazifasini tugatdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1475,6 +1872,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Past Simple Questions and Negatives',
           explanation:
             'Savol uchun Did egadan oldin keladi. Inkor uchun didn’t ishlatiladi. Did va didn’t dan keyin fe’lning asosiy shakli keladi.',
+          vocabulary: [
+            {
+              term: "didn't go",
+              meaning: 'bormadi / bormadim',
+              exampleSentence: "I didn't go to university yesterday.",
+              exampleTranslation: 'Men kecha universitetga bormadim.',
+            },
+            {
+              term: "didn't see",
+              meaning: 'ko‘rmadi / ko‘rmadim',
+              exampleSentence: "We didn't see anyone in the office.",
+              exampleTranslation: 'Biz ofisda hech kimni ko‘rmadik.',
+            },
+            {
+              term: 'Did you sleep well?',
+              meaning: 'Yaxshi uxladingizmi?',
+              exampleSentence: 'Did you sleep well last night? — Yes, thank you.',
+              exampleTranslation: 'Kecha tunda yaxshi uxladingizmi? — Ha, rahmat.',
+            },
+            {
+              term: 'Did you hear that?',
+              meaning: 'Shuni eshitdingizmi?',
+              exampleSentence: 'Did you hear that strange noise?',
+              exampleTranslation: 'O‘sha g‘alati tovushni eshitdingizmi?',
+            },
+            {
+              term: "didn't understand",
+              meaning: 'tushunmadi / tushunmadim',
+              exampleSentence: "I didn't understand that grammar rule.",
+              exampleTranslation: 'Men u grammatika qoidasini tushunmadim.',
+            },
+            {
+              term: 'What did you do?',
+              meaning: 'Nima qildingiz?',
+              exampleSentence: 'What did you do last weekend?',
+              exampleTranslation: 'O‘tgan dam olish kunlari nima qildingiz?',
+            },
+            {
+              term: 'Where did you go?',
+              meaning: 'Qayerga bordingiz?',
+              exampleSentence: 'Where did you go on your holiday?',
+              exampleTranslation: 'Ta’tilda qayerga bordingiz?',
+            },
+            {
+              term: 'Why did you leave early?',
+              meaning: 'Nega erta ketdingiz?',
+              exampleSentence: 'Why did you leave early from the meeting?',
+              exampleTranslation: 'Majlisdan nega erta ketdingiz?',
+            },
+            {
+              term: "didn't have",
+              meaning: 'yo‘q edi, ega emas edi',
+              exampleSentence: "She didn't have breakfast this morning.",
+              exampleTranslation: 'Bugun ertalab uning puli yo‘q edi.',
+            },
+            {
+              term: "didn't know",
+              meaning: 'bilmadi / bilmasdim',
+              exampleSentence: "I didn't know the answer to that question.",
+              exampleTranslation: 'Men u savolning javobini bilmasdim.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1553,6 +2012,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Past Continuous',
           explanation:
             'Ega + was/were + fe’lning -ing shakli o‘tmishdagi muayyan vaqtda davom etayotgan ishni bildiradi.',
+          vocabulary: [
+            {
+              term: 'was sleeping',
+              meaning: 'uxlayotgan edi',
+              exampleSentence: 'I was sleeping when the alarm went off.',
+              exampleTranslation: 'Budilnik jiringlaganda men uxlayotgan edim.',
+            },
+            {
+              term: 'were playing',
+              meaning: 'o‘ynayotgan edilar',
+              exampleSentence: 'The children were playing outside at five.',
+              exampleTranslation: 'Bolalar soat beshda tashqarida o‘ynashayotgan edi.',
+            },
+            {
+              term: 'was watching',
+              meaning: 'tomosha qilayotgan edi',
+              exampleSentence: 'He was watching TV all evening.',
+              exampleTranslation: 'U butun oqshom televizor ko‘rayotgan edi.',
+            },
+            {
+              term: 'was driving',
+              meaning: 'haydab ketayotgan edi',
+              exampleSentence: 'She was driving home when it started to snow.',
+              exampleTranslation: 'Qor yog‘ishni boshlaganda u mashinada uyiga ketayotgan edi.',
+            },
+            {
+              term: 'were waiting',
+              meaning: 'kutayotgan edilar / edik',
+              exampleSentence: 'At six, we were waiting at the bus stop.',
+              exampleTranslation: 'Soat oltida biz avtobus bekatida kutayotgan edik.',
+            },
+            {
+              term: 'was studying',
+              meaning: 'dars qilayotgan edi',
+              exampleSentence: 'Aziza was studying in the library at 7 PM.',
+              exampleTranslation: 'Aziza soat 19:00 da kutubxonada dars qilayotgan edi.',
+            },
+            {
+              term: 'was shining',
+              meaning: 'charaqlab turgan edi',
+              exampleSentence: 'The sun was shining when we woke up.',
+              exampleTranslation: 'Uyg‘onganimizda quyosh charaqlab turgan edi.',
+            },
+            {
+              term: "weren't listening",
+              meaning: 'quloq solmayotgan edilar',
+              exampleSentence: "They weren't listening to the announcements.",
+              exampleTranslation: 'Ular e’lonlarga quloq solmayotgan edilar.',
+            },
+            {
+              term: 'at that time',
+              meaning: 'o‘sha vaqtda',
+              exampleSentence: 'What were you doing at that time?',
+              exampleTranslation: 'O‘sha vaqtda nima qilayotgan edingiz?',
+            },
+            {
+              term: 'all day yesterday',
+              meaning: 'kecha kun bo‘yi',
+              exampleSentence: 'It was raining all day yesterday.',
+              exampleTranslation: 'Kecha kun bo‘yi yomg‘ir yog‘ib turdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1631,6 +2152,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Past Simple vs Past Continuous',
           explanation:
             'Davom etayotgan ish uchun was/were + -ing ishlatiladi. Shu paytda sodir bo‘lgan qisqa voqea uchun Past Simple ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'when',
+              meaning: 'o‘shanda, paytda (qisqa ish oldidan)',
+              exampleSentence: 'I was cooking when you called.',
+              exampleTranslation: 'Siz qo‘ng‘iroq qilganingizda ovqat tayyorlayotgan edim.',
+            },
+            {
+              term: 'while',
+              meaning: 'davomida, ayni paytda (davomli ish oldidan)',
+              exampleSentence: 'While we were walking, it started to rain.',
+              exampleTranslation: 'Biz sayr qilib yurganimizda yomg‘ir yog‘a boshladi.',
+            },
+            {
+              term: 'broke',
+              meaning: 'sindirib oldi (break o‘tgan zamoni)',
+              exampleSentence: 'He was playing football when he broke his leg.',
+              exampleTranslation: 'Futbol o‘ynayotganda oyog‘ini sindirib oldi.',
+            },
+            {
+              term: 'dropped',
+              meaning: 'tushirib yubordi',
+              exampleSentence: 'She dropped her phone while she was running.',
+              exampleTranslation: 'Yugurayotganda telefonini tushirib yubordi.',
+            },
+            {
+              term: 'heard',
+              meaning: 'eshitdi',
+              exampleSentence: 'I was reading when I heard a loud knock.',
+              exampleTranslation: 'Kitob o‘qiyotgan edim, birdan qattiq taqillashni eshitdim.',
+            },
+            {
+              term: 'rang',
+              meaning: 'jiringladi (ring o‘tgan zamoni)',
+              exampleSentence: 'The phone rang while I was taking a shower.',
+              exampleTranslation: 'Dush qabul qilayotganimda telefon jiringladi.',
+            },
+            {
+              term: 'suddenly',
+              meaning: 'to‘satdan, birdaniga',
+              exampleSentence: 'We were having dinner when the lights suddenly went out.',
+              exampleTranslation: 'Kechki ovqat yeyotgan edik, to‘satdan chiroq o‘chib qoldi.',
+            },
+            {
+              term: 'fell asleep',
+              meaning: 'uxlab qoldi',
+              exampleSentence: 'He was reading in bed and fell asleep.',
+              exampleTranslation: 'U to‘shakda kitob o‘qiyotib uxlab qoldi.',
+            },
+            {
+              term: 'cut',
+              meaning: 'kesib oldi',
+              exampleSentence: 'She cut her finger while slicing bread.',
+              exampleTranslation: 'Non to‘g‘rayotganda barmog‘ini kesib oldi.',
+            },
+            {
+              term: 'lost',
+              meaning: 'yo‘qotib qo‘ydi',
+              exampleSentence: 'I lost my keys while I was shopping.',
+              exampleTranslation: 'Xarid qilayotganimda kalitlarimni yo‘qotib qo‘ydim.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1708,6 +2291,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Present Perfect',
           explanation: 'Ega + have/has + fe’lning uchinchi shakli. Masalan, lose → lost.',
+          vocabulary: [
+            {
+              term: 'have lost',
+              meaning: 'yo‘qotib qo‘ydim (natijasi hozir bor)',
+              exampleSentence: 'I have lost my key, so I cannot open the door.',
+              exampleTranslation:
+                'Kalitimni yo‘qotib qo‘ydim, shuning uchun eshikni ocha olmayapman.',
+            },
+            {
+              term: 'has cleaned',
+              meaning: 'tozalab bo‘ldi',
+              exampleSentence: 'She has cleaned her room; it looks tidy now.',
+              exampleTranslation: 'U xonasini tozalab bo‘ldi; hozir ozoda ko‘rinyapti.',
+            },
+            {
+              term: 'have bought',
+              meaning: 'sotib oldik / oldim',
+              exampleSentence: 'We have bought a new television for our living room.',
+              exampleTranslation: 'Mehmon xonamiz uchun yangi televizor sotib oldik.',
+            },
+            {
+              term: 'has broken down',
+              meaning: 'buzilib qoldi, sindi',
+              exampleSentence: 'The elevator has broken down again.',
+              exampleTranslation: 'Lift yana buzilib qolibdi.',
+            },
+            {
+              term: 'have finished',
+              meaning: 'tugatdim / tugatdik',
+              exampleSentence: 'I have finished my project today.',
+              exampleTranslation: 'Bugun loyihamni tugatdim.',
+            },
+            {
+              term: 'has gone',
+              meaning: 'ketib qoldi (hali qaytmadi)',
+              exampleSentence: 'Ali has gone to the bank; he is not here.',
+              exampleTranslation: 'Ali bankka ketdi; u bu yerda emas.',
+            },
+            {
+              term: 'have arrived',
+              meaning: 'yetib kelishdi / keldik',
+              exampleSentence: 'Our guests have arrived at the house.',
+              exampleTranslation: 'Mehmonlarimiz uyga yetib kelishdi.',
+            },
+            {
+              term: 'has passed',
+              meaning: 'o‘tdi, muvaffaqiyatli topshirdi',
+              exampleSentence: 'She has passed her English exam.',
+              exampleTranslation: 'U ingliz tili imtihonini muvaffaqiyatli topshirdi.',
+            },
+            {
+              term: 'have forgotten',
+              meaning: 'unutib qo‘ydim',
+              exampleSentence: 'I have forgotten my password.',
+              exampleTranslation: 'Men parolimni unutib qo‘ydim.',
+            },
+            {
+              term: 'have decided',
+              meaning: 'qaror qildik / qildim',
+              exampleSentence: 'We have decided to study abroad.',
+              exampleTranslation: 'Biz chet elda o‘qishga qaror qildik.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Ega + have/has + fe’lning uchinchi shakli. Masalan, lose → lost.',
@@ -1783,6 +2429,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Just, Already and Yet',
           explanation:
             'Just va already odatda have/has dan keyin keladi. Yet ko‘pincha savol yoki inkor gapning oxirida keladi.',
+          vocabulary: [
+            {
+              term: 'just',
+              meaning: 'hozirgina, yaqindagina',
+              exampleSentence: 'I have just arrived at the office.',
+              exampleTranslation: 'Men hozirgina ofisga yetib keldim.',
+            },
+            {
+              term: 'already',
+              meaning: 'allaqachon',
+              exampleSentence: 'She has already done her homework.',
+              exampleTranslation: 'U uy vazifasini allaqachon bajarib bo‘lgan.',
+            },
+            {
+              term: 'yet (in negative)',
+              meaning: 'hali (inkor gapda)',
+              exampleSentence: "I haven't eaten lunch yet.",
+              exampleTranslation: 'Men hali tushlik qilganim yo‘q.',
+            },
+            {
+              term: 'yet (in questions)',
+              meaning: 'hali, bo‘ldimi (savolda)',
+              exampleSentence: 'Have you seen the new movie yet?',
+              exampleTranslation: 'Yangi kinoni ko‘rib bo‘ldingizmi?',
+            },
+            {
+              term: 'have just finished',
+              meaning: 'hozirgina tugatdim',
+              exampleSentence: 'We have just finished our English class.',
+              exampleTranslation: 'Biz hozirgina ingliz tili darsimizni tugatdik.',
+            },
+            {
+              term: 'has already left',
+              meaning: 'allaqachon ketib qoldi',
+              exampleSentence: 'The train has already left the station.',
+              exampleTranslation: 'Poyezd allaqachon bekatdan jo‘nab ketdi.',
+            },
+            {
+              term: "haven't replied yet",
+              meaning: 'hali javob bermadi',
+              exampleSentence: "They haven't replied to my email yet.",
+              exampleTranslation: 'Ular mening xatimga hali javob berishmadi.',
+            },
+            {
+              term: "haven't decided yet",
+              meaning: 'hali qaror qilmadim',
+              exampleSentence: "I haven't decided what to study yet.",
+              exampleTranslation: 'Nimani o‘rganishni hali hal qilganim yo‘q.',
+            },
+            {
+              term: 'has just started',
+              meaning: 'hozirgina boshlandi',
+              exampleSentence: 'The football match has just started.',
+              exampleTranslation: 'Futbol uchrashuvi hozirgina boshlandi.',
+            },
+            {
+              term: 'has already called',
+              meaning: 'allaqachon qo‘ng‘iroq qildi',
+              exampleSentence: 'The doctor has already called twice.',
+              exampleTranslation: 'Shifokor allaqachon ikki marta qo‘ng‘iroq qildi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1861,6 +2569,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Have You Ever…?',
           explanation:
             'Have/Has + ega + ever + fe’lning uchinchi shakli tajriba haqida so‘raydi. Never tajriba bo‘lmaganini bildiradi.',
+          vocabulary: [
+            {
+              term: 'Have you ever...?',
+              meaning: 'Hech ... ko‘rganmisiz?',
+              exampleSentence: 'Have you ever visited London?',
+              exampleTranslation: 'Hech Londonda bo‘lganmisiz?',
+            },
+            {
+              term: 'never',
+              meaning: 'hech qachon',
+              exampleSentence: 'I have never seen snow in my life.',
+              exampleTranslation: 'Men hayotimda hech qachon qor ko‘rmaganman.',
+            },
+            {
+              term: 'been to',
+              meaning: 'borib ko‘rgan',
+              exampleSentence: 'Have you ever been to Turkey?',
+              exampleTranslation: 'Hech Turkiyaga borib ko‘rganmisiz?',
+            },
+            {
+              term: 'ridden',
+              meaning: 'mingan (ride fe’li V3)',
+              exampleSentence: 'She has never ridden a horse.',
+              exampleTranslation: 'U hech qachon ot minib ko‘rmagan.',
+            },
+            {
+              term: 'tried',
+              meaning: 'tatib ko‘rgan, sinab ko‘rgan',
+              exampleSentence: 'Have you ever tried traditional Japanese sushi?',
+              exampleTranslation: 'Hech an’anaviy yapon sushisini tatib ko‘rganmisiz?',
+            },
+            {
+              term: 'won',
+              meaning: 'yutgan (win fe’li V3)',
+              exampleSentence: 'He has never won a competition.',
+              exampleTranslation: 'U hech qachon musobaqada yutmagan.',
+            },
+            {
+              term: 'met a celebrity',
+              meaning: 'mashhur shaxs bilan uchrashgan',
+              exampleSentence: 'Have you ever met a famous actor?',
+              exampleTranslation: 'Hech mashhur aktyor bilan uchrashganmisiz?',
+            },
+            {
+              term: 'flown in a plane',
+              meaning: 'samolyotda uchgan',
+              exampleSentence: 'They have never flown in a plane.',
+              exampleTranslation: 'Ular hech qachon samolyotda uchmagan.',
+            },
+            {
+              term: 'lost your passport',
+              meaning: 'pasportingizni yo‘qotib qo‘ygan',
+              exampleSentence: 'Have you ever lost your passport while traveling?',
+              exampleTranslation: 'Sayohat paytida hech pasportingizni yo‘qotib qo‘yganmisiz?',
+            },
+            {
+              term: 'swum in the ocean',
+              meaning: 'okeanda cho‘milgan',
+              exampleSentence: 'I have never swum in the ocean.',
+              exampleTranslation: 'Men hech qachon okeanda cho‘milmaganman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -1939,6 +2709,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'How Long Have You…?',
           explanation:
             'How long + have/has + ega + fe’lning uchinchi shakli davomiylikni so‘raydi.',
+          vocabulary: [
+            {
+              term: 'How long have you lived here?',
+              meaning: 'Bu yerda qancha vaqtdan beri yashaysiz?',
+              exampleSentence: 'How long have you lived in Tashkent?',
+              exampleTranslation: 'Toshkentda qancha vaqtdan beri yashaysiz?',
+            },
+            {
+              term: 'How long have you known him?',
+              meaning: 'Uni qancha vaqtdan beri taniysiz?',
+              exampleSentence: 'How long have you known your best friend?',
+              exampleTranslation: 'Eng yaqin do‘stingizni qanchadan beri taniysiz?',
+            },
+            {
+              term: 'How long has she worked here?',
+              meaning: 'U bu yerda qancha vaqtdan beri ishlaydi?',
+              exampleSentence: 'How long has she worked at this company?',
+              exampleTranslation: 'U ushbu kompaniyada qanchadan beri ishlaydi?',
+            },
+            {
+              term: 'known',
+              meaning: 'bilgan, tanigan (know fe’li V3)',
+              exampleSentence: 'We have known each other for five years.',
+              exampleTranslation: 'Biz bir-birimizni besh yildan beri taniymiz.',
+            },
+            {
+              term: 'been married',
+              meaning: 'turmush qurgan',
+              exampleSentence: 'They have been married for twenty years.',
+              exampleTranslation: 'Ularning turmush qurganiga yigirma yil bo‘ldi.',
+            },
+            {
+              term: 'had this car',
+              meaning: 'bu mashinaga egalik qilgan',
+              exampleSentence: 'How long have you had this car?',
+              exampleTranslation: 'Bu mashinangiz borligiga qancha bo‘ldi?',
+            },
+            {
+              term: 'studied English',
+              meaning: 'ingliz tilini o‘rgangan',
+              exampleSentence: 'I have studied English for six months.',
+              exampleTranslation: 'Men olti oydan beri ingliz tilini o‘rganaman.',
+            },
+            {
+              term: 'been ill',
+              meaning: 'kasal bo‘lgan',
+              exampleSentence: 'He has been ill since last Monday.',
+              exampleTranslation: 'U o‘tgan dushanbadan beri betob.',
+            },
+            {
+              term: 'lived in this house',
+              meaning: 'bu uyda yashagan',
+              exampleSentence: 'She has lived in this house all her life.',
+              exampleTranslation: 'U butun umri davomida shu uyda yashagan.',
+            },
+            {
+              term: 'worked as a teacher',
+              meaning: 'o‘qituvchi bo‘lib ishlagan',
+              exampleSentence: 'My father has worked as a teacher for thirty years.',
+              exampleTranslation: 'Otam o‘ttiz yildan beri o‘qituvchi bo‘lib ishlaydi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2017,6 +2849,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'For, Since and Ago',
           explanation:
             'For davomiylikni, since boshlanish nuqtasini bildiradi. Ago o‘tgan vaqtni bildirib, ko‘pincha Past Simple bilan ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'for two years',
+              meaning: 'ikki yil davomida',
+              exampleSentence: 'I have lived in this city for two years.',
+              exampleTranslation: 'Men bu shaharda ikki yildan beri yashayman.',
+            },
+            {
+              term: 'since Monday',
+              meaning: 'dushanbadan beri',
+              exampleSentence: 'She has been sick since Monday.',
+              exampleTranslation: 'U dushanba kunidan beri kasal.',
+            },
+            {
+              term: 'three days ago',
+              meaning: 'uch kun oldin',
+              exampleSentence: 'I arrived in Samarkand three days ago.',
+              exampleTranslation: 'Men Samarqandga uch kun oldin yetib keldim.',
+            },
+            {
+              term: 'since 2020',
+              meaning: '2020-yildan beri',
+              exampleSentence: 'We have studied English together since 2020.',
+              exampleTranslation: 'Biz 2020-yildan beri birga ingliz tilini o‘rganamiz.',
+            },
+            {
+              term: 'for a long time',
+              meaning: 'uzoq vaqt davomida',
+              exampleSentence: "I haven't seen you for a long time!",
+              exampleTranslation: 'Sizni anchadan beri ko‘rmadim!',
+            },
+            {
+              term: 'since morning',
+              meaning: 'ertalabdan beri',
+              exampleSentence: 'It has been raining since morning.',
+              exampleTranslation: 'Ertalabdan beri yomg‘ir yog‘yapti.',
+            },
+            {
+              term: 'ten minutes ago',
+              meaning: 'o‘n daqiqa oldin',
+              exampleSentence: 'The bus left ten minutes ago.',
+              exampleTranslation: 'Avtobus o‘n daqiqa oldin jo‘nab ketdi.',
+            },
+            {
+              term: 'for two hours',
+              meaning: 'ikki soat davomida',
+              exampleSentence: 'We waited for the train for two hours.',
+              exampleTranslation: 'Biz poyezdni ikki soat davomida kutdik.',
+            },
+            {
+              term: 'since childhood',
+              meaning: 'bolalikdan beri',
+              exampleSentence: 'They have been best friends since childhood.',
+              exampleTranslation: 'Ular bolalikdan beri eng yaqin do‘stlar.',
+            },
+            {
+              term: 'a year ago',
+              meaning: 'bir yil oldin',
+              exampleSentence: 'I bought my first laptop a year ago.',
+              exampleTranslation: 'Birinchi noutbukimni bir yil oldin sotib olgan edim.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2095,6 +2989,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Present Perfect vs Past Simple',
           explanation:
             'Yesterday kabi tugagan vaqt ko‘rsatilsa, Past Simple ishlatiladi. Hozirgi natija muhim bo‘lsa va tugagan vaqt aytilmasa, Present Perfect ishlatilishi mumkin.',
+          vocabulary: [
+            {
+              term: 'yesterday',
+              meaning: 'kecha (Past Simple bilan)',
+              exampleSentence: 'I saw Ali yesterday at university.',
+              exampleTranslation: 'Kecha universitetda Alini ko‘rdim.',
+            },
+            {
+              term: 'have lost',
+              meaning: 'yo‘qotib qo‘ydim (natija hozir bor)',
+              exampleSentence: "I have lost my wallet; I don't have money.",
+              exampleTranslation: 'Hamyonimni yo‘qotib qo‘ydim; pulim yo‘q.',
+            },
+            {
+              term: 'finished',
+              meaning: 'tugatdi (o‘tgan zamonda)',
+              exampleSentence: 'She finished her degree last summer.',
+              exampleTranslation: 'U o‘tgan yozda o‘qishini tugatdi.',
+            },
+            {
+              term: 'have just eaten',
+              meaning: 'hozirgina ovqatlandim',
+              exampleSentence: 'I am not hungry because I have just eaten.',
+              exampleTranslation: 'Qornim och emas, chunki hozirgina ovqatlandim.',
+            },
+            {
+              term: 'last night',
+              meaning: 'kecha kechqurun',
+              exampleSentence: 'Did you watch the match last night?',
+              exampleTranslation: 'Kecha kechqurun o‘yinni tomosha qildingizmi?',
+            },
+            {
+              term: 'Have you ever visited…?',
+              meaning: 'hech borganmisiz',
+              exampleSentence: 'Have you ever visited a desert?',
+              exampleTranslation: 'Hech sahroga borganmisiz?',
+            },
+            {
+              term: 'two days ago',
+              meaning: 'ikki kun oldin',
+              exampleSentence: 'He bought a new car two days ago.',
+              exampleTranslation: 'U ikki kun oldin yangi mashina sotib oldi.',
+            },
+            {
+              term: 'has already left',
+              meaning: 'allaqachon ketib qoldi',
+              exampleSentence: 'It is too late; the bus has already left.',
+              exampleTranslation: 'Endi kech; avtobus allaqachon ketib bo‘ldi!',
+            },
+            {
+              term: 'this morning',
+              meaning: 'bugun ertalab',
+              exampleSentence: 'I drank two cups of tea this morning.',
+              exampleTranslation: 'Bugun ertalab ikki chashka choy ichdim.',
+            },
+            {
+              term: "haven't started yet",
+              meaning: 'hali boshlaganim yo‘q',
+              exampleSentence: "I haven't started my homework yet.",
+              exampleTranslation: 'Uy vazifamni hali boshlaganim yo‘q.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2173,6 +3129,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Present and Past Passive',
           explanation:
             'Majhul nisbatda gap ish bajarilgan narsaga qaratiladi. Hozirgi zamonda am/is/are + V3, o‘tgan zamonda was/were + V3 ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'is made of',
+              meaning: 'dan yasalgan / qilingan',
+              exampleSentence: 'This table is made of wood.',
+              exampleTranslation: 'Bu stol yog‘ochdan yasalgan.',
+            },
+            {
+              term: 'are spoken',
+              meaning: 'gapiriladi / so‘zlashiladi',
+              exampleSentence: 'Many languages are spoken in Switzerland.',
+              exampleTranslation: 'Shveytsariyada ko‘p tillarda gapiriladi.',
+            },
+            {
+              term: 'was built',
+              meaning: 'qurilgan / qurildi',
+              exampleSentence: 'This bridge was built twenty years ago.',
+              exampleTranslation: 'Bu ko‘prik yigirma yil oldin qurilgan.',
+            },
+            {
+              term: 'were invited',
+              meaning: 'taklif qilindi / chaqirildi',
+              exampleSentence: 'All our classmates were invited to the celebration.',
+              exampleTranslation: 'Barcha sinfdoshlarimiz bayramga taklif qilindi.',
+            },
+            {
+              term: 'is cleaned',
+              meaning: 'tozalanadi',
+              exampleSentence: 'The office is cleaned every evening.',
+              exampleTranslation: 'Ofis har kuni kechqurun tozalanadi.',
+            },
+            {
+              term: 'was written',
+              meaning: 'yozilgan / yozildi',
+              exampleSentence: 'The novel was written in the nineteenth century.',
+              exampleTranslation: 'Roman o‘n to‘qqizinchi asrda yozilgan.',
+            },
+            {
+              term: 'was stolen',
+              meaning: 'o‘g‘irlab ketildi',
+              exampleSentence: 'His bicycle was stolen last weekend.',
+              exampleTranslation: 'O‘tgan dam olish kunlari uning velosipedi o‘g‘irlab ketildi.',
+            },
+            {
+              term: 'are sold',
+              meaning: 'sotiladi',
+              exampleSentence: 'Fresh fruits and vegetables are sold at the bazaar.',
+              exampleTranslation: 'Bozorda yangi meva va sabzavotlar sotiladi.',
+            },
+            {
+              term: 'was damaged',
+              meaning: 'zararlangan / shikastlangan',
+              exampleSentence: 'The car was damaged in the accident.',
+              exampleTranslation: 'Avtohalokatda mashina shikastlandi.',
+            },
+            {
+              term: 'is called',
+              meaning: 'deb ataladi',
+              exampleSentence: 'This historic place is called Registan.',
+              exampleTranslation: 'Bu tarixiy joy Registon deb ataladi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2251,6 +3269,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Continuous and Perfect Passive',
           explanation:
             'Hozir bajarilayotgan ish uchun am/is/are + being + V3, natijasi hozir muhim ish uchun have/has + been + V3 ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'is being repaired',
+              meaning: 'ta’mirlanmoqda',
+              exampleSentence: 'The road is being repaired this month.',
+              exampleTranslation: 'Yo‘l shu oyda ta’mirlanmoqda.',
+            },
+            {
+              term: 'is being built',
+              meaning: 'qurilmoqda',
+              exampleSentence: 'A new library is being built in our city.',
+              exampleTranslation: 'Shahrimizda yangi kutubxona qurilmoqda.',
+            },
+            {
+              term: 'are being painted',
+              meaning: 'bo‘yalmoqda',
+              exampleSentence: 'The classroom walls are being painted today.',
+              exampleTranslation: 'Sinf xonasi devorlari bugun bo‘yalmoqda.',
+            },
+            {
+              term: 'has been cancelled',
+              meaning: 'bekor qilindi',
+              exampleSentence: 'Our flight has been cancelled because of the fog.',
+              exampleTranslation: 'Tuman tufayli reysimiz bekor qilindi.',
+            },
+            {
+              term: 'has been painted',
+              meaning: 'bo‘yalgan',
+              exampleSentence: 'The front door has just been painted.',
+              exampleTranslation: 'Kirish eshigi hozirgina bo‘yaldi.',
+            },
+            {
+              term: 'have been cleaned',
+              meaning: 'tozalandi / tozalab qo‘yildi',
+              exampleSentence: 'All the windows have been cleaned.',
+              exampleTranslation: 'Barcha derazalar tozalab qo‘yildi.',
+            },
+            {
+              term: 'have been invited',
+              meaning: 'taklif qilingan',
+              exampleSentence: 'Many international guests have been invited.',
+              exampleTranslation: 'Ko‘plab xalqaro mehmonlar taklif qilingan.',
+            },
+            {
+              term: 'is being prepared',
+              meaning: 'tayyorlanmoqda',
+              exampleSentence: 'Dinner is being prepared in the kitchen.',
+              exampleTranslation: 'Oshxonada kechki ovqat tayyorlanmoqda.',
+            },
+            {
+              term: 'has been found',
+              meaning: 'topildi',
+              exampleSentence: 'Her lost passport has been found.',
+              exampleTranslation: 'Uning yo‘qolgan pasporti topildi.',
+            },
+            {
+              term: 'has been stolen',
+              meaning: 'o‘g‘irlangan / o‘g‘irlandi',
+              exampleSentence: 'My wallet has been stolen from my jacket.',
+              exampleTranslation: 'Kamzurimdan hamyonim o‘g‘irlab ketildi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2329,6 +3409,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Be, Have and Do',
           explanation:
             'Be davomli zamon va majhul nisbatda, have Perfect zamonlarda ishlatiladi. Do/does/did Simple zamonlarda savol va inkor yasaydi.',
+          vocabulary: [
+            {
+              term: 'Are you waiting?',
+              meaning: 'Kutyapsizmi? (be yordamchi fe’li)',
+              exampleSentence: 'Are you waiting for the teacher?',
+              exampleTranslation: 'O‘qituvchini kutyapsizmi?',
+            },
+            {
+              term: 'Have you finished?',
+              meaning: 'Tugatdingizmi? (have yordamchi fe’li)',
+              exampleSentence: 'Have you finished your test?',
+              exampleTranslation: 'Testingizni tugatdingizmi?',
+            },
+            {
+              term: 'Did you call?',
+              meaning: 'Qo‘ng‘iroq qildingizmi? (do/did yordamchi fe’li)',
+              exampleSentence: 'Did you call me earlier?',
+              exampleTranslation: 'Boyaroq menga qo‘ng‘iroq qildingizmi?',
+            },
+            {
+              term: 'does not work',
+              meaning: 'ishlamaydi',
+              exampleSentence: 'This printer does not work properly.',
+              exampleTranslation: 'Bu printer yaxshi ishlamaydi.',
+            },
+            {
+              term: 'is working',
+              meaning: 'ishlayapti',
+              exampleSentence: 'My brother is working on a new design.',
+              exampleTranslation: 'Akam yangi dizayn ustida ishlayapti.',
+            },
+            {
+              term: 'has worked',
+              meaning: 'ishlagan',
+              exampleSentence: 'She has worked here for three years.',
+              exampleTranslation: 'U bu yerda uch yildan beri ishlaydi.',
+            },
+            {
+              term: 'Do you know?',
+              meaning: 'Bilasizmi?',
+              exampleSentence: 'Do you know where the post office is?',
+              exampleTranslation: 'Pochta qayerdaligini bilasizmi?',
+            },
+            {
+              term: 'have you got',
+              meaning: 'sizda bormi',
+              exampleSentence: 'How many brothers have you got?',
+              exampleTranslation: 'Sizning nechta akangiz bor?',
+            },
+            {
+              term: 'was walking',
+              meaning: 'piyoda ketayotgan edi',
+              exampleSentence: 'He was walking in the park at five.',
+              exampleTranslation: 'U soat beshda bog‘da sayr qilib yurgan edi.',
+            },
+            {
+              term: "didn't hear",
+              meaning: 'eshitmadim',
+              exampleSentence: "I didn't hear your question.",
+              exampleTranslation: 'Savolingizni eshitmadim.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2407,6 +3549,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Regular and Irregular Verbs',
           explanation:
             'Muntazam fe’llarda V2 va V3 odatda -ed bilan tugaydi. Noto‘g‘ri fe’llarning shakllari alohida o‘rganiladi: go → went → gone.',
+          vocabulary: [
+            {
+              term: 'worked',
+              meaning: 'ishladi (muntazam fe’l V2/V3)',
+              exampleSentence: 'She worked hard all semester.',
+              exampleTranslation: 'U butun semestr davomida qattiq ishladi.',
+            },
+            {
+              term: 'went',
+              meaning: 'bordi (go fe’li V2)',
+              exampleSentence: 'They went to Bukhara by fast train.',
+              exampleTranslation: 'Ular tezyurar poyezdda Buxoroga ketishdi.',
+            },
+            {
+              term: 'gone',
+              meaning: 'ketgan (go fe’li V3)',
+              exampleSentence: 'He has gone to the post office.',
+              exampleTranslation: 'U pochtaga ketgan.',
+            },
+            {
+              term: 'bought',
+              meaning: 'sotib oldi / sotib olingan (buy fe’li V2/V3)',
+              exampleSentence: 'I bought a grammar book yesterday.',
+              exampleTranslation: 'Kecha grammatika kitobini sotib oldim.',
+            },
+            {
+              term: 'seen',
+              meaning: 'ko‘rgan (see fe’li V3)',
+              exampleSentence: 'Have you seen my glasses anywhere?',
+              exampleTranslation: 'Ko‘zoynagimni biron joyda ko‘rdingizmi?',
+            },
+            {
+              term: 'saw',
+              meaning: 'ko‘rdim (see fe’li V2)',
+              exampleSentence: 'I saw our English teacher this morning.',
+              exampleTranslation: 'Bugun ertalab ingliz tili o‘qituvchimizni ko‘rdim.',
+            },
+            {
+              term: 'decided',
+              meaning: 'qaror qildi (muntazam fe’l V2/V3)',
+              exampleSentence: 'We decided to start the project early.',
+              exampleTranslation: 'Biz loyihani erta boshlashga qaror qildik.',
+            },
+            {
+              term: 'eaten',
+              meaning: 'yegan (eat fe’li V3)',
+              exampleSentence: 'I have already eaten breakfast.',
+              exampleTranslation: 'Men nonushta qilib bo‘lganman.',
+            },
+            {
+              term: 'ate',
+              meaning: 'yedim (eat fe’li V2)',
+              exampleSentence: 'We ate fresh bread and cheese.',
+              exampleTranslation: 'Biz yangi non va pishloq yedik.',
+            },
+            {
+              term: 'written',
+              meaning: 'yozilgan (write fe’li V3)',
+              exampleSentence: 'She has written three letters today.',
+              exampleTranslation: 'U bugun uchta xat yozdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2485,6 +3689,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Used To',
           explanation:
             'Used to + fe’lning asosiy shakli hozir o‘zgargan eski odat yoki holatni bildiradi. Savolda Did … use to, inkorda didn’t use to ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'used to play',
+              meaning: 'o‘ynar edim / o‘ynardim',
+              exampleSentence: 'I used to play chess every afternoon.',
+              exampleTranslation: 'Ilgari har tushdan keyin shaxmat o‘ynardim.',
+            },
+            {
+              term: 'used to live',
+              meaning: 'yashar edi',
+              exampleSentence: 'My family used to live in a small village.',
+              exampleTranslation: 'Oilam ilgari kichik qishloqda yashagan.',
+            },
+            {
+              term: 'used to have',
+              meaning: 'bor edi (ilgari)',
+              exampleSentence: 'She used to have long hair when she was younger.',
+              exampleTranslation: 'Yoshligida uning sochlari uzun bo‘lardi.',
+            },
+            {
+              term: "didn't use to like",
+              meaning: 'yoqtirmas edim',
+              exampleSentence: "I didn't use to like vegetables as a child.",
+              exampleTranslation: 'Bolaligimda sabzavotlarni yoqtirmas edim.',
+            },
+            {
+              term: 'Did you use to...?',
+              meaning: 'Qilar edingizmi? (ilgari)',
+              exampleSentence: 'Did you use to walk to school every day?',
+              exampleTranslation: 'Ilgari maktabga har kuni piyoda borarmidingiz?',
+            },
+            {
+              term: 'used to be',
+              meaning: 'bo‘lar edi',
+              exampleSentence: 'There used to be a cinema in this street.',
+              exampleTranslation: 'Ilgari bu ko‘chada kinoteatr bo‘lardi.',
+            },
+            {
+              term: 'used to wake up',
+              meaning: 'uyg‘onardim',
+              exampleSentence: 'I used to wake up very late during holidays.',
+              exampleTranslation: 'Ta’tilda juda kech uyg‘onardim.',
+            },
+            {
+              term: "didn't use to drink",
+              meaning: 'ichmas edim',
+              exampleSentence: "He didn't use to drink coffee, but now he does.",
+              exampleTranslation: 'U ilgari kofe ichmasdi, hozir esa ichadi.',
+            },
+            {
+              term: 'used to travel',
+              meaning: 'sayohat qilardi',
+              exampleSentence: 'They used to travel together every summer.',
+              exampleTranslation: 'Ular har yozda birga sayohat qilishardi.',
+            },
+            {
+              term: 'used to smoke',
+              meaning: 'chekar edi',
+              exampleSentence: 'My uncle used to smoke, but he stopped last year.',
+              exampleTranslation: 'Amakim ilgari sigaret chekardi, lekin o‘tgan yili tashladi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2563,6 +3829,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Present Continuous for Future Arrangements',
           explanation:
             'Present Continuous kelajak vaqti ko‘rsatilganda oldindan kelishilgan rejani ham bildiradi.',
+          vocabulary: [
+            {
+              term: 'meeting',
+              meaning: 'uchrashyapti / uchrashadi',
+              exampleSentence: 'I am meeting Lola at six tomorrow.',
+              exampleTranslation: 'Ertaga soat oltida Lola bilan uchrashaman.',
+            },
+            {
+              term: 'flying to',
+              meaning: 'uchib ketyapti',
+              exampleSentence: 'He is flying to London next Monday.',
+              exampleTranslation: 'U kelasi dushanba kuni Londonga uchib ketyapti.',
+            },
+            {
+              term: 'having dinner',
+              meaning: 'kechki ovqatni yemoqchi',
+              exampleSentence: 'We are having dinner at an Italian restaurant tonight.',
+              exampleTranslation: 'Bugun oqshom italyan restoranida ovqatlanamiz.',
+            },
+            {
+              term: 'starting',
+              meaning: 'boshlayapti / boshlaydi',
+              exampleSentence: 'She is starting her new job on Monday.',
+              exampleTranslation: 'U dushanba kuni yangi ishini boshlaydi.',
+            },
+            {
+              term: 'staying at home',
+              meaning: 'uyda qolmoqchi',
+              exampleSentence: 'I am staying at home this evening to study.',
+              exampleTranslation: 'Bugun kechqurun dars qilish uchun uyda qolaman.',
+            },
+            {
+              term: 'leaving tomorrow',
+              meaning: 'ertaga jo‘nab ketyapti',
+              exampleSentence: 'The delegation is leaving tomorrow morning.',
+              exampleTranslation: 'Delegatsiya ertaga ertalab jo‘nab ketadi.',
+            },
+            {
+              term: 'playing tennis',
+              meaning: 'tennis o‘ynamoqchi',
+              exampleSentence: 'They are playing tennis together on Saturday.',
+              exampleTranslation: 'Ular shanba kuni birga tennis o‘ynashadi.',
+            },
+            {
+              term: 'visiting my parents',
+              meaning: 'ota-onamni ko‘rgani bormoqchiman',
+              exampleSentence: 'I am visiting my parents this coming weekend.',
+              exampleTranslation:
+                'Yaqinlashib kelayotgan dam olish kunlarida ota-onamnikiga boraman.',
+            },
+            {
+              term: 'taking an exam',
+              meaning: 'imtihon topshirmoqchi',
+              exampleSentence: 'We are taking our final English exam next Friday.',
+              exampleTranslation: 'Kelasi juma kuni oxirgi ingliz tili imtihonimizni topshiramiz.',
+            },
+            {
+              term: 'coming to the party',
+              meaning: 'ziyofatga kelyaptimi',
+              exampleSentence: 'Are you coming to the birthday party tonight?',
+              exampleTranslation: 'Bugun kechqurun tug‘ilgan kun kechasiga kelasizmi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2641,6 +3970,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Be Going To',
           explanation:
             'Am/is/are + going to + fe’lning asosiy shakli oldindan qilingan niyatni yoki hozirgi belgiga asoslangan taxminni bildiradi.',
+          vocabulary: [
+            {
+              term: 'is going to rain',
+              meaning: 'yomg‘ir yog‘moqchi',
+              exampleSentence: 'Look at the dark clouds; it is going to rain.',
+              exampleTranslation: 'Qora bulutlarga qarang; yomg‘ir yog‘moqchi.',
+            },
+            {
+              term: 'am going to buy',
+              meaning: 'sotib olmoqchiman',
+              exampleSentence: 'I am going to buy a new smartphone next month.',
+              exampleTranslation: 'Kelasi oy yangi smartfon sotib olmoqchiman.',
+            },
+            {
+              term: 'is going to fall',
+              meaning: 'yiqilib tushmoqchi',
+              exampleSentence: 'Be careful! That ladder is going to fall.',
+              exampleTranslation: 'Ehtiyot bo‘ling! Narvon yiqilib tushmoqchi.',
+            },
+            {
+              term: 'are going to visit',
+              meaning: 'bormoqchimiz / ziyorat qilmoqchimiz',
+              exampleSentence: 'We are going to visit Samarkand in spring.',
+              exampleTranslation: 'Bahorda Samarqandga bormoqchimiz.',
+            },
+            {
+              term: 'am not going to eat',
+              meaning: 'yemoqchi emasman',
+              exampleSentence: 'I am not going to eat fast food anymore.',
+              exampleTranslation: 'Men boshqa tez tayyorlanadigan taom yemoqchi emasman.',
+            },
+            {
+              term: 'What are you going to do?',
+              meaning: 'Nima qilmoqchisiz?',
+              exampleSentence: 'What are you going to do after graduation?',
+              exampleTranslation: 'Universitetni bitirgandan keyin nima qilmoqchisiz?',
+            },
+            {
+              term: 'is going to be late',
+              meaning: 'kechikmoqchi / kechikadiganga o‘xshaydi',
+              exampleSentence: 'Hurry up! We are going to be late for class.',
+              exampleTranslation: 'Tezroq bo‘ling! Darsga kechikadiganga o‘xshaymiz.',
+            },
+            {
+              term: 'is going to learn',
+              meaning: 'o‘rganmoqchi',
+              exampleSentence: 'She is going to learn how to drive this summer.',
+              exampleTranslation: 'U bu yozda mashina haydashni o‘rganmoqchi.',
+            },
+            {
+              term: 'are they going to move?',
+              meaning: 'ko‘chib o‘tishmoqchimi?',
+              exampleSentence: 'Are they going to move to another apartment?',
+              exampleTranslation: 'Ular boshqa xonadonga ko‘chib o‘tishmoqchimi?',
+            },
+            {
+              term: 'am going to cook',
+              meaning: 'tayyorlamoqchiman',
+              exampleSentence: 'I am going to cook delicious pilaf for our guests.',
+              exampleTranslation: 'Mehmonlarimiz uchun mazali palov tayyorlamoqchiman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2719,6 +4110,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Will and Shall for Decisions and Offers',
           explanation:
             'Will + fe’lning asosiy shakli gapirayotgan paytda qilingan qaror yoki yordam taklifini bildirishi mumkin. Shall I…? yordam taklif qilish, Shall we…? birgalikda nimadir qilishni taklif etish uchun ishlatiladi.',
+          vocabulary: [
+            {
+              term: "I'll answer",
+              meaning: 'men javob beraman',
+              exampleSentence: "The phone is ringing. I'll answer it.",
+              exampleTranslation: 'Telefon jiringlayapti. Men javob beraman.',
+            },
+            {
+              term: "I'll help you",
+              meaning: 'sizga yordam beraman',
+              exampleSentence: "Those bags look heavy. I'll help you carry them.",
+              exampleTranslation: 'U sumkalar og‘ir ko‘rinyapti. Ko‘tarishingizga yordam beraman.',
+            },
+            {
+              term: "I'll have",
+              meaning: 'men ... olaman (buyurtmada)',
+              exampleSentence: "I'll have a cup of black coffee, please.",
+              exampleTranslation: 'Menga bir piyola qora kofe, iltimos.',
+            },
+            {
+              term: 'Shall I open...?',
+              meaning: 'Ochaymi? (taklif)',
+              exampleSentence: 'It is hot inside. Shall I open the window?',
+              exampleTranslation: 'Ichkari issiq ekan. Derazani ochaymi?',
+            },
+            {
+              term: 'Shall we go?',
+              meaning: 'Ketsakmikin? / Boraylikmi?',
+              exampleSentence: 'It is getting late. Shall we go home now?',
+              exampleTranslation: 'Kech bo‘lyapti. Uyga ketaylikmi?',
+            },
+            {
+              term: "I won't tell",
+              meaning: 'aytmayman (va’da)',
+              exampleSentence: "Don't worry, I won't tell anyone your secret.",
+              exampleTranslation: 'Xavotir olmang, sirringizni hech kimga aytmayman.',
+            },
+            {
+              term: "I'll call you",
+              meaning: 'sizga qo‘ng‘iroq qilaman',
+              exampleSentence: "I'll call you as soon as I arrive at the hotel.",
+              exampleTranslation: 'Mehmonxonaga yetib borishim bilanoq sizga qo‘ng‘iroq qilaman.',
+            },
+            {
+              term: "I'll pay",
+              meaning: 'men to‘layman',
+              exampleSentence: "Put your wallet away; I'll pay for the lunch.",
+              exampleTranslation: 'Hamyoningizni olib qo‘ying; tushlik uchun men to‘layman.',
+            },
+            {
+              term: 'Shall I carry...?',
+              meaning: 'Ko‘tarib beraymi?',
+              exampleSentence: 'Shall I carry that suitcase for you?',
+              exampleTranslation: 'U chamadonni ko‘tarib beraymi?',
+            },
+            {
+              term: "I'll take it",
+              meaning: 'men buni olaman',
+              exampleSentence: "This blue jacket fits me well. I'll take it.",
+              exampleTranslation: 'Bu ko‘k kurtka menga loyiq ekan. Men buni olaman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2797,6 +4250,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Will and Shall for Predictions',
           explanation:
             'Will + fe’lning asosiy shakli kelajak haqida fikr yoki taxmin bildiradi. Inkor shakli won’t. Britaniya inglizchasida I va we bilan shall rasmiyroq shakl sifatida ham uchraydi.',
+          vocabulary: [
+            {
+              term: 'will win',
+              meaning: 'g‘alaba qozonadi',
+              exampleSentence: 'I think our national football team will win the match.',
+              exampleTranslation: 'O‘ylaymanki, milliy futbol terma jamoamiz g‘alaba qozonadi.',
+            },
+            {
+              term: "won't take long",
+              meaning: 'ko‘p vaqt olmaydi',
+              exampleSentence: "Don't worry, the repair work won't take long.",
+              exampleTranslation: 'Xavotir olmang, ta’mirlash ishlari ko‘p vaqt olmaydi.',
+            },
+            {
+              term: 'will pass',
+              meaning: 'o‘tadi / topshiradi',
+              exampleSentence: 'If you study hard, you will pass your examination.',
+              exampleTranslation: 'Agar qattiq o‘qisangiz, imtihoningizdan o‘tasiz.',
+            },
+            {
+              term: 'will be sunny',
+              meaning: 'quyoshli bo‘ladi',
+              exampleSentence: 'The weather forecast says it will be sunny tomorrow.',
+              exampleTranslation: 'Ob-havo ma’lumotida aytilishicha, ertaga havo quyoshli bo‘ladi.',
+            },
+            {
+              term: 'will love',
+              meaning: 'yoqtirib qoladi / yoqadi',
+              exampleSentence: 'You will love this new historical book.',
+              exampleTranslation: 'Bu yangi tarixiy kitob sizga juda yoqadi.',
+            },
+            {
+              term: "won't cost",
+              meaning: 'qimmatga tushmaydi',
+              exampleSentence: "Buying tickets online won't cost much money.",
+              exampleTranslation: 'Chiptalarni onlayn xarid qilish ko‘p pulga tushmaydi.',
+            },
+            {
+              term: 'will be late',
+              meaning: 'kechikadi',
+              exampleSentence: 'There is heavy traffic, so the bus will be late.',
+              exampleTranslation: 'Tirbandlik katta, shuning uchun avtobus kechikadi.',
+            },
+            {
+              term: 'will be famous',
+              meaning: 'mashhur bo‘ladi',
+              exampleSentence: 'One day, that talented singer will be famous.',
+              exampleTranslation: 'Bir kun kelib, bu iqtidorli xonanda mashhur bo‘ladi.',
+            },
+            {
+              term: "won't rain",
+              meaning: 'yog‘maydi',
+              exampleSentence: "Look at the clear blue sky; it won't rain today.",
+              exampleTranslation: 'Musaffo moviy osmonga qarang; bugun yomg‘ir yog‘maydi.',
+            },
+            {
+              term: 'will arrive soon',
+              meaning: 'tez orada yetib keladi',
+              exampleSentence: 'Our special guests will arrive soon.',
+              exampleTranslation: 'Hurmatli mehmonlarimiz tez orada yetib kelishadi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2875,6 +4390,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Might',
           explanation:
             'Might + fe’lning asosiy shakli biror ish bo‘lishi mumkinligini bildiradi. Might not ish bo‘lmasligi mumkinligini anglatadi.',
+          vocabulary: [
+            {
+              term: 'might go',
+              meaning: 'borishim mumkin',
+              exampleSentence: 'I might go to Samarkand this weekend, but I am not sure.',
+              exampleTranslation:
+                'Bu dam olish kunlari Samarqandga borishim mumkin, lekin aniq bilmayman.',
+            },
+            {
+              term: 'might rain',
+              meaning: 'yog‘ishi mumkin',
+              exampleSentence: 'Take an umbrella with you; it might rain later.',
+              exampleTranslation: 'O‘zingiz bilan soyabon oling; keyinroq yomg‘ir yog‘ishi mumkin.',
+            },
+            {
+              term: 'might not come',
+              meaning: 'kelmasligi mumkin',
+              exampleSentence: 'She might not come to the meeting because she is unwell.',
+              exampleTranslation: 'U betob bo‘lgani uchun yig‘ilishga kelmasligi mumkin.',
+            },
+            {
+              term: 'might be',
+              meaning: 'bo‘lishi mumkin',
+              exampleSentence: 'His phone is switched off; he might be on the plane.',
+              exampleTranslation: 'Uning telefoni o‘chiq; u samolyotda bo‘lishi mumkin.',
+            },
+            {
+              term: 'might buy',
+              meaning: 'sotib olishi mumkin',
+              exampleSentence: 'He might buy that car if the price is reasonable.',
+              exampleTranslation: 'Agar narxi ma’qul bo‘lsa, u bu mashinani sotib olishi mumkin.',
+            },
+            {
+              term: 'might not have',
+              meaning: 'bo‘lmasligi mumkin',
+              exampleSentence: 'They might not have enough time to finish the essay.',
+              exampleTranslation: 'Ularda inshoni tugatishga yetarli vaqt bo‘lmasligi mumkin.',
+            },
+            {
+              term: 'might see',
+              meaning: 'ko‘rishim mumkin',
+              exampleSentence: 'I might see my old classmates at the conference.',
+              exampleTranslation: 'Konferensiyada eski sinfdoshlarimni ko‘rib qolishim mumkin.',
+            },
+            {
+              term: 'might call',
+              meaning: 'qo‘ng‘iroq qilishi mumkin',
+              exampleSentence: 'Keep your phone near you; the doctor might call.',
+              exampleTranslation:
+                'Telefoningizni yoningizda saqlang; shifokor qo‘ng‘iroq qilishi mumkin.',
+            },
+            {
+              term: 'might lose',
+              meaning: 'yutqazib qo‘yishi mumkin',
+              exampleSentence: 'The opponent is strong, so our team might lose.',
+              exampleTranslation: 'Raqib kuchli, shuning uchun jamoamiz yutqazib qo‘yishi mumkin.',
+            },
+            {
+              term: 'might stay',
+              meaning: 'qolishim mumkin',
+              exampleSentence: 'I am very tired, so I might stay at home tonight.',
+              exampleTranslation:
+                'Juda charchadim, shuning uchun bugun kechqurun uyda qolishim mumkin.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -2953,6 +4533,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Can and Could',
           explanation:
             'Can hozirgi qobiliyatni, could o‘tmishdagi umumiy qobiliyatni bildiradi. Ikkalasidan keyin fe’lning asosiy shakli keladi.',
+          vocabulary: [
+            {
+              term: 'can speak',
+              meaning: 'gapira oladi',
+              exampleSentence: 'She can speak three languages fluently.',
+              exampleTranslation: 'U uchta tilda ravon gapira oladi.',
+            },
+            {
+              term: 'cannot swim',
+              meaning: 'suza olmaydi',
+              exampleSentence: "I cannot swim, so I don't go into deep water.",
+              exampleTranslation: 'Men suza olmayman, shuning uchun chuqur suvga kirmayman.',
+            },
+            {
+              term: 'could read',
+              meaning: 'o‘qiy olar edi',
+              exampleSentence: 'He could read books when he was only four years old.',
+              exampleTranslation: 'U bor-yo‘g‘i to‘rt yoshida kitob o‘qiy olardi.',
+            },
+            {
+              term: "couldn't sleep",
+              meaning: 'uxlay olmadim',
+              exampleSentence: "I was worried and couldn't sleep well last night.",
+              exampleTranslation: 'Xavotirlanib, kecha tunda yaxshi uxlay olmadim.',
+            },
+            {
+              term: 'Can you help me?',
+              meaning: 'Menga yordam bera olasizmi?',
+              exampleSentence: 'Can you help me with this heavy box, please?',
+              exampleTranslation: 'Iltimos, bu og‘ir qutini ko‘tarishga yordam bera olasizmi?',
+            },
+            {
+              term: 'Could you repeat?',
+              meaning: 'Qaytara olasizmi? (muloyim)',
+              exampleSentence: 'Could you repeat that sentence more slowly, please?',
+              exampleTranslation: 'Iltimos, o‘sha gapni sekinroq qaytara olasizmi?',
+            },
+            {
+              term: 'can drive',
+              meaning: 'hayday oladi',
+              exampleSentence: 'My older brother can drive a car very safely.',
+              exampleTranslation: 'Akam mashinani juda xavfsiz hayday oladi.',
+            },
+            {
+              term: 'could play',
+              meaning: 'chala olar edi',
+              exampleSentence: 'My grandmother could play the piano beautifully.',
+              exampleTranslation: 'Buvim pianinoni chiroyli chala olardi.',
+            },
+            {
+              term: 'cannot find',
+              meaning: 'topa olmayapman',
+              exampleSentence: 'I cannot find my apartment keys anywhere.',
+              exampleTranslation: 'Xonadonim kalitlarini hech qayerdan topa olmayapman.',
+            },
+            {
+              term: "couldn't come",
+              meaning: 'kela olmadi',
+              exampleSentence: "She couldn't come to class because she was ill.",
+              exampleTranslation: 'U kasal bo‘lgani uchun darsga kela olmadi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3031,6 +4673,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Must, Mustn’t and Needn’t',
           explanation:
             'Must biror ish zarurligini bildiradi. Mustn’t taqiqni, needn’t esa ishni qilish shart emasligini bildiradi.',
+          vocabulary: [
+            {
+              term: 'must study',
+              meaning: 'o‘qishim shart / kerak',
+              exampleSentence: 'I must study hard to pass the IELTS exam.',
+              exampleTranslation: 'IELTS imtihonidan o‘tish uchun qattiq o‘qishim kerak.',
+            },
+            {
+              term: "mustn't park",
+              meaning: 'mashina qo‘yish taqiqlanadi',
+              exampleSentence: "You mustn't park your car in front of the hospital.",
+              exampleTranslation: 'Shifoxona ro‘parasida mashina qoldirish taqiqlanadi.',
+            },
+            {
+              term: "needn't hurry",
+              meaning: 'shoshilish shart emas',
+              exampleSentence: "We have plenty of time, so you needn't hurry.",
+              exampleTranslation: 'Vaqtimiz bemalol, shuning uchun shoshilishingiz shart emas.',
+            },
+            {
+              term: 'must remember',
+              meaning: 'esda tutishim shart',
+              exampleSentence: 'I must remember to buy milk on my way home.',
+              exampleTranslation: 'Uyga qaytayotganda sut sotib olishni unutmasligim shart.',
+            },
+            {
+              term: "mustn't touch",
+              meaning: 'tegish taqiqlanadi',
+              exampleSentence: "Visitors mustn't touch the paintings in the museum.",
+              exampleTranslation: 'Muzeydagi rasmlarga teginish qat’iyan taqiqlanadi.',
+            },
+            {
+              term: "needn't pay",
+              meaning: 'to‘lash shart emas',
+              exampleSentence: "Entry is free today, so you needn't pay.",
+              exampleTranslation: 'Bugun kirish bepul, shuning uchun to‘lashingiz shart emas.',
+            },
+            {
+              term: 'must wear',
+              meaning: 'kiyish majburiy',
+              exampleSentence: 'All factory workers must wear protective helmets.',
+              exampleTranslation: 'Barcha zavod ishchilari himoya kaskalarini kiyishlari shart.',
+            },
+            {
+              term: "mustn't tell",
+              meaning: 'aytmasligingiz kerak (taqiq)',
+              exampleSentence: "This is a secret; you mustn't tell anyone.",
+              exampleTranslation: 'Bu sir; hech kimga aytmasligingiz kerak.',
+            },
+            {
+              term: "needn't bring",
+              meaning: 'olib kelish shart emas',
+              exampleSentence: "You needn't bring food; we will provide lunch.",
+              exampleTranslation:
+                'Oziq-ovqat olib kelishingiz shart emas; tushlikni o‘zimiz beramiz.',
+            },
+            {
+              term: 'must listen',
+              meaning: 'quloq solishi shart',
+              exampleSentence: 'Students must listen carefully to the instructions.',
+              exampleTranslation: 'Talabalar ko‘rsatmalarga diqqat bilan quloq solishlari shart.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3110,6 +4815,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Should',
           explanation:
             'Should + fe’lning asosiy shakli maslahat beradi. Shouldn’t biror ishni qilmaslikni maslahat beradi. Savolda should egadan oldin keladi.',
+          vocabulary: [
+            {
+              term: 'should see a doctor',
+              meaning: 'shifokorga ko‘rinishingiz ma’qul',
+              exampleSentence: 'You look pale; you should see a doctor today.',
+              exampleTranslation: 'Rangingiz oqargan; bugun shifokorga ko‘ringaningiz ma’qul.',
+            },
+            {
+              term: "shouldn't drink",
+              meaning: 'ichmasligingiz kerak',
+              exampleSentence: "You shouldn't drink cold drinks when you have a sore throat.",
+              exampleTranslation:
+                'Tomog‘ingiz og‘riyotganda sovuq ichimliklar ichmasligingiz kerak.',
+            },
+            {
+              term: 'should drink more water',
+              meaning: 'ko‘proq suv ichishi kerak',
+              exampleSentence: 'It is hot outside, so everyone should drink more water.',
+              exampleTranslation: 'Tashqari issiq, shuning uchun hamma ko‘proq suv ichishi kerak.',
+            },
+            {
+              term: "shouldn't stay up late",
+              meaning: 'kechgacha bedor o‘tirmasligingiz kerak',
+              exampleSentence: "You have an exam tomorrow; you shouldn't stay up late.",
+              exampleTranslation:
+                'Ertaga imtihoningiz bor; kechgacha bedor o‘tirmasligingiz kerak.',
+            },
+            {
+              term: 'should apologize',
+              meaning: 'kechirim so‘rashi ma’qul',
+              exampleSentence: 'He was rude to the waiter; he should apologize.',
+              exampleTranslation: 'U ofitsiantga qo‘pollik qildi; kechirim so‘rashi ma’qul.',
+            },
+            {
+              term: 'What should I do?',
+              meaning: 'Nima qilishim kerak?',
+              exampleSentence: 'I lost my library card. What should I do?',
+              exampleTranslation: 'Kutubxona guvohnomamni yo‘qotib qo‘ydim. Nima qilishim kerak?',
+            },
+            {
+              term: 'should practice',
+              meaning: 'mashq qilishi kerak',
+              exampleSentence: 'To speak fluently, you should practice every single day.',
+              exampleTranslation: 'Ravon gapirish uchun har kuni mashq qilishingiz kerak.',
+            },
+            {
+              term: "shouldn't eat so much sugar",
+              meaning: 'uncha ko‘p shakar yemaslik kerak',
+              exampleSentence: "Children shouldn't eat so much sugar before bedtime.",
+              exampleTranslation:
+                'Bolalar uxlashdan oldin bunchalik ko‘p shakar yemasliklari kerak.',
+            },
+            {
+              term: 'should ask',
+              meaning: 'so‘rashingiz kerak',
+              exampleSentence: "If you don't understand the task, you should ask the teacher.",
+              exampleTranslation:
+                'Agar topshiriqni tushunmasangiz, o‘qituvchidan so‘rashingiz kerak.',
+            },
+            {
+              term: 'should take a break',
+              meaning: 'dam olishingiz kerak',
+              exampleSentence: 'You have worked for five hours; you should take a break.',
+              exampleTranslation: 'Besh soat ishladingiz; biroz tanaffus qilishingiz kerak.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3188,6 +4959,73 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Have To',
           explanation:
             'Hozirgi zamonda have to yoki has to, o‘tgan zamonda had to ishlatiladi. Don’t have to ishni qilish shart emasligini bildiradi.',
+          vocabulary: [
+            {
+              term: 'have to wake up',
+              meaning: 'uyg‘onishim kerak / majburman',
+              exampleSentence: 'I have to wake up at six every weekday.',
+              exampleTranslation: 'Ish kunlarida har kuni soat oltida uyg‘onishim kerak.',
+            },
+            {
+              term: 'has to wear',
+              meaning: 'kiyishga majbur',
+              exampleSentence: 'A doctor has to wear a white coat at the clinic.',
+              exampleTranslation: 'Shifokor klinikada oq xalat kiyishi shart.',
+            },
+            {
+              term: "don't have to pay",
+              meaning: 'to‘lash shart emas',
+              exampleSentence: "Students don't have to pay for using the library.",
+              exampleTranslation:
+                'Talabalar kutubxonadan foydalanish uchun pul to‘lashlari shart emas.',
+            },
+            {
+              term: 'had to wait',
+              meaning: 'kutishga to‘g‘ri keldi',
+              exampleSentence: 'The bus was late, so we had to wait in the rain.',
+              exampleTranslation:
+                'Avtobus kechikdi, shuning uchun yomg‘irda kutishimizga to‘g‘ri keldi.',
+            },
+            {
+              term: 'Do you have to work?',
+              meaning: 'Ishlashingiz kerakmi?',
+              exampleSentence: 'Do you have to work on Saturday mornings?',
+              exampleTranslation: 'Shanba kuni ertalab ishlashingiz kerakmi?',
+            },
+            {
+              term: "doesn't have to cook",
+              meaning: 'ovqat tayyorlashi shart emas',
+              exampleSentence: "She doesn't have to cook today because we have food.",
+              exampleTranslation: 'U bugun ovqat tayyorlashi shart emas, chunki ovqatimiz bor.',
+            },
+            {
+              term: 'had to cancel',
+              meaning: 'bekor qilishga to‘g‘ri keldi',
+              exampleSentence: 'He was ill, so he had to cancel his appointment.',
+              exampleTranslation:
+                'U kasal bo‘lib qoldi, shuning uchun uchrashuvini bekor qilishga to‘g‘ri keldi.',
+            },
+            {
+              term: 'have to show',
+              meaning: 'ko‘rsatishingiz shart',
+              exampleSentence: 'Passengers have to show their boarding passes at the gate.',
+              exampleTranslation:
+                'Yo‘lovchilar chiqish joyida bortga chiqish talonlarini ko‘rsatishlari kerak.',
+            },
+            {
+              term: "doesn't have to get up",
+              meaning: 'turishi shart emas',
+              exampleSentence: "He doesn't have to get up early on Sundays.",
+              exampleTranslation: 'U yakshanba kunlari erta turishi shart emas.',
+            },
+            {
+              term: 'had to walk',
+              meaning: 'piyoda yurishga to‘g‘ri keldi',
+              exampleSentence: 'Our car broke down, so we had to walk home.',
+              exampleTranslation:
+                'Mashinamiz buzilib qoldi, shuning uchun uyga piyoda borishga to‘g‘ri keldi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3266,6 +5104,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Would You Like…? and I’d Like…',
           explanation:
             'Would you like…? muloyim taklif qilish uchun ishlatiladi. I’d like istakni bildiradi. Ot bevosita, fe’l esa to bilan keladi.',
+          vocabulary: [
+            {
+              term: 'Would you like some tea?',
+              meaning: 'Choy ichasizmi?',
+              exampleSentence: 'Would you like some tea or would you prefer coffee?',
+              exampleTranslation: 'Choy ichasizmi yoki qahvani afzal ko‘rasizmi?',
+            },
+            {
+              term: "I'd like to order",
+              meaning: 'buyurtma bermoqchiman',
+              exampleSentence: "I'd like to order a fresh salad, please.",
+              exampleTranslation: 'Menga yangi salat bersangiz, iltimos.',
+            },
+            {
+              term: 'Would you like to come?',
+              meaning: 'Kelishni istaysizmi?',
+              exampleSentence: 'We are having a picnic; would you like to come with us?',
+              exampleTranslation: 'Biz piknik qilyapmiz; biz bilan borishni istaysizmi?',
+            },
+            {
+              term: "I'd like some water",
+              meaning: 'suv ichmoqchiman',
+              exampleSentence: "I'd like a glass of mineral water, please.",
+              exampleTranslation: 'Iltimos, menga bir stakan ma’danli suv bersangiz.',
+            },
+            {
+              term: 'What would you like?',
+              meaning: 'Nima xohlaysiz / xohlardingiz?',
+              exampleSentence: 'Good evening, what would you like for dessert?',
+              exampleTranslation: 'Xayrli kech, shirinlikka nima buyurasiz?',
+            },
+            {
+              term: "I'd like to ask",
+              meaning: 'so‘ramoqchiman',
+              exampleSentence: "I'd like to ask a question about the test schedule.",
+              exampleTranslation: 'Imtihon jadvali haqida bitta savol so‘ramoqchiman.',
+            },
+            {
+              term: 'Would you like to join?',
+              meaning: 'Qo‘shilishni xohlaysizmi?',
+              exampleSentence: 'We are playing table tennis; would you like to join us?',
+              exampleTranslation: 'Biz stol tennisi o‘ynayapmiz; bizga qo‘shilishni xohlaysizmi?',
+            },
+            {
+              term: "I'd love to",
+              meaning: 'Jonim bilan / bajonidil',
+              exampleSentence: "Would you like to go to the cinema? — Yes, I'd love to.",
+              exampleTranslation: 'Kinoga borishni xohlaysizmi? — Ha, bajonidil.',
+            },
+            {
+              term: "I'd like to try",
+              meaning: 'tatib ko‘rmoqchiman',
+              exampleSentence: "I'd like to try this traditional Uzbek dish.",
+              exampleTranslation: 'Ushbu an’anaviy o‘zbek taomini tatib ko‘rmoqchiman.',
+            },
+            {
+              term: 'Would you like another cup?',
+              meaning: 'Yana bir finjon ichasizmi?',
+              exampleSentence: 'Would you like another cup of green tea?',
+              exampleTranslation: 'Yana bir finjon ko‘k choy ichasizmi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3343,6 +5243,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'There Is and There Are',
           explanation: 'Birlik uchun there is, ko‘plik uchun there are ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'There is a park',
+              meaning: 'bog‘ bor',
+              exampleSentence: 'There is a large public park near our house.',
+              exampleTranslation: 'Uyimiz yaqinida katta xiyobon bor.',
+            },
+            {
+              term: 'There are many books',
+              meaning: 'ko‘p kitoblar bor',
+              exampleSentence: 'There are many interesting books in the university library.',
+              exampleTranslation: 'Universitet kutubxonasida ko‘plab qiziqarli kitoblar bor.',
+            },
+            {
+              term: 'Is there a pharmacy?',
+              meaning: 'Dorixona bormi?',
+              exampleSentence: 'Excuse me, is there a 24-hour pharmacy nearby?',
+              exampleTranslation: 'Kechirasiz, yaqin atrofda tunu-kun ishlaydigan dorixona bormi?',
+            },
+            {
+              term: 'Are there any seats?',
+              meaning: 'O‘rinlar bormi?',
+              exampleSentence: 'Are there any free seats left in the auditorium?',
+              exampleTranslation: 'Zalda bo‘sh o‘rinlar qolganmi?',
+            },
+            {
+              term: "There isn't any milk",
+              meaning: 'hech qancha sut yo‘q',
+              exampleSentence: "There isn't any milk left in the fridge.",
+              exampleTranslation: 'Muzlatgichda hech qancha sut qolmabdi.',
+            },
+            {
+              term: "There aren't any cars",
+              meaning: 'mashinalar yo‘q',
+              exampleSentence: "This is a pedestrian street, so there aren't any cars.",
+              exampleTranslation: 'Bu piyodalar ko‘chasi, shuning uchun bu yerda mashinalar yo‘q.',
+            },
+            {
+              term: 'There is a problem',
+              meaning: 'muammo bor',
+              exampleSentence: 'There is a small technical problem with my computer.',
+              exampleTranslation: 'Kompyuterimda kichik texnik muammo bor.',
+            },
+            {
+              term: 'How many people are there?',
+              meaning: 'Nechta odam bor?',
+              exampleSentence: 'How many people are there in your English study group?',
+              exampleTranslation: 'Ingliz tili guruhingizda nechta kishi bor?',
+            },
+            {
+              term: 'There is an apple',
+              meaning: 'olma bor',
+              exampleSentence: 'There is a red apple on the kitchen table.',
+              exampleTranslation: 'Oshxona stolida qizil olma bor.',
+            },
+            {
+              term: 'There are two chairs',
+              meaning: 'ikkita stul bor',
+              exampleSentence: 'There are two comfortable chairs in the corner.',
+              exampleTranslation: 'Burchakda ikkita qulay stul bor.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Birlik uchun there is, ko‘plik uchun there are ishlatiladi.',
@@ -3423,6 +5385,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'There in Other Tenses',
           explanation:
             'O‘tgan zamonda there was/were, kelajakda there will be, hozirga bog‘liq natijada there has/have been ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'There was an accident',
+              meaning: 'avtohalokat yuz berdi',
+              exampleSentence: 'There was a car accident on the main road this morning.',
+              exampleTranslation: 'Bugun ertalab asosiy yo‘lda avtohalokat yuz berdi.',
+            },
+            {
+              term: 'There were many people',
+              meaning: 'ko‘p odam bor edi',
+              exampleSentence: 'There were many tourists in Samarkand yesterday.',
+              exampleTranslation: 'Kecha Samarqandda ko‘plab sayyohlar bor edi.',
+            },
+            {
+              term: 'There will be a meeting',
+              meaning: 'yig‘ilish bo‘ladi',
+              exampleSentence: 'There will be an important staff meeting tomorrow.',
+              exampleTranslation: 'Ertaga xodimlarning muhim yig‘ilishi bo‘ladi.',
+            },
+            {
+              term: 'There has been a change',
+              meaning: 'o‘zgarish bo‘ldi',
+              exampleSentence: 'There has been a slight change to our exam schedule.',
+              exampleTranslation: 'Imtihon jadvalimizda kichik o‘zgarish bo‘ldi.',
+            },
+            {
+              term: "There won't be any classes",
+              meaning: 'darslar bo‘lmaydi',
+              exampleSentence: "There won't be any classes during the national holiday.",
+              exampleTranslation: 'Milliy bayram kunlarida hech qanday darslar bo‘lmaydi.',
+            },
+            {
+              term: 'Was there any traffic?',
+              meaning: 'Tirbandlik bormidi?',
+              exampleSentence: 'Was there any heavy traffic on your way here?',
+              exampleTranslation: 'Bu yerga kelishingizda qattiq tirbandlik bormidi?',
+            },
+            {
+              term: 'Were there any questions?',
+              meaning: 'Savollar bo‘ldimi?',
+              exampleSentence: 'Were there any questions after the lecture?',
+              exampleTranslation: 'Ma’ruzadan keyin biror savol bo‘ldimi?',
+            },
+            {
+              term: 'There have been many complaints',
+              meaning: 'ko‘plab shikoyatlar bo‘ldi',
+              exampleSentence: 'There have been several complaints about the internet connection.',
+              exampleTranslation: 'Internet aloqasi bo‘yicha bir nechta shikoyatlar bo‘ldi.',
+            },
+            {
+              term: 'There was no electricity',
+              meaning: 'elektr yo‘q edi',
+              exampleSentence: 'There was no electricity in our street last night.',
+              exampleTranslation: 'Kecha tunda ko‘chamizda elektr toki yo‘q edi.',
+            },
+            {
+              term: 'There will be enough food',
+              meaning: 'yetarli ovqat bo‘ladi',
+              exampleSentence: "Don't worry, there will be enough food for everyone.",
+              exampleTranslation: 'Xavotir olmang, hamma uchun yetarli taom bo‘ladi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3500,6 +5524,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'It as Subject',
           explanation: 'Vaqt, ob-havo va masofa haqida gapirganda it gap egasi bo‘lib keladi.',
+          vocabulary: [
+            {
+              term: 'It is raining',
+              meaning: 'yomg‘ir yog‘yapti',
+              exampleSentence: 'Take your coat; it is raining heavily outside.',
+              exampleTranslation: 'Paltoyingizni oling; tashqarida qattiq yomg‘ir yog‘yapti.',
+            },
+            {
+              term: 'It is cold',
+              meaning: 'havo sovuq',
+              exampleSentence: 'It is very cold this morning, so wear a warm hat.',
+              exampleTranslation: 'Bugun ertalab havo juda sovuq, issiq qalpoq kiying.',
+            },
+            {
+              term: "It is ten o'clock",
+              meaning: 'soat o‘n bo‘ldi',
+              exampleSentence: "Hurry up! It is already ten o'clock.",
+              exampleTranslation: 'Tezroq bo‘ling! Soat allaqachon o‘n bo‘ldi.',
+            },
+            {
+              term: 'It is five kilometers',
+              meaning: 'besh kilometr (masofa)',
+              exampleSentence: 'It is about five kilometers from here to the airport.',
+              exampleTranslation: 'Bu yerdan aeroportgacha taxminan besh kilometr.',
+            },
+            {
+              term: 'It is important',
+              meaning: 'muhim',
+              exampleSentence: 'It is important to practice speaking English every day.',
+              exampleTranslation: 'Har kuni ingliz tilida gapirishni mashq qilish muhim.',
+            },
+            {
+              term: 'It is nice to meet you',
+              meaning: 'siz bilan tanishganimdan xursandman',
+              exampleSentence: 'Hello! It is nice to meet you in person.',
+              exampleTranslation: 'Salom! Siz bilan yuzma-yuz ko‘rishganimdan xursandman.',
+            },
+            {
+              term: 'It is dark outside',
+              meaning: 'tashqarida qorong‘i',
+              exampleSentence: "It is getting dark outside; let's turn on the lights.",
+              exampleTranslation: 'Tashqarida qorong‘i tushyapti; keling, chiroqlarni yoqamiz.',
+            },
+            {
+              term: 'It takes thirty minutes',
+              meaning: 'o‘ttiz daqiqa vaqt oladi',
+              exampleSentence: 'It takes thirty minutes to get to the center by metro.',
+              exampleTranslation: 'Metroda markazgacha borish o‘ttiz daqiqa vaqt oladi.',
+            },
+            {
+              term: 'It was sunny',
+              meaning: 'havo quyoshli edi',
+              exampleSentence: 'It was sunny and pleasant all weekend.',
+              exampleTranslation: 'Dam olish kunlari bo‘yi havo quyoshli va yoqimli bo‘ldi.',
+            },
+            {
+              term: 'It is difficult',
+              meaning: 'qiyin',
+              exampleSentence: 'It is difficult to learn a new language without regular practice.',
+              exampleTranslation: 'Muntazam amaliyotsiz yangi tilni o‘rganish qiyin.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Vaqt, ob-havo va masofa haqida gapirganda it gap egasi bo‘lib keladi.',
@@ -3580,6 +5666,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Short Auxiliary Responses',
           explanation:
             'Takrorni oldini olish uchun qisqa javobda asosiy fe’l o‘rnida yordamchi fe’l qolishi mumkin.',
+          vocabulary: [
+            {
+              term: 'Yes, I do.',
+              meaning: 'Ha (shunday qilaman)',
+              exampleSentence: 'Do you live in Tashkent? — Yes, I do.',
+              exampleTranslation: 'Toshkentda yashaysizmi? — Ha.',
+            },
+            {
+              term: "No, she doesn't.",
+              meaning: 'Yo‘q (unday qilmaydi)',
+              exampleSentence: "Does your sister drive a car? — No, she doesn't.",
+              exampleTranslation: 'Singlingiz mashina haydaydimi? — Yo‘q.',
+            },
+            {
+              term: 'Yes, I have.',
+              meaning: 'Ha (shunday qildim)',
+              exampleSentence: 'Have you seen this movie? — Yes, I have.',
+              exampleTranslation: 'Bu kinoni ko‘rganmisiz? — Ha, ko‘rganman.',
+            },
+            {
+              term: "No, I haven't.",
+              meaning: 'Yo‘q (hali qilmadim)',
+              exampleSentence: "Have you finished your homework? — No, I haven't.",
+              exampleTranslation: 'Uy vazifangizni tugatdingizmi? — Yo‘q, hali tugatmadim.',
+            },
+            {
+              term: 'Yes, I can.',
+              meaning: 'Ha, qila olaman',
+              exampleSentence: 'Can you swim across this river? — Yes, I can.',
+              exampleTranslation: 'Bu daryoni suzib o‘ta olasizmi? — Ha, suza olaman.',
+            },
+            {
+              term: "No, I can't.",
+              meaning: 'Yo‘q, qila olmayman',
+              exampleSentence: "Can you speak Spanish? — No, I can't.",
+              exampleTranslation: 'Ispancha gapira olasizmi? — Yo‘q, gapira olmayman.',
+            },
+            {
+              term: 'I do, too.',
+              meaning: 'Men ham',
+              exampleSentence: 'I enjoy classical music. — I do, too.',
+              exampleTranslation: 'Men mumtoz musiqani yoqtiraman. — Men ham.',
+            },
+            {
+              term: 'Neither do I.',
+              meaning: 'Men ham (inkorga nisbatan)',
+              exampleSentence: "I don't like horror films. — Neither do I.",
+              exampleTranslation: 'Men qo‘rqinchli filmlarni yoqtirmayman. — Men ham yoqtirmayman.',
+            },
+            {
+              term: 'I will.',
+              meaning: 'Men shunday qilaman',
+              exampleSentence: "Don't forget to call me tonight. — I will.",
+              exampleTranslation:
+                'Bugun oqshom menga qo‘ng‘iroq qilishni unutmang. — Albatta qo‘ng‘iroq qilaman.',
+            },
+            {
+              term: 'I am, too.',
+              meaning: 'Men ham (holatga nisbatan)',
+              exampleSentence: 'I am tired after the journey. — I am, too.',
+              exampleTranslation: 'Safardan keyin charchadim. — Men ham.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3663,6 +5812,82 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Echo Questions',
           explanation:
             'Hayron bo‘lganda yoki aniqlik kiritganda tegishli yordamchi fe’lni egadan oldin qo‘yib qisqa savol beriladi.',
+          vocabulary: [
+            {
+              term: 'Have you?',
+              meaning: 'Rostdanmi? / Shunaqami? (have bilan)',
+              exampleSentence: "I've passed my final driving test! — Have you? Congratulations!",
+              exampleTranslation:
+                'Oxirgi haydovchilik imtihonimdan o‘tdim! — Rostdanmi? Tabriklayman!',
+            },
+            {
+              term: 'Did you?',
+              meaning: 'Shunday qildingizmi? (did bilan)',
+              exampleSentence: "I lost my apartment key yesterday. — Did you? That's terrible!",
+              exampleTranslation:
+                'Kecha uyimning kalitini yo‘qotib qo‘ydim. — Rostdanmi? Juda yomon bo‘libdi!',
+            },
+            {
+              term: 'Are you?',
+              meaning: 'Shundamisiz? / Chindanmi? (be bilan)',
+              exampleSentence:
+                'I am moving to Samarkand next month. — Are you? That sounds exciting!',
+              exampleTranslation: 'Kelasi oy Samarqandga ko‘chyapman. — Chindanmi? Juda ajoyib-ku!',
+            },
+            {
+              term: 'Can you?',
+              meaning: 'Qila olasizmi? (hayrat)',
+              exampleSentence:
+                "My younger brother can speak four languages. — Can he? That's impressive!",
+              exampleTranslation: 'Ukam to‘rtta tilda gapira oladi. — Rostdanmi? Juda qoyilmaqom!',
+            },
+            {
+              term: 'Is it?',
+              meaning: 'Shunaqami? (it is bilan)',
+              exampleSentence:
+                "The library is closed today for renovation. — Is it? I didn't know that.",
+              exampleTranslation:
+                'Kutubxona bugun ta’mirlash uchun yopiq. — Shunaqami? Men bilmagan edim.',
+            },
+            {
+              term: 'Do you?',
+              meaning: 'Shunaqami? / Yoqtirasizmi?',
+              exampleSentence:
+                'I love drinking green tea without sugar. — Do you? I prefer it sweet.',
+              exampleTranslation:
+                'Men ko‘k choyni shakarsiz ichishni yaxshi ko‘raman. — Shunaqami? Men esa shirinini afzal ko‘raman.',
+            },
+            {
+              term: 'Was it?',
+              meaning: 'Shunday bo‘ldimi?',
+              exampleSentence:
+                'The English test was quite easy today. — Was it? I found it difficult.',
+              exampleTranslation:
+                'Bugungi ingliz tili testi ancha oson bo‘ldi. — Shundaymi? Menga esa qiyin tuyuldi.',
+            },
+            {
+              term: 'Will you?',
+              meaning: 'Shunday qilasizmi?',
+              exampleSentence:
+                'I will help you with your application tomorrow. — Will you? Thank you so much!',
+              exampleTranslation:
+                'Ertaga arizangizni to‘ldirishga yordam beraman. — Shunday qilasizmi? Katta rahmat!',
+            },
+            {
+              term: "Haven't you?",
+              meaning: 'Hali qilmadingizmi?',
+              exampleSentence:
+                "I haven't booked my ticket yet. — Haven't you? The plane is almost full!",
+              exampleTranslation:
+                'Chiptamni hali band qilganim yo‘q. — Hali olmadingizmi? Samolyot deyarli to‘ldi-ku!',
+            },
+            {
+              term: "Doesn't she?",
+              meaning: 'Shunday emasmi? / Qilmaydimi?',
+              exampleSentence: "Lola doesn't eat meat at all. — Doesn't she? Is she a vegetarian?",
+              exampleTranslation: 'Lola umuman go‘sht yemaydi. — Yemaydimi? U vegetarianmi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3742,6 +5967,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Too, Either, So and Neither',
           explanation:
             'Darak gapga qo‘shilish uchun too yoki so, inkorga qo‘shilish uchun either yoki neither ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'I am, too.',
+              meaning: 'Men ham (tasdiqda)',
+              exampleSentence: 'I am happy with the result. — I am, too.',
+              exampleTranslation: 'Natijadan xursandman. — Men ham.',
+            },
+            {
+              term: 'So do I.',
+              meaning: 'Men ham (fe’lga nisbatan)',
+              exampleSentence: 'I love learning foreign languages. — So do I.',
+              exampleTranslation: 'Chet tillarini o‘rganishni yaxshi ko‘raman. — Men ham.',
+            },
+            {
+              term: "I don't either.",
+              meaning: 'Men ham yoqtirmayman / qilmayman',
+              exampleSentence: "I don't drink black coffee. — I don't either.",
+              exampleTranslation: 'Men qora kofe ichmayman. — Men ham ichmayman.',
+            },
+            {
+              term: 'Neither do I.',
+              meaning: 'Men ham (inkorga moslashish)',
+              exampleSentence: "I don't like noisy cities. — Neither do I.",
+              exampleTranslation: 'Shovqinli shaharlarni yoqtirmayman. — Men ham.',
+            },
+            {
+              term: 'So can I.',
+              meaning: 'Men ham qila olaman',
+              exampleSentence: 'She can swim across the pool. — So can I.',
+              exampleTranslation: 'U basseynni suzib o‘ta oladi. — Men ham.',
+            },
+            {
+              term: 'Neither can I.',
+              meaning: 'Men ham qila olmayman',
+              exampleSentence: 'I cannot play tennis. — Neither can I.',
+              exampleTranslation: 'Tennis o‘ynay olmayman. — Men ham o‘ynay olmayman.',
+            },
+            {
+              term: 'So have I.',
+              meaning: 'Menda ham shunday / Men ham qilganman',
+              exampleSentence: 'I have visited Samarkand twice. — So have I.',
+              exampleTranslation: 'Samarqandga ikki marta borganman. — Men ham.',
+            },
+            {
+              term: 'Neither have I.',
+              meaning: 'Men ham qilmaganman',
+              exampleSentence: "I haven't tried sushi yet. — Neither have I.",
+              exampleTranslation: 'Hali sushini tatib ko‘rmaganman. — Men ham.',
+            },
+            {
+              term: 'So was I.',
+              meaning: 'Men ham shunday edim',
+              exampleSentence: 'I was very tired yesterday. — So was I.',
+              exampleTranslation: 'Kecha juda charchagan edim. — Men ham.',
+            },
+            {
+              term: 'Neither was I.',
+              meaning: 'Men ham emas edim',
+              exampleSentence: "I wasn't ready for the test. — Neither was I.",
+              exampleTranslation: 'Testga tayyor emas edim. — Men ham tayyor emasdim.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3825,6 +6112,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Negative Forms',
           explanation:
             'Be, have va modal fe’llardan keyin not keladi. Present Simple va Past Simple inkorida don’t, doesn’t yoki didn’t ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'is not',
+              meaning: 'emas (hozirgi zamon birlik)',
+              exampleSentence: 'He is not in the office right now.',
+              exampleTranslation: 'U hozir ofisda emas.',
+            },
+            {
+              term: "don't like",
+              meaning: 'yoqtirmayman / yoqtirmaymiz',
+              exampleSentence: "We don't like loud traffic noise.",
+              exampleTranslation: 'Biz kuchli mashina shovqinini yoqtirmaymiz.',
+            },
+            {
+              term: "doesn't work",
+              meaning: 'ishlamaydi',
+              exampleSentence: "This ATM machine doesn't work today.",
+              exampleTranslation: 'Bu bankomat bugun ishlamaydi.',
+            },
+            {
+              term: "didn't call",
+              meaning: 'qo‘ng‘iroq qilmadi',
+              exampleSentence: "She didn't call me back yesterday evening.",
+              exampleTranslation: 'U kecha kechqurun menga qayta qo‘ng‘iroq qilmadi.',
+            },
+            {
+              term: 'cannot enter',
+              meaning: 'kira olmaydi',
+              exampleSentence: 'You cannot enter the room without a pass.',
+              exampleTranslation: 'Ruxsatnomasiz xonaga kira olmaysiz.',
+            },
+            {
+              term: "haven't finished",
+              meaning: 'tugatmadim',
+              exampleSentence: "I haven't finished reading the article yet.",
+              exampleTranslation: 'Maqolani o‘qib tugatganim yo‘q hali.',
+            },
+            {
+              term: "wasn't open",
+              meaning: 'ochiq emas edi',
+              exampleSentence: "The grocery store wasn't open this morning.",
+              exampleTranslation: 'Bugun ertalab oziq-ovqat do‘koni ochiq emas edi.',
+            },
+            {
+              term: "weren't at home",
+              meaning: 'uyda emas edilar',
+              exampleSentence: "They weren't at home when I knocked on the door.",
+              exampleTranslation: 'Eshikni taqillatganimda ular uyda emas edilar.',
+            },
+            {
+              term: 'never',
+              meaning: 'hech qachon (inkor ma’nosida)',
+              exampleSentence: 'He never arrives late for his morning classes.',
+              exampleTranslation: 'U ertalabki darslarga hech qachon kechikib kelmaydi.',
+            },
+            {
+              term: "won't forget",
+              meaning: 'unutmayman',
+              exampleSentence: "I won't forget your kind help.",
+              exampleTranslation: 'Sizning samimiy yordamingizni unutmayman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -3906,6 +6255,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Question Word Order',
           explanation: 'Savolda odatda yordamchi fe’l egadan oldin keladi.',
+          vocabulary: [
+            {
+              term: 'Where do they live?',
+              meaning: 'Ular qayerda yashaydi?',
+              exampleSentence: 'Where do they live in Tashkent?',
+              exampleTranslation: 'Ular Toshkentning qayerida yashashadi?',
+            },
+            {
+              term: 'What does this word mean?',
+              meaning: 'Bu so‘z nima ma’noni anglatadi?',
+              exampleSentence: 'What does this English word mean?',
+              exampleTranslation: 'Bu inglizcha so‘z nima ma’noni anglatadi?',
+            },
+            {
+              term: 'When did you arrive?',
+              meaning: 'Qachon yetib keldingiz?',
+              exampleSentence: 'When did you arrive at the airport?',
+              exampleTranslation: 'Aeroportga qachon yetib keldingiz?',
+            },
+            {
+              term: 'Why are you laughing?',
+              meaning: 'Nega kulyapsiz?',
+              exampleSentence: 'Why are you laughing so loudly?',
+              exampleTranslation: 'Nega bunchalik baland kulyapsiz?',
+            },
+            {
+              term: 'How do you go to work?',
+              meaning: 'Ishga qanday borasiz?',
+              exampleSentence: 'How do you go to work every morning?',
+              exampleTranslation: 'Har tong ishga qanday borasiz?',
+            },
+            {
+              term: 'Did you enjoy the film?',
+              meaning: 'Film sizga yoqdimi?',
+              exampleSentence: 'Did you enjoy the historical film last night?',
+              exampleTranslation: 'Kecha tunda tarixiy film sizga yoqdimi?',
+            },
+            {
+              term: 'Can you swim?',
+              meaning: 'Suza olasizmi?',
+              exampleSentence: 'Can you swim in the lake?',
+              exampleTranslation: 'Ko‘lda suza olasizmi?',
+            },
+            {
+              term: 'Have you seen my keys?',
+              meaning: 'Kalitlarimni ko‘rdingizmi?',
+              exampleSentence: 'Have you seen my car keys anywhere?',
+              exampleTranslation: 'Mashinamning kalitlarini biron joyda ko‘rdingizmi?',
+            },
+            {
+              term: 'Where was he born?',
+              meaning: 'U qayerda tug‘ilgan?',
+              exampleSentence: 'Where was your grandfather born?',
+              exampleTranslation: 'Bobongiz qayerda tug‘ilgan?',
+            },
+            {
+              term: 'What time does it start?',
+              meaning: 'Soat nechada boshlanadi?',
+              exampleSentence: 'What time does the conference start tomorrow?',
+              exampleTranslation: 'Ertaga konferensiya soat nechada boshlanadi?',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Savolda odatda yordamchi fe’l egadan oldin keladi.',
@@ -3986,6 +6397,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Subject and Object Questions',
           explanation:
             'Who egani so‘rasa do ishlatilmaydi. To‘ldiruvchini so‘rasa odatiy savol tartibi qo‘llanadi.',
+          vocabulary: [
+            {
+              term: 'Who called you?',
+              meaning: 'Kim sizga qo‘ng‘iroq qildi? (ega so‘rog‘i)',
+              exampleSentence: 'Who called you so late last night?',
+              exampleTranslation: 'Kecha tunda sizga kim shunchalik kech qo‘ng‘iroq qildi?',
+            },
+            {
+              term: 'Who did you call?',
+              meaning: 'Kimga qo‘ng‘iroq qildingiz? (to‘ldiruvchi)',
+              exampleSentence: 'Who did you call after the meeting?',
+              exampleTranslation: 'Majlisdan keyin kimga qo‘ng‘iroq qildingiz?',
+            },
+            {
+              term: 'What happened?',
+              meaning: 'Nima bo‘ldi? (ega so‘rog‘i)',
+              exampleSentence: 'What happened to the kitchen window?',
+              exampleTranslation: 'Oshxona derazasiga nima bo‘ldi?',
+            },
+            {
+              term: 'What did you see?',
+              meaning: 'Nimani ko‘rdingiz? (to‘ldiruvchi)',
+              exampleSentence: 'What did you see in the museum yesterday?',
+              exampleTranslation: 'Kecha muzeyda nimani ko‘rdingiz?',
+            },
+            {
+              term: 'Who lives here?',
+              meaning: 'Bu yerda kim yashaydi?',
+              exampleSentence: 'Who lives in that large white house?',
+              exampleTranslation: 'Anavi katta oq uyda kim yashaydi?',
+            },
+            {
+              term: 'Who did you meet?',
+              meaning: 'Kim bilan uchrashdingiz?',
+              exampleSentence: 'Who did you meet at the conference?',
+              exampleTranslation: 'Konferensiyada kim bilan uchrashdingiz?',
+            },
+            {
+              term: 'Which team won?',
+              meaning: 'Qaysi jamoa g‘alaba qozondi?',
+              exampleSentence: 'Which football team won the championship?',
+              exampleTranslation: 'Qaysi futbol jamoasi chempionatda g‘olib chiqdi?',
+            },
+            {
+              term: 'What broke the glass?',
+              meaning: 'Shishani nima sindirdi?',
+              exampleSentence: 'What broke the glass on the table?',
+              exampleTranslation: 'Stoldagi stakanni nima sindirdi?',
+            },
+            {
+              term: 'Who wrote this book?',
+              meaning: 'Bu kitobni kim yozgan?',
+              exampleSentence: 'Who wrote this famous novel?',
+              exampleTranslation: 'Bu mashhur romanni kim yozgan?',
+            },
+            {
+              term: 'Who did you invite?',
+              meaning: 'Kimni taklif qildingiz?',
+              exampleSentence: 'Who did you invite to your birthday party?',
+              exampleTranslation: 'Tug‘ilgan kuningizga kimlarni taklif qildingiz?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4069,6 +6542,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Questions with Prepositions',
           explanation:
             'Suhbatda predlog ko‘pincha savol oxirida keladi. What is it like? biror narsaning qandayligini so‘raydi.',
+          vocabulary: [
+            {
+              term: 'Who are you waiting for?',
+              meaning: 'Kimni kutyapsiz?',
+              exampleSentence: 'Who are you waiting for at the bus stop?',
+              exampleTranslation: 'Bekatda kimni kutyapsiz?',
+            },
+            {
+              term: 'Where are you from?',
+              meaning: 'Qayerdansiz?',
+              exampleSentence: 'Where are you from originally?',
+              exampleTranslation: 'Asli qayerdansiz?',
+            },
+            {
+              term: 'What are you listening to?',
+              meaning: 'Nimani tinglayapsiz?',
+              exampleSentence: 'What are you listening to with your headphones?',
+              exampleTranslation: 'Quloqchinlaringizda nimani tinglayapsiz?',
+            },
+            {
+              term: 'Who did you speak to?',
+              meaning: 'Kim bilan gaplashdingiz?',
+              exampleSentence: 'Who did you speak to at the administration office?',
+              exampleTranslation: 'Ma’muriyat ofisida kim bilan gaplashdingiz?',
+            },
+            {
+              term: 'What is the weather like?',
+              meaning: 'Ob-havo qanday?',
+              exampleSentence: 'What is the weather like in Tashkent today?',
+              exampleTranslation: 'Bugun Toshkentda ob-havo qanday?',
+            },
+            {
+              term: 'What are you looking at?',
+              meaning: 'Nimaga qarayapsiz?',
+              exampleSentence: 'What are you looking at on the wall?',
+              exampleTranslation: 'Devordagi nimaga qarayapsiz?',
+            },
+            {
+              term: 'Who do you live with?',
+              meaning: 'Kim bilan yashaysiz?',
+              exampleSentence: 'Who do you live with in this apartment?',
+              exampleTranslation: 'Bu xonadonda kim bilan yashaysiz?',
+            },
+            {
+              term: 'What is your town like?',
+              meaning: 'Shahringiz qanaqa?',
+              exampleSentence: 'What is your hometown like?',
+              exampleTranslation: 'Ona shahringiz qanday shahar?',
+            },
+            {
+              term: 'What are you thinking about?',
+              meaning: 'Nima haqida o‘ylayapsiz?',
+              exampleSentence: 'You look serious; what are you thinking about?',
+              exampleTranslation: 'Jiddiy ko‘rinasiz; nima haqida o‘ylayapsiz?',
+            },
+            {
+              term: 'Which hotel are you staying at?',
+              meaning: 'Qaysi mehmonxonada turibsiz?',
+              exampleSentence: 'Which hotel are you staying at during the trip?',
+              exampleTranslation: 'Safar davomida qaysi mehmonxonada yashayapsiz?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4152,6 +6687,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'What, Which and How',
           explanation:
             'What ochiq savol beradi, which ma’lum variantlardan tanlatadi, how usul yoki darajani so‘raydi.',
+          vocabulary: [
+            {
+              term: 'Which bus goes to the center?',
+              meaning: 'Markazga qaysi avtobus boradi?',
+              exampleSentence: 'Which bus goes to the city center?',
+              exampleTranslation: 'Shahar markaziga qaysi avtobus boradi?',
+            },
+            {
+              term: 'What color is your car?',
+              meaning: 'Mashinangiz qanaqa rangda?',
+              exampleSentence: 'What color is your new car?',
+              exampleTranslation: 'Yangi mashinangiz qanaqa rangda?',
+            },
+            {
+              term: 'How tall are you?',
+              meaning: 'Bo‘yingiz necha?',
+              exampleSentence: 'How tall are you? — I am 175 centimeters.',
+              exampleTranslation: 'Bo‘yingiz qancha? — 175 santimetr.',
+            },
+            {
+              term: 'Which one do you prefer?',
+              meaning: 'Qaysi birini afzal ko‘rasiz?',
+              exampleSentence: 'Which one do you prefer: the red or the blue shirt?',
+              exampleTranslation: 'Qaysi birini ma’qul ko‘rasiz: qizilmi yoki ko‘k ko‘ylakni?',
+            },
+            {
+              term: 'How much does it cost?',
+              meaning: 'Bu qancha turadi?',
+              exampleSentence: 'How much does this leather jacket cost?',
+              exampleTranslation: 'Bu charm kurtka qancha turadi?',
+            },
+            {
+              term: 'How many students are there?',
+              meaning: 'Nechta talaba bor?',
+              exampleSentence: 'How many students are there in your group?',
+              exampleTranslation: 'Guruhingizda nechta talaba bor?',
+            },
+            {
+              term: 'What kind of music?',
+              meaning: 'Qanaqa musiqa?',
+              exampleSentence: 'What kind of music do you usually listen to?',
+              exampleTranslation: 'Odatda qanday musiqa tinglaysiz?',
+            },
+            {
+              term: 'How far is it?',
+              meaning: 'Qanchalik uzoq?',
+              exampleSentence: 'How far is the metro station from here?',
+              exampleTranslation: 'Bu yerdan metro bekati qanchalik uzoqda?',
+            },
+            {
+              term: 'How old is this building?',
+              meaning: 'Bu bino necha yoshda?',
+              exampleSentence: 'How old is this historical monument?',
+              exampleTranslation: 'Bu tarixiy obida necha yillik?',
+            },
+            {
+              term: 'How often do you exercise?',
+              meaning: 'Qanchalik tez-tez mashq qilasiz?',
+              exampleSentence: 'How often do you exercise at the gym?',
+              exampleTranslation: 'Sport zalida qanchalik tez-tez mashq qilasiz?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4233,6 +6830,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'How Long Does It Take?',
           explanation: 'How long does it take to…? biror ishga qancha vaqt ketishini so‘raydi.',
+          vocabulary: [
+            {
+              term: 'How long does it take?',
+              meaning: 'Qancha vaqt ketadi?',
+              exampleSentence: 'How long does it take to learn the basic grammar?',
+              exampleTranslation: 'Asosiy grammatikani o‘rganishga qancha vaqt ketadi?',
+            },
+            {
+              term: 'It takes ten minutes',
+              meaning: 'o‘n daqiqa ketadi',
+              exampleSentence: 'It takes ten minutes to walk from the hostel to the class.',
+              exampleTranslation: 'Yotoqxonadan darsga piyoda borishga o‘n daqiqa ketadi.',
+            },
+            {
+              term: 'It took two hours',
+              meaning: 'ikki soat ketdi',
+              exampleSentence: 'It took two hours to finish the written examination.',
+              exampleTranslation: 'Yozma imtihonni yakunlashga ikki soat ketdi.',
+            },
+            {
+              term: 'How long did it take you?',
+              meaning: 'Sizga qancha vaqt ketdi?',
+              exampleSentence: 'How long did it take you to drive to Samarkand?',
+              exampleTranslation: 'Samarqandga mashinada yetib borishga qancha vaqtingiz ketdi?',
+            },
+            {
+              term: 'It will take a long time',
+              meaning: 'uzoq vaqt oladi',
+              exampleSentence: 'Renovating the whole building will take a long time.',
+              exampleTranslation: 'Butun binoni ta’mirlash uzoq vaqt oladi.',
+            },
+            {
+              term: "It doesn't take long",
+              meaning: 'ko‘p vaqt olmaydi',
+              exampleSentence: "Boiling eggs doesn't take long.",
+              exampleTranslation: 'Tuxum qaynatish ko‘p vaqt olmaydi.',
+            },
+            {
+              term: 'How long will it take?',
+              meaning: 'Qancha vaqt ketadi? (kelajakda)',
+              exampleSentence: 'How long will it take to repair the screen?',
+              exampleTranslation: 'Ekranni tuzatishga qancha vaqt ketadi?',
+            },
+            {
+              term: 'It took me an hour',
+              meaning: 'bir soat vaqtimni oldi',
+              exampleSentence: 'It took me an hour to solve all the math problems.',
+              exampleTranslation: 'Barcha matematika masalalarini yechish bir soat vaqtimni oldi.',
+            },
+            {
+              term: 'It only takes five minutes',
+              meaning: 'bor-yo‘g‘i besh daqiqa ketadi',
+              exampleSentence: 'Making tea only takes five minutes.',
+              exampleTranslation: 'Choy damlash bor-yo‘g‘i besh daqiqa oladi.',
+            },
+            {
+              term: 'Did it take long?',
+              meaning: 'Ko‘p vaqt ketdimi?',
+              exampleSentence: 'Did it take long to get your visa?',
+              exampleTranslation: 'Vizangizni olish ko‘p vaqt oldimi?',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'How long does it take to…? biror ishga qancha vaqt ketishini so‘raydi.',
@@ -4313,6 +6972,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Indirect Questions',
           explanation:
             'Bilvosita savolda ega fe’ldan oldin keladi. Ha yoki yo‘q savoli uchun if ishlatilishi mumkin.',
+          vocabulary: [
+            {
+              term: 'Do you know where...?',
+              meaning: 'Qayerdaligini bilasizmi?',
+              exampleSentence: 'Do you know where the nearest bank is?',
+              exampleTranslation: 'Eng yaqin bank qayerdaligini bilasizmi?',
+            },
+            {
+              term: 'Can you tell me what time...?',
+              meaning: 'Soat nechada ekanini ayta olasizmi?',
+              exampleSentence: 'Can you tell me what time the train arrives?',
+              exampleTranslation: 'Poyezd soat nechada yetib kelishini ayta olasizmi?',
+            },
+            {
+              term: "I don't know who...",
+              meaning: 'Kimligini bilmayman',
+              exampleSentence: "I don't know who sent this letter.",
+              exampleTranslation: 'Bu xatni kim yuborganini bilmayman.',
+            },
+            {
+              term: 'Do you know if...?',
+              meaning: '...-mi yoki yo‘qligini bilasizmi?',
+              exampleSentence: 'Do you know if the shop is open today?',
+              exampleTranslation: 'Do‘kon bugun ochiqmi-yo‘qmi, bilasizmi?',
+            },
+            {
+              term: 'I wonder where...',
+              meaning: 'Qayerdaligiga hayronman / qiziqyapman',
+              exampleSentence: 'I wonder where they parked their car.',
+              exampleTranslation: 'Ular mashinasini qayerga qo‘ygan ekan?',
+            },
+            {
+              term: 'Can you explain why...?',
+              meaning: 'Nima sababdanligini tushuntira olasizmi?',
+              exampleSentence: 'Can you explain why the price increased?',
+              exampleTranslation: 'Narx nega oshganini tushuntira olasizmi?',
+            },
+            {
+              term: 'Do you remember when...?',
+              meaning: 'Qachonligini eslaysizmi?',
+              exampleSentence: 'Do you remember when the class starts?',
+              exampleTranslation: 'Dars qachon boshlanishini eslaysizmi?',
+            },
+            {
+              term: 'I have no idea how...',
+              meaning: 'Qandayligini mutlaqo bilmayman',
+              exampleSentence: 'I have no idea how this machine works.',
+              exampleTranslation: 'Bu apparat qanday ishlashini mutlaqo bilmayman.',
+            },
+            {
+              term: 'Could you tell me how much...?',
+              meaning: 'Qancha ekanini ayta olasizmi?',
+              exampleSentence: 'Could you tell me how much this ticket costs?',
+              exampleTranslation: 'Bu chipta qancha turishini ayta olasizmi?',
+            },
+            {
+              term: 'Do you know what he said?',
+              meaning: 'U nima deganini bilasizmi?',
+              exampleSentence: 'Do you know what he said to the manager?',
+              exampleTranslation: 'U boshqaruvchiga nima deganini bilasizmi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4396,6 +7117,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Reported Speech',
           explanation:
             'Say dan keyin odamni aytish shart emas. Tell dan keyin xabar kimga aytilgani ko‘rsatiladi.',
+          vocabulary: [
+            {
+              term: 'said that',
+              meaning: 'deb aytdi',
+              exampleSentence: 'She said that she was happy with her new job.',
+              exampleTranslation: 'U yangi ishidan mamnun ekanini aytdi.',
+            },
+            {
+              term: 'told me that',
+              meaning: 'menga ... deb aytdi',
+              exampleSentence: 'He told me that he was tired after the long drive.',
+              exampleTranslation: 'U uzoq yo‘ldan keyin charchaganini menga aytdi.',
+            },
+            {
+              term: 'said nothing',
+              meaning: 'hech narsa demadi',
+              exampleSentence: 'He sat quietly and said nothing about the issue.',
+              exampleTranslation: 'U jim o‘tirdi va muammo haqida hech narsa demadi.',
+            },
+            {
+              term: 'told us',
+              meaning: 'bizga aytdi',
+              exampleSentence: 'The teacher told us to open our course books.',
+              exampleTranslation: 'O‘qituvchi bizga darsliklarimizni ochishni aytdi.',
+            },
+            {
+              term: 'said she was busy',
+              meaning: 'bandligini aytdi',
+              exampleSentence: 'Lola said she was busy with her exams.',
+              exampleTranslation: 'Lola imtihonlari bilan bandligini aytdi.',
+            },
+            {
+              term: 'told him the truth',
+              meaning: 'unga haqiqatni aytdi',
+              exampleSentence: 'I told him the truth about the accident.',
+              exampleTranslation: 'Men unga halokat haqidagi haqiqatni aytdim.',
+            },
+            {
+              term: 'said goodbye',
+              meaning: 'xayrlashdi',
+              exampleSentence: 'They smiled, said goodbye, and left the office.',
+              exampleTranslation: 'Ular jilmayib, xayrlashishdi va ofisdan chiqib ketishdi.',
+            },
+            {
+              term: 'told a story',
+              meaning: 'hikoya aytib berdi',
+              exampleSentence: 'Grandfather told an interesting story to the children.',
+              exampleTranslation: 'Bobom bolalarga qiziqarli hikoya aytib berdi.',
+            },
+            {
+              term: 'said he would come',
+              meaning: 'kelishini aytdi',
+              exampleSentence: 'Ali said he would come to the party tomorrow.',
+              exampleTranslation: 'Ali ertaga mehmondorchilikka kelishini aytdi.',
+            },
+            {
+              term: 'told me not to worry',
+              meaning: 'xavotir olmasligimni aytdi',
+              exampleSentence: 'The doctor told me not to worry about the test.',
+              exampleTranslation: 'Shifokor test haqida xavotir olmasligimni aytdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4479,6 +7262,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Base Forms and -ing',
           explanation:
             'Modal fe’ldan keyin asosiy shakl, davomli zamonda be dan keyin -ing shakli keladi.',
+          vocabulary: [
+            {
+              term: 'can swim',
+              meaning: 'suza oladi (asosiy shakl)',
+              exampleSentence: 'She can swim very fast in the pool.',
+              exampleTranslation: 'U suzish havzasida juda tez suza oladi.',
+            },
+            {
+              term: 'is swimming',
+              meaning: 'suzyapti (-ing shakl)',
+              exampleSentence: 'Look, he is swimming across the river right now.',
+              exampleTranslation: 'Qarang, u hozirgina daryoni suzib o‘tyapti.',
+            },
+            {
+              term: 'must go',
+              meaning: 'borishim shart',
+              exampleSentence: 'It is late; I must go home now.',
+              exampleTranslation: 'Kech bo‘ldi; men hozir uyga borishim kerak.',
+            },
+            {
+              term: 'are going',
+              meaning: 'ketyaptilar',
+              exampleSentence: 'They are going to the cinema this evening.',
+              exampleTranslation: 'Ular bugun oqshom kinoteatrga ketyaptilar.',
+            },
+            {
+              term: 'will call',
+              meaning: 'qo‘ng‘iroq qiladi',
+              exampleSentence: 'I will call you when I arrive at the station.',
+              exampleTranslation: 'Vokzalga yetib borganimda sizga qo‘ng‘iroq qilaman.',
+            },
+            {
+              term: 'is calling',
+              meaning: 'qo‘ng‘iroq qilyapti',
+              exampleSentence: 'The manager is calling you to his office.',
+              exampleTranslation: 'Boshqaruvchi sizni o‘z xonasiga chaqiryapti.',
+            },
+            {
+              term: 'should listen',
+              meaning: 'tinglashi kerak',
+              exampleSentence: 'You should listen carefully to the teacher.',
+              exampleTranslation: 'Siz o‘qituvchini diqqat bilan tinglashingiz kerak.',
+            },
+            {
+              term: 'are listening',
+              meaning: 'tinglayapmiz',
+              exampleSentence: 'We are listening to an informative podcast.',
+              exampleTranslation: 'Biz ma’lumotlarga boy podkast tinglayapmiz.',
+            },
+            {
+              term: 'might rain',
+              meaning: 'yog‘ishi mumkin',
+              exampleSentence: 'It might rain this afternoon; take an umbrella.',
+              exampleTranslation: 'Bugun tushdan keyin yomg‘ir yog‘ishi mumkin; soyabon oling.',
+            },
+            {
+              term: 'is raining',
+              meaning: 'yog‘yapti',
+              exampleSentence: 'It is raining steadily outside.',
+              exampleTranslation: 'Tashqarida to‘xtovsiz yomg‘ir yog‘yapti.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4560,6 +7405,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'To and -ing after Verbs',
           explanation: 'Want dan keyin to + fe’l, enjoy dan keyin -ing shakli ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'want to study',
+              meaning: 'o‘qishni xohlayman',
+              exampleSentence: 'I want to study international economics.',
+              exampleTranslation: 'Men xalqaro iqtisodiyotni o‘rganishni xohlayman.',
+            },
+            {
+              term: 'enjoy reading',
+              meaning: 'o‘qishdan rohatlanaman',
+              exampleSentence: 'She enjoys reading English stories before sleeping.',
+              exampleTranslation: 'U uxlashdan oldin inglizcha hikoyalar o‘qishdan rohatlanadi.',
+            },
+            {
+              term: 'decided to go',
+              meaning: 'borishga qaror qildi',
+              exampleSentence: 'We decided to go to the mountains on Sunday.',
+              exampleTranslation: 'Biz yakshanba kuni tog‘ga borishga qaror qildik.',
+            },
+            {
+              term: 'mind waiting',
+              meaning: 'kutishga e’tiroz bildirmoq',
+              exampleSentence: 'Do you mind waiting for a few minutes?',
+              exampleTranslation: 'Bir necha daqiqa kutib tura olasizmi?',
+            },
+            {
+              term: 'hope to pass',
+              meaning: 'o‘tishga umid qilaman',
+              exampleSentence: 'I hope to pass the IELTS test with Band 7.',
+              exampleTranslation: 'IELTS testidan 7 ball bilan o‘tishga umid qilaman.',
+            },
+            {
+              term: 'stop talking',
+              meaning: 'gaplashishni to‘xtatmoq',
+              exampleSentence: 'Please stop talking during the exam.',
+              exampleTranslation: 'Iltimos, imtihon paytida gaplashishni to‘xtating.',
+            },
+            {
+              term: 'promise to help',
+              meaning: 'yordam berishga va’da bermoq',
+              exampleSentence: 'He promised to help me prepare for the speaking test.',
+              exampleTranslation:
+                'U menga so‘zlashuv testiga tayyorlanishda yordam berishga va’da berdi.',
+            },
+            {
+              term: 'suggested going',
+              meaning: 'borishni taklif qildi',
+              exampleSentence: 'He suggested going for a walk after dinner.',
+              exampleTranslation: 'U kechki ovqatdan keyin sayr qilishni taklif qildi.',
+            },
+            {
+              term: 'learn to drive',
+              meaning: 'mashina haydashni o‘rganmoq',
+              exampleSentence: 'I want to learn to drive this autumn.',
+              exampleTranslation: 'Men bu kuzda mashina haydashni o‘rganmoqchiman.',
+            },
+            {
+              term: 'finished writing',
+              meaning: 'yozishni tugatdi',
+              exampleSentence: 'She has finished writing her first essay.',
+              exampleTranslation: 'U birinchi inshosini yozib tugatdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Want dan keyin to + fe’l, enjoy dan keyin -ing shakli ishlatiladi.',
@@ -4638,6 +7546,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Want and Tell with an Object',
           explanation: 'Want yoki tell dan keyin odam, undan keyin to + fe’l kelishi mumkin.',
+          vocabulary: [
+            {
+              term: 'want you to come',
+              meaning: 'kelishingizni xohlayman',
+              exampleSentence: 'I want you to come to my graduation party.',
+              exampleTranslation: 'Bitiruv oqshomimga kelishingizni xohlayman.',
+            },
+            {
+              term: 'told him to wait',
+              meaning: 'unga kutishni aytdi',
+              exampleSentence: 'The receptionist told him to wait in the lobby.',
+              exampleTranslation: 'Qabulxona xodimi unga kutish zalida kutib turishni aytdi.',
+            },
+            {
+              term: 'asked me to help',
+              meaning: 'mendan yordam berishimni so‘radi',
+              exampleSentence: 'My classmate asked me to help him with grammar.',
+              exampleTranslation:
+                'Sinfdoshim mendan grammatika bo‘yicha yordam berishimni so‘radi.',
+            },
+            {
+              term: 'would like you to meet',
+              meaning: 'uchrashishingizni istardim',
+              exampleSentence: 'I would like you to meet our new director.',
+              exampleTranslation: 'Yangi direktorimiz bilan uchrashishingizni istardim.',
+            },
+            {
+              term: 'advised us to study',
+              meaning: 'bizga o‘qishni maslahat berdi',
+              exampleSentence: 'The teacher advised us to study vocabulary daily.',
+              exampleTranslation:
+                'O‘qituvchi bizga har kuni yangi so‘zlar yodlashni maslahat berdi.',
+            },
+            {
+              term: 'warned them not to touch',
+              meaning: 'tegmaslikdan ogohlantirdi',
+              exampleSentence: 'He warned them not to touch the hot stove.',
+              exampleTranslation: 'U ularni issiq plitaga tegmaslik haqida ogohlantirdi.',
+            },
+            {
+              term: 'expected her to arrive',
+              meaning: 'yetib kelishini kutgan edi',
+              exampleSentence: 'We expected her to arrive before noon.',
+              exampleTranslation: 'Biz uning tushgacha yetib kelishini kutgan edik.',
+            },
+            {
+              term: 'told me not to worry',
+              meaning: 'xavotir olmaslikni aytdi',
+              exampleSentence: 'She told me not to worry about the mistakes.',
+              exampleTranslation: 'U menga xatolar haqida xavotir olmaslikni aytdi.',
+            },
+            {
+              term: 'persuaded him to join',
+              meaning: 'qo‘shilishga ko‘ndirdi',
+              exampleSentence: 'They persuaded him to join the university football club.',
+              exampleTranslation:
+                'Ular uni universitet futbol klubiga a’zo bo‘lishga ko‘ndirishdi.',
+            },
+            {
+              term: 'reminded me to call',
+              meaning: 'qo‘ng‘iroq qilishimni eslatdi',
+              exampleSentence: 'My mother reminded me to call my grandmother.',
+              exampleTranslation: 'Onam menga buvimga qo‘ng‘iroq qilishimni eslatdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Want yoki tell dan keyin odam, undan keyin to + fe’l kelishi mumkin.',
@@ -4716,6 +7689,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'To Express Purpose',
           explanation: 'To + fe’l biror ish nima maqsadda qilinganini bildiradi.',
+          vocabulary: [
+            {
+              term: 'to buy bread',
+              meaning: 'non sotib olish uchun',
+              exampleSentence: 'I went to the supermarket to buy bread.',
+              exampleTranslation: 'Non sotib olish uchun supermarketga bordim.',
+            },
+            {
+              term: 'to learn English',
+              meaning: 'ingliz tilini o‘rganish uchun',
+              exampleSentence: 'He moved to England to learn English faster.',
+              exampleTranslation: 'U ingliz tilini tezroq o‘rganish uchun Angliyaga ko‘chib o‘tdi.',
+            },
+            {
+              term: 'to see the doctor',
+              meaning: 'shifokor ko‘rigiga borish uchun',
+              exampleSentence: 'I went to the hospital to see the doctor.',
+              exampleTranslation: 'Shifokor ko‘rigiga borish uchun shifoxonaga bordim.',
+            },
+            {
+              term: 'to ask for help',
+              meaning: 'yordam so‘rash uchun',
+              exampleSentence: 'She called me to ask for help with her homework.',
+              exampleTranslation: 'U uy vazifasida yordam so‘rash uchun menga qo‘ng‘iroq qildi.',
+            },
+            {
+              term: 'to save money',
+              meaning: 'pul tejash uchun',
+              exampleSentence: 'I cook at home to save money.',
+              exampleTranslation: 'Pul tejash uchun uyda ovqat tayyorlayman.',
+            },
+            {
+              term: 'to catch the bus',
+              meaning: 'avtobusga yetib olish uchun',
+              exampleSentence: 'We ran fast to catch the morning bus.',
+              exampleTranslation: 'Ertalabki avtobusga yetib olish uchun tez yugurdik.',
+            },
+            {
+              term: 'to find information',
+              meaning: 'ma’lumot topish uchun',
+              exampleSentence: 'I used the internet to find information for my project.',
+              exampleTranslation:
+                'Loyiham uchun ma’lumot topish maqsadida internetdan foydalandim.',
+            },
+            {
+              term: 'to pass the exam',
+              meaning: 'imtihondan o‘tish uchun',
+              exampleSentence: 'You must study every day to pass the exam.',
+              exampleTranslation:
+                'Imtihondan muvaffaqiyatli o‘tish uchun har kuni o‘qishingiz kerak.',
+            },
+            {
+              term: 'to practice speaking',
+              meaning: 'gapirishni mashq qilish uchun',
+              exampleSentence: 'We joined the speaking club to practice speaking.',
+              exampleTranslation:
+                'Biz gapirish ko‘nikmasini mashq qilish uchun speaking klubiga a’zo bo‘ldik.',
+            },
+            {
+              term: 'to take photos',
+              meaning: 'suratga olish uchun',
+              exampleSentence: 'He stopped his car to take photos of the mountains.',
+              exampleTranslation: 'U tog‘larni suratga olish uchun mashinasini to‘xtatdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'To + fe’l biror ish nima maqsadda qilinganini bildiradi.',
@@ -4796,6 +7834,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Go Patterns',
           explanation:
             'Manzil uchun go to, faoliyat uchun go + -ing, sayr kabi iborada go for ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'go to work',
+              meaning: 'ishga bormoq',
+              exampleSentence: 'I go to work by metro every morning.',
+              exampleTranslation: 'Har ertalab metroda ishga boraman.',
+            },
+            {
+              term: 'go home',
+              meaning: 'uyga bormoq',
+              exampleSentence: "It is late; let's go home now.",
+              exampleTranslation: 'Kech bo‘ldi; keling, endi uyga boramiz.',
+            },
+            {
+              term: 'go swimming',
+              meaning: 'cho‘milishga bormoq',
+              exampleSentence: 'We like to go swimming on hot summer days.',
+              exampleTranslation: 'Issiq yoz kunlarida cho‘milishga borishni yoqtiramiz.',
+            },
+            {
+              term: 'go shopping',
+              meaning: 'bozorlikka / xaridga bormoq',
+              exampleSentence: 'She usually goes shopping at the mall on Saturdays.',
+              exampleTranslation: 'U odatda shanba kunlari savdo markaziga xaridga boradi.',
+            },
+            {
+              term: 'go for a walk',
+              meaning: 'sayrga chiqmoq',
+              exampleSentence: "Let's go for a walk in the central park.",
+              exampleTranslation: 'Keling, markaziy xiyobonga sayrga chiqamiz.',
+            },
+            {
+              term: 'go for a run',
+              meaning: 'yugurishga chiqmoq',
+              exampleSentence: 'My father goes for a run every single morning.',
+              exampleTranslation: 'Otam har tong yugurishga chiqadi.',
+            },
+            {
+              term: 'go to bed',
+              meaning: 'uyquga yotmoq',
+              exampleSentence: "I always go to bed before eleven o'clock.",
+              exampleTranslation: 'Men har doim soat o‘n birdan oldin uyquga yotaman.',
+            },
+            {
+              term: 'go abroad',
+              meaning: 'chet elga bormoq',
+              exampleSentence: 'Many young people go abroad for higher education.',
+              exampleTranslation: 'Ko‘plab yoshlar oliy ta’lim olish uchun chet elga borishadi.',
+            },
+            {
+              term: 'go on holiday',
+              meaning: 'ta’tilga chiqmoq',
+              exampleSentence: 'We are planning to go on holiday in August.',
+              exampleTranslation: 'Biz avgust oyida ta’tilga chiqishni rejalashtiryapmiz.',
+            },
+            {
+              term: 'go for a coffee',
+              meaning: 'kofe ichgani bormoq',
+              exampleSentence: 'Do you have time to go for a coffee with me?',
+              exampleTranslation: 'Men bilan kofe ichgani borishga vaqtingiz bormi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4879,6 +7979,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Get',
           explanation:
             'Get ot bilan olish yoki yetib borish, sifat bilan holat o‘zgarishini anglatishi mumkin.',
+          vocabulary: [
+            {
+              term: 'get an email',
+              meaning: 'elektron xat olmoq',
+              exampleSentence: 'I got an important email from the university today.',
+              exampleTranslation: 'Bugun universitetdan muhim elektron xat oldim.',
+            },
+            {
+              term: 'get tired',
+              meaning: 'charchab qolmoq',
+              exampleSentence: 'I always get tired after playing football for two hours.',
+              exampleTranslation: 'Ikki soat futbol o‘ynagach doim charchab qolaman.',
+            },
+            {
+              term: 'get home',
+              meaning: 'uyga yetib bormoq',
+              exampleSentence: 'What time do you usually get home in the evening?',
+              exampleTranslation: 'Kechqurun odatda soat nechada uyga yetib borasiz?',
+            },
+            {
+              term: 'get married',
+              meaning: 'turmush qurmoq',
+              exampleSentence: 'My older sister got married last month.',
+              exampleTranslation: 'Opa-singlim o‘tgan oyda turmushga chiqdi.',
+            },
+            {
+              term: 'get dressed',
+              meaning: 'kiyinmoq',
+              exampleSentence: 'I wash my face and get dressed before breakfast.',
+              exampleTranslation: 'Nonushtadan oldin yuzimni yuvib, kiyinib olaman.',
+            },
+            {
+              term: 'get cold',
+              meaning: 'sovub qolmoq',
+              exampleSentence: 'Drink your soup before it gets cold.',
+              exampleTranslation: 'Sho‘rvangiz sovub qolmasdan ichib oling.',
+            },
+            {
+              term: 'get lost',
+              meaning: 'adashib qolmoq',
+              exampleSentence: "We didn't have a map, so we got lost in the city.",
+              exampleTranslation: 'Xaritamiz yo‘q edi, shuning uchun shaharda adashib qoldik.',
+            },
+            {
+              term: 'get to the station',
+              meaning: 'vokzalga yetib bormoq',
+              exampleSentence: 'How can I get to the train station from here?',
+              exampleTranslation: 'Bu yerdan temir yo‘l vokzaliga qanday yetib borsam bo‘ladi?',
+            },
+            {
+              term: 'get better',
+              meaning: 'yaxshilanmoq / tuzalmoq',
+              exampleSentence: 'I hope your health gets better very soon.',
+              exampleTranslation: 'Salomatligingiz tez orada yaxshilanib ketishiga umid qilaman.',
+            },
+            {
+              term: 'get a job',
+              meaning: 'ish topmoq / ishga kirmoq',
+              exampleSentence: 'He studied hard to get a good job at an international company.',
+              exampleTranslation: 'Xalqaro kompaniyaga yaxshi ishga kirish uchun u qattiq o‘qidi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -4962,6 +8124,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Do and Make',
           explanation:
             'Do ko‘pincha ish va vazifa bilan, make biror narsani tayyorlash yoki yaratish bilan keladi.',
+          vocabulary: [
+            {
+              term: 'do homework',
+              meaning: 'uy vazifasini bajarmoq',
+              exampleSentence: 'I always do my homework right after classes.',
+              exampleTranslation: 'Men har doim darslardan so‘ng darhol uy vazifamni bajaraman.',
+            },
+            {
+              term: 'make dinner',
+              meaning: 'kechki ovqat tayyorlamoq',
+              exampleSentence: 'My mother is making delicious dinner in the kitchen.',
+              exampleTranslation: 'Onam oshxonada mazali kechki ovqat tayyorlayapti.',
+            },
+            {
+              term: 'do housework',
+              meaning: 'uy ishlarini qilmoq',
+              exampleSentence: 'We usually do housework together on Sunday mornings.',
+              exampleTranslation: 'Yakshanba ertalablarida odatda birga uy ishlarini qilamiz.',
+            },
+            {
+              term: 'make a mistake',
+              meaning: 'xato qilmoq',
+              exampleSentence: "Don't be afraid to make a mistake when speaking.",
+              exampleTranslation: 'Gapirayotganda xato qilishdan qo‘rqmang.',
+            },
+            {
+              term: 'make coffee',
+              meaning: 'qahva damlamoq',
+              exampleSentence: 'Shall I make a cup of hot coffee for you?',
+              exampleTranslation: 'Sizga bir chashka issiq qahva damlab beraymi?',
+            },
+            {
+              term: 'do sports',
+              meaning: 'sport bilan shug‘ullanmoq',
+              exampleSentence: 'Doing sports regularly keeps you healthy and energetic.',
+              exampleTranslation:
+                'Muntazam sport bilan shug‘ullanish sizni sog‘lom va baquvvat tutadi.',
+            },
+            {
+              term: 'make a decision',
+              meaning: 'qaror qabul qilmoq',
+              exampleSentence: 'It is time to make a decision about your future studies.',
+              exampleTranslation: 'Kelajakdagi o‘qishingiz haqida qaror qabul qilish vaqti keldi.',
+            },
+            {
+              term: 'do an exercise',
+              meaning: 'mashq bajarmoq',
+              exampleSentence: 'Please do the grammar exercise on page twenty.',
+              exampleTranslation: 'Iltimos, yigirmanchi sahifadagi grammatika mashqini bajaring.',
+            },
+            {
+              term: 'make friends',
+              meaning: 'do‘stlar orttirmoq',
+              exampleSentence: 'It is easy to make new friends at the student club.',
+              exampleTranslation: 'Talabalar klubida yangi do‘stlar orttirish juda oson.',
+            },
+            {
+              term: 'do business',
+              meaning: 'biznes / savdo qilmoq',
+              exampleSentence: 'Our company does business with many foreign partners.',
+              exampleTranslation: 'Kompaniyamiz ko‘plab xorijiy hamkorlar bilan biznes yuritadi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5045,6 +8270,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Have in Everyday Expressions',
           explanation:
             'Have egalikdan tashqari ovqatlanish, dam olish va boshqa kundalik harakatlar bilan ham keladi.',
+          vocabulary: [
+            {
+              term: 'have breakfast',
+              meaning: 'nonushta qilmoq',
+              exampleSentence: 'I always have breakfast with my family at 7:30.',
+              exampleTranslation: 'Men har doim soat 7:30 da oilam bilan nonushta qilaman.',
+            },
+            {
+              term: 'have a shower',
+              meaning: 'dush qabul qilmoq',
+              exampleSentence: 'I usually have a quick shower before going to work.',
+              exampleTranslation: 'Ishga ketishdan oldin odatda tez dush qabul qilaman.',
+            },
+            {
+              term: 'have a rest',
+              meaning: 'dam olmoq',
+              exampleSentence: 'You have worked for hours; please sit down and have a rest.',
+              exampleTranslation: 'Soatlab ishladingiz; iltimos, o‘tirib dam oling.',
+            },
+            {
+              term: 'have a good time',
+              meaning: 'vaqtni yaxshi o‘tkazmoq',
+              exampleSentence: 'We had a wonderful time at the wedding yesterday.',
+              exampleTranslation: 'Kecha to‘yda vaqtni ajoyib o‘tkazdik.',
+            },
+            {
+              term: 'have a look',
+              meaning: 'ko‘z yugurtirib chiqmoq / qaramoq',
+              exampleSentence: 'Can I have a look at your photograph album?',
+              exampleTranslation: 'Suratlar albomingizga bir qarab ko‘rsam maylimi?',
+            },
+            {
+              term: 'have lunch',
+              meaning: 'tushlik qilmoq',
+              exampleSentence: 'We usually have lunch in the university canteen.',
+              exampleTranslation: 'Biz odatda universitet oshxonasida tushlik qilamiz.',
+            },
+            {
+              term: 'have a cup of tea',
+              meaning: 'bir piyola choy ichmoq',
+              exampleSentence: "Let's sit together and have a cup of green tea.",
+              exampleTranslation: 'Keling, birga o‘tirib bir finjon ko‘k choy ichamiz.',
+            },
+            {
+              term: 'have a chat',
+              meaning: 'suhbatlashmoq',
+              exampleSentence: 'I had a friendly chat with my neighbor this morning.',
+              exampleTranslation: 'Bugun ertalab qo‘shnim bilan samimiy suhbatlashdim.',
+            },
+            {
+              term: 'have an exam',
+              meaning: 'imtihoni bo‘lmoq',
+              exampleSentence: 'We have an English grammar exam next Tuesday.',
+              exampleTranslation:
+                'Kelasi seshanba kuni ingliz tili grammatikasidan imtihonimiz bor.',
+            },
+            {
+              term: 'have a safe trip',
+              meaning: 'safaringiz bexatar bo‘lsin',
+              exampleSentence: 'Goodbye, take care and have a safe trip!',
+              exampleTranslation: 'Xayr, o‘zingizni ehtiyot qiling, safaringiz bexatar bo‘lsin!',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5128,6 +8416,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Subject and Object Pronouns',
           explanation:
             'I, he, they ega bo‘ladi. Me, him, them fe’l yoki predlogdan keyin to‘ldiruvchi bo‘ladi.',
+          vocabulary: [
+            {
+              term: 'He called me',
+              meaning: 'U menga qo‘ng‘iroq qildi',
+              exampleSentence: 'He called me early in the morning.',
+              exampleTranslation: 'U ertalab barvaqt menga qo‘ng‘iroq qildi.',
+            },
+            {
+              term: 'I saw him',
+              meaning: 'Men uni ko‘rdim',
+              exampleSentence: 'I saw him at the library reading a book.',
+              exampleTranslation: 'Uni kutubxonada kitob o‘qiyotganini ko‘rdim.',
+            },
+            {
+              term: 'She likes them',
+              meaning: 'U ularni yoqtiradi',
+              exampleSentence: 'She likes them because they are very friendly.',
+              exampleTranslation: 'U ularni yaxshi ko‘radi, chunki ular juda do‘stona.',
+            },
+            {
+              term: 'We invited her',
+              meaning: 'Biz uni taklif qildik',
+              exampleSentence: 'We invited her to our cultural evening.',
+              exampleTranslation: 'Biz uni madaniy oqshomimizga taklif qildik.',
+            },
+            {
+              term: 'They helped us',
+              meaning: 'Ular bizga yordam berishdi',
+              exampleSentence: 'They helped us carry the luggage up the stairs.',
+              exampleTranslation: 'Ular yukni zinadan ko‘tarishga bizga yordam berishdi.',
+            },
+            {
+              term: 'Give it to me',
+              meaning: 'Buni menga bering',
+              exampleSentence: 'Give it to me, please; it is my pen.',
+              exampleTranslation: 'Buni menga bering, iltimos; bu mening ruchkam.',
+            },
+            {
+              term: "I don't know her",
+              meaning: 'Men uni tanimayman',
+              exampleSentence: "I don't know her name or phone number.",
+              exampleTranslation: 'Men uning ismini ham, telefon raqamini ham bilmayman.',
+            },
+            {
+              term: 'Listen to him',
+              meaning: 'Uni tinglang',
+              exampleSentence: 'Please listen to him carefully; he is the speaker.',
+              exampleTranslation: 'Iltimos, uni diqqat bilan tinglang; u ma’ruzachi.',
+            },
+            {
+              term: 'We saw you',
+              meaning: 'Biz sizni ko‘rdik',
+              exampleSentence: 'We saw you at the supermarket yesterday.',
+              exampleTranslation: 'Biz kecha sizni supermarketda ko‘rdik.',
+            },
+            {
+              term: 'Wait for us',
+              meaning: 'Bizni kuting',
+              exampleSentence: 'Please wait for us near the main entrance.',
+              exampleTranslation: 'Iltimos, bizni asosiy kirish eshigi yonida kuting.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5210,6 +8560,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Possessive Adjectives',
           explanation:
             'My, your, his, her, its, our va their otdan oldin kelib egalikni bildiradi.',
+          vocabulary: [
+            {
+              term: 'my laptop',
+              meaning: 'mening noutbukim',
+              exampleSentence: 'I use my laptop for studying English online.',
+              exampleTranslation:
+                'Men onlayn ingliz tilini o‘rganish uchun o‘z noutbukimdan foydalanaman.',
+            },
+            {
+              term: 'your passport',
+              meaning: 'sizning pasportingiz',
+              exampleSentence: 'Please show your passport at the immigration desk.',
+              exampleTranslation: 'Iltimos, pasportingizni nazorat punktida ko‘rsating.',
+            },
+            {
+              term: 'his sister',
+              meaning: 'uning singlisi / opasi',
+              exampleSentence: 'His sister is an English teacher at school.',
+              exampleTranslation: 'Uning opasi maktabda ingliz tili o‘qituvchisi.',
+            },
+            {
+              term: 'her bag',
+              meaning: 'uning sumkasi (ayol kishi)',
+              exampleSentence: 'She forgot her black bag in the taxi.',
+              exampleTranslation: 'U qora sumkasini taksida unutib qoldirdi.',
+            },
+            {
+              term: 'its color',
+              meaning: 'uning rangi (narsa/hayvon)',
+              exampleSentence: 'The cat has soft fur, and its color is white.',
+              exampleTranslation: 'Mushukning yungi yumshoq, rangi esa oq.',
+            },
+            {
+              term: 'our classroom',
+              meaning: 'bizning sinf xonamiz',
+              exampleSentence: 'Our classroom is bright, modern, and spacious.',
+              exampleTranslation: 'Bizning sinf xonamiz yorug‘, zamonaviy va keng.',
+            },
+            {
+              term: 'their house',
+              meaning: 'ularning uyi',
+              exampleSentence: 'Their house is located in a quiet green neighborhood.',
+              exampleTranslation: 'Ularning uyi sokin va yashil mahallada joylashgan.',
+            },
+            {
+              term: 'my parents',
+              meaning: 'mening ota-onam',
+              exampleSentence: 'My parents live in Samarkand.',
+              exampleTranslation: 'Mening ota-onam Samarqandda yashashadi.',
+            },
+            {
+              term: 'your opinion',
+              meaning: 'sizning fikringiz',
+              exampleSentence: 'What is your opinion about this article?',
+              exampleTranslation: 'Bu maqola haqida sizning fikringiz qanday?',
+            },
+            {
+              term: 'her English',
+              meaning: 'uning ingliz tili',
+              exampleSentence: 'Her English is getting better every single day.',
+              exampleTranslation: 'Uning ingliz tili kundan-kunga yaxshilanib bormoqda.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5288,6 +8701,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Possessive Pronouns',
           explanation:
             'Mine, yours, his, hers, ours va theirs otni takrorlamasdan egalikni bildiradi.',
+          vocabulary: [
+            {
+              term: 'This bag is mine',
+              meaning: 'Bu sumka meniki',
+              exampleSentence: 'This black leather bag is mine, not yours.',
+              exampleTranslation: 'Bu qora charm sumka sizniki emas, meniki.',
+            },
+            {
+              term: 'Is this pen yours?',
+              meaning: 'Bu ruchka siznikimi?',
+              exampleSentence: "Is this ballpoint pen yours or Ali's?",
+              exampleTranslation: 'Bu sharikli ruchka siznikimi yoki Alinikimi?',
+            },
+            {
+              term: 'The blue car is his',
+              meaning: 'Ko‘k mashina uniki',
+              exampleSentence: 'The blue car parked outside is his.',
+              exampleTranslation: 'Tashqarida turgan ko‘k mashina uniki.',
+            },
+            {
+              term: 'That phone is hers',
+              meaning: 'U telefon uniki (ayol kishi)',
+              exampleSentence: "Don't touch that phone; it is hers.",
+              exampleTranslation: 'U telefonga tegmang; u uniki.',
+            },
+            {
+              term: 'This house is ours',
+              meaning: 'Bu uy bizniki',
+              exampleSentence: 'This beautiful brick house is ours.',
+              exampleTranslation: 'Bu chiroyli g‘ishtli uy bizniki.',
+            },
+            {
+              term: 'Those coats are theirs',
+              meaning: 'Anavi paltolar ularniki',
+              exampleSentence: 'Those coats hanging on the wall are theirs.',
+              exampleTranslation: 'Devorda osilib turgan anavi paltolar ularniki.',
+            },
+            {
+              term: 'a friend of mine',
+              meaning: 'do‘stlarimdan biri',
+              exampleSentence: 'Anvar is a close friend of mine from university.',
+              exampleTranslation: 'Anvar universitetdagi yaqin do‘stlarimdan biri.',
+            },
+            {
+              term: 'a colleague of yours',
+              meaning: 'hamkasblaringizdan biri',
+              exampleSentence: 'Is that gentleman a colleague of yours?',
+              exampleTranslation: 'Anavi janob sizning hamkasblaringizdan birimi?',
+            },
+            {
+              term: 'Whose coat is this?',
+              meaning: 'Bu kimning paltosi?',
+              exampleSentence: 'Whose coat is this? — It is mine.',
+              exampleTranslation: 'Bu kimning paltosi? — Meniki.',
+            },
+            {
+              term: 'Which seat is hers?',
+              meaning: 'Qaysi o‘rindiq uniki?',
+              exampleSentence: 'Which seat is hers? — The one by the window.',
+              exampleTranslation: 'Qaysi o‘rindiq uniki? — Deraza yonidagi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5369,6 +8844,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Pronoun Forms Together',
           explanation: 'I ega, me to‘ldiruvchi, my otdan oldin, mine esa mustaqil ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'I / me / my / mine',
+              meaning: 'men / meni / mening / meniki',
+              exampleSentence: 'I found my notebook; this blue one is mine.',
+              exampleTranslation: 'Daftarimni topdim; bu ko‘ki meniki.',
+            },
+            {
+              term: 'he / him / his',
+              meaning: 'u / uni / uning / uniki (erkak kishi)',
+              exampleSentence: 'He called him because his phone was broken.',
+              exampleTranslation: 'U unga qo‘ng‘iroq qildi, chunki uning telefoni buzuq edi.',
+            },
+            {
+              term: 'she / her / hers',
+              meaning: 'u / uni / uning / uniki (ayol kishi)',
+              exampleSentence: 'She left her umbrella; that red one is hers.',
+              exampleTranslation: 'U soyabonini qoldirib ketibdi; anavi qizili uniki.',
+            },
+            {
+              term: 'we / us / our / ours',
+              meaning: 'biz / bizni / bizning / bizniki',
+              exampleSentence: 'We cleaned our room; that clean one is ours.',
+              exampleTranslation: 'Biz xonamizni tozaladik; anavi toza xona bizniki.',
+            },
+            {
+              term: 'they / them / their / theirs',
+              meaning: 'ular / ularni / ularning / ularniki',
+              exampleSentence: 'They invited them to their house; the garden is theirs.',
+              exampleTranslation: 'Ular ularni o‘z uyiga taklif qildi; bu bog‘ ularniki.',
+            },
+            {
+              term: 'you / your / yours',
+              meaning: 'siz / sizning / sizniki',
+              exampleSentence: 'Is this jacket yours or does it belong to your brother?',
+              exampleTranslation: 'Bu kurtka siznikimi yoki akangiznikimi?',
+            },
+            {
+              term: 'Give me my keys',
+              meaning: 'Menga kalitlarimni bering',
+              exampleSentence: 'Please give me my apartment keys.',
+              exampleTranslation: 'Iltimos, menga xonadonim kalitlarini bering.',
+            },
+            {
+              term: 'That is hers',
+              meaning: 'Anavi uniki (ayol kishi)',
+              exampleSentence: 'Do not take that bag; that is hers.',
+              exampleTranslation: 'U sumkani olmang; anavi uniki.',
+            },
+            {
+              term: 'This seat is ours',
+              meaning: 'Bu o‘rindiq bizniki',
+              exampleSentence: 'Excuse me, this front row seat is ours.',
+              exampleTranslation: 'Kechirasiz, bu oldingi qatordagi o‘rindiq bizniki.',
+            },
+            {
+              term: 'Tell them their score',
+              meaning: 'Ularga o‘z ballarini ayting',
+              exampleSentence: 'Please tell them their test scores immediately.',
+              exampleTranslation: 'Iltimos, ularga test ballarini darhol ayting.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'I ega, me to‘ldiruvchi, my otdan oldin, mine esa mustaqil ishlatiladi.',
@@ -5449,6 +8986,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Reflexive Pronouns',
           explanation:
             'Ega va to‘ldiruvchi bir odam bo‘lsa myself, yourself, himself kabi shakllar ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'myself',
+              meaning: 'o‘zim / o‘zimni',
+              exampleSentence: 'I cut myself while slicing vegetables in the kitchen.',
+              exampleTranslation: 'Oshxonada sabzavot to‘g‘rayotganda o‘zimni kesib oldim.',
+            },
+            {
+              term: 'yourself',
+              meaning: 'o‘zingiz / o‘zingizni',
+              exampleSentence: 'Be careful with that knife or you will hurt yourself.',
+              exampleTranslation:
+                'U pichoq bilan ehtiyot bo‘ling, aks holda o‘zingizni jarohatlaysiz.',
+            },
+            {
+              term: 'himself',
+              meaning: 'o‘zi / o‘zini (erkak)',
+              exampleSentence: 'He looked at himself in the mirror before leaving.',
+              exampleTranslation: 'U chiqib ketishdan oldin ko‘zguda o‘ziga qaradi.',
+            },
+            {
+              term: 'herself',
+              meaning: 'o‘zi / o‘zini (ayol)',
+              exampleSentence: 'She bought herself a beautiful dress for the wedding.',
+              exampleTranslation: 'U to‘y uchun o‘ziga chiroyli ko‘ylak sotib oldi.',
+            },
+            {
+              term: 'itself',
+              meaning: 'o‘zi / o‘z-o‘zidan (narsa/hayvon)',
+              exampleSentence: 'The modern heater turns itself off automatically.',
+              exampleTranslation: 'Zamonaviy isitgich avtomatik tarzda o‘z-o‘zidan o‘chadi.',
+            },
+            {
+              term: 'ourselves',
+              meaning: 'o‘zimiz / o‘zimizni',
+              exampleSentence: 'We prepared the presentation all by ourselves.',
+              exampleTranslation: 'Biz taqdimotni butunlay o‘zimiz tayyorladik.',
+            },
+            {
+              term: 'themselves',
+              meaning: 'o‘zlari / o‘zlarini',
+              exampleSentence: 'The children enjoyed themselves at the amusement park.',
+              exampleTranslation: 'Bolalar istirohat bog‘ida vaqtlarini chog‘ o‘tkazdilar.',
+            },
+            {
+              term: 'by myself',
+              meaning: 'bir o‘zim / yolg‘iz',
+              exampleSentence: 'I prefer studying for exams by myself in a quiet room.',
+              exampleTranslation:
+                'Men imtihonlarga sokin xonada bir o‘zim tayyorlanishni afzal ko‘raman.',
+            },
+            {
+              term: 'by yourself',
+              meaning: 'bir o‘zingiz',
+              exampleSentence: 'Did you travel to Samarkand by yourself?',
+              exampleTranslation: 'Samarqandga bir o‘zingiz sayohat qildingizmi?',
+            },
+            {
+              term: 'help yourself',
+              meaning: 'tortinmay oling / marhamat qiling',
+              exampleSentence: 'There are fresh fruits on the table; help yourself!',
+              exampleTranslation: 'Stolda yangi mevalar bor; marhamat, oling!',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5532,6 +9133,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Possessive ’s',
           explanation:
             'Birlikdagi egaga odatda ’s qo‘shiladi. -s bilan tugagan muntazam ko‘plikdan keyin apostrof qo‘yiladi.',
+          vocabulary: [
+            {
+              term: "sister's car",
+              meaning: 'singlimning mashinasi',
+              exampleSentence: "This is my older sister's car.",
+              exampleTranslation: 'Bu mening opamning mashinasi.',
+            },
+            {
+              term: "teacher's desk",
+              meaning: 'o‘qituvchining stoli',
+              exampleSentence: "Please put the homework papers on the teacher's desk.",
+              exampleTranslation:
+                'Iltimos, uy vazifasi varaqlarini o‘qituvchining stoliga qo‘ying.',
+            },
+            {
+              term: "parents' house",
+              meaning: 'ota-onamning uyi',
+              exampleSentence: "We spent the weekend at my parents' house in the country.",
+              exampleTranslation: 'Dam olish kunlarini ota-onamning qishloqdagi uyida o‘tkazdik.',
+            },
+            {
+              term: "children's room",
+              meaning: 'bolalar xonasi',
+              exampleSentence: "The children's room is full of colorful toys and books.",
+              exampleTranslation: 'Bolalar xonasi rang-barang o‘yinchoqlar va kitoblarga to‘la.',
+            },
+            {
+              term: "yesterday's news",
+              meaning: 'kechagi yangiliklar',
+              exampleSentence: "Did you read about the discovery in yesterday's news?",
+              exampleTranslation: 'Kechagi yangiliklarda kashfiyot haqida o‘qidingizmi?',
+            },
+            {
+              term: "Ali's brother",
+              meaning: 'Alining ukasi / akasi',
+              exampleSentence: "Ali's brother studies medicine at the university.",
+              exampleTranslation: 'Alining ukasi universitetda tibbiyot yo‘nalishida o‘qiydi.',
+            },
+            {
+              term: "women's clothes",
+              meaning: 'ayollar kiyimi',
+              exampleSentence: "This shop sells fashionable women's clothes.",
+              exampleTranslation: 'Bu do‘kon zamonaviy ayollar kiyimlarini sotadi.',
+            },
+            {
+              term: "a friend's phone",
+              meaning: 'do‘stimning telefoni',
+              exampleSentence: "I made the urgent call from a friend's phone.",
+              exampleTranslation: 'Shoshilinch qo‘ng‘iroqni do‘stimning telefonidan qildim.',
+            },
+            {
+              term: "tomorrow's meeting",
+              meaning: 'ertangi uchrashuv / yig‘ilish',
+              exampleSentence: "We need to prepare slides for tomorrow's meeting.",
+              exampleTranslation: 'Ertangi yig‘ilish uchun slaydlarni tayyorlashimiz kerak.',
+            },
+            {
+              term: "doctor's advice",
+              meaning: 'shifokor maslahati',
+              exampleSentence: "You should strictly follow the doctor's advice.",
+              exampleTranslation: 'Shifokor maslahatiga qat’iy amal qilishingiz kerak.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5615,6 +9279,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'A and An',
           explanation:
             'Birlikdagi sanaladigan ot oldidan undosh tovush uchun a, unli tovush uchun an ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'a doctor',
+              meaning: 'shifokor',
+              exampleSentence: 'Her uncle works as a doctor in the city clinic.',
+              exampleTranslation: 'Uning amakisi shahar poliklinikasida shifokor bo‘lib ishlaydi.',
+            },
+            {
+              term: 'an engineer',
+              meaning: 'muhandis',
+              exampleSentence: 'He wanted to be an engineer from his childhood.',
+              exampleTranslation: 'U bolaligidanoq muhandis bo‘lishni xohlagan.',
+            },
+            {
+              term: 'a university',
+              meaning: 'universitet (undosh tovush bilan)',
+              exampleSentence: 'She studies at a university in the capital city.',
+              exampleTranslation: 'U poytaxtdagi bir universitetda tahsil oladi.',
+            },
+            {
+              term: 'an hour',
+              meaning: 'bir soat (unli tovush bilan)',
+              exampleSentence: 'We waited for the train for an hour at the station.',
+              exampleTranslation: 'Vokzalda poyezdni bir soat kutdik.',
+            },
+            {
+              term: 'an apple',
+              meaning: 'bitta olma',
+              exampleSentence: 'I ate a fresh green apple after lunch.',
+              exampleTranslation: 'Tushlikdan keyin bitta yangi yashil olma yedim.',
+            },
+            {
+              term: 'a uniform',
+              meaning: 'forma (undosh tovush)',
+              exampleSentence: 'Students must wear a neat uniform at this academy.',
+              exampleTranslation: 'Ushbu akademiyada talabalar ozoda forma kiyishlari shart.',
+            },
+            {
+              term: 'an honest man',
+              meaning: 'halol / to‘g‘riso‘z inson',
+              exampleSentence: 'Our grandfather was known as an honest man.',
+              exampleTranslation: 'Bobomiz to‘g‘riso‘z inson sifatida tanilgan edi.',
+            },
+            {
+              term: 'a European city',
+              meaning: 'Yevropa shahri',
+              exampleSentence: 'Prague is a beautiful European city with rich history.',
+              exampleTranslation: 'Praga boy tarixga ega go‘zal Yevropa shahridir.',
+            },
+            {
+              term: 'an umbrella',
+              meaning: 'soyabon',
+              exampleSentence: 'It is raining outside, so take an umbrella.',
+              exampleTranslation: 'Tashqarida yomg‘ir yog‘yapti, shuning uchun soyabon oling.',
+            },
+            {
+              term: 'a good idea',
+              meaning: 'yaxshi g‘oya / fikr',
+              exampleSentence: 'Traveling by high-speed train is a good idea.',
+              exampleTranslation: 'Tezyurar poyezdda sayohat qilish — ajoyib fikr.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5694,6 +9420,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Singular and Plural',
           explanation:
             'Ko‘p otlarga -s yoki -es qo‘shiladi. Child → children kabi ayrim ko‘pliklar boshqacha yasaladi.',
+          vocabulary: [
+            {
+              term: 'children',
+              meaning: 'bolalar (child ning ko‘pligi)',
+              exampleSentence: 'Several children are playing football in the playground.',
+              exampleTranslation: 'Maydonchada bir nechta bolalar futbol o‘ynashyapti.',
+            },
+            {
+              term: 'people',
+              meaning: 'odamlar (person ning ko‘pligi)',
+              exampleSentence: 'Many people were waiting in line outside the museum.',
+              exampleTranslation:
+                'Muzey tashqarisida ko‘plab odamlar navbatda kutib turishgan edi.',
+            },
+            {
+              term: 'women',
+              meaning: 'ayollar (woman ning ko‘pligi)',
+              exampleSentence: 'Three women were discussing the new educational project.',
+              exampleTranslation: 'Uch nafar ayol yangi ta’lim loyihasini muhokama qilayotgan edi.',
+            },
+            {
+              term: 'men',
+              meaning: 'erkaklar (man ning ko‘pligi)',
+              exampleSentence: 'Both men worked as civil engineers on the bridge.',
+              exampleTranslation: 'Ikkala erkak ham ko‘prik qurilishida muhandis bo‘lib ishlagan.',
+            },
+            {
+              term: 'teeth',
+              meaning: 'tishlar (tooth ning ko‘pligi)',
+              exampleSentence: 'You should brush your teeth at least twice a day.',
+              exampleTranslation: 'Tishlaringizni kuniga kamida ikki marta tozalashingiz kerak.',
+            },
+            {
+              term: 'feet',
+              meaning: 'oyoqlar (foot ning ko‘pligi)',
+              exampleSentence: 'My feet were sore after walking around the city all day.',
+              exampleTranslation:
+                'Kun bo‘yi shaharni aylanib piyoda yurgach, oyoqlarim og‘rib qoldi.',
+            },
+            {
+              term: 'buses',
+              meaning: 'avtobuslar',
+              exampleSentence: 'Modern electric buses run frequently in this district.',
+              exampleTranslation: 'Ushbu tumanda zamonaviy elektrobuslar tez-tez qatnaydi.',
+            },
+            {
+              term: 'cities',
+              meaning: 'shaharlar',
+              exampleSentence: 'Samarkand and Bukhara are ancient and beautiful cities.',
+              exampleTranslation: 'Samarqand va Buxoro qadimiy va go‘zal shaharlardir.',
+            },
+            {
+              term: 'shelves',
+              meaning: 'javonlar (shelf ning ko‘pligi)',
+              exampleSentence: 'The wooden shelves were filled with reference books.',
+              exampleTranslation: 'Yog‘och javonlar ma’lumotnoma kitoblari bilan to‘ldirilgan edi.',
+            },
+            {
+              term: 'watches',
+              meaning: 'qo‘l soatlari',
+              exampleSentence: 'He collects classic Swiss wristwatches.',
+              exampleTranslation: 'U klassik Shveytsariya qo‘l soatlarini yig‘adi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5777,6 +9567,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Countable and Uncountable Nouns',
           explanation:
             'Sanaladigan otning birlik va ko‘pligi bor. Water kabi sanalmaydigan ot oldidan bevosita a/an qo‘yilmaydi.',
+          vocabulary: [
+            {
+              term: 'bread',
+              meaning: 'non (sanalmaydigan ot)',
+              exampleSentence: 'Traditional Uzbek bread is baked in a tandoor oven.',
+              exampleTranslation: 'An’anaviy o‘zbek noni tandirda pishiriladi.',
+            },
+            {
+              term: 'water',
+              meaning: 'suv (sanalmaydigan ot)',
+              exampleSentence: 'Drinking enough pure water is essential for good health.',
+              exampleTranslation: 'Yetarlicha toza suv ichish salomatlik uchun juda muhim.',
+            },
+            {
+              term: 'money',
+              meaning: 'pul (sanalmaydigan ot)',
+              exampleSentence: 'He does not spend much money on unnecessary things.',
+              exampleTranslation: 'U keraksiz narsalarga ko‘p pul sarflamaydi.',
+            },
+            {
+              term: 'information',
+              meaning: 'ma’lumot (sanalmaydi)',
+              exampleSentence: 'Can you provide more information about the course?',
+              exampleTranslation: 'Kurs haqida batafsilroq ma’lumot bera olasizmi?',
+            },
+            {
+              term: 'advice',
+              meaning: 'maslahat (sanalmaydi)',
+              exampleSentence: 'The teacher gave us very useful advice for the exam.',
+              exampleTranslation: 'O‘qituvchi imtihon uchun bizga juda foydali maslahat berdi.',
+            },
+            {
+              term: 'furniture',
+              meaning: 'mebel (sanalmaydi)',
+              exampleSentence: 'They bought new wooden furniture for their living room.',
+              exampleTranslation: 'Ular mehmonxonasi uchun yangi yog‘och mebel sotib olishdi.',
+            },
+            {
+              term: 'weather',
+              meaning: 'ob-havo (sanalmaydi)',
+              exampleSentence: 'The weather was sunny and warm throughout our trip.',
+              exampleTranslation: 'Sayohatimiz davomida ob-havo quyoshli va iliq bo‘ldi.',
+            },
+            {
+              term: 'a chair',
+              meaning: 'stul (sanaladigan ot)',
+              exampleSentence: 'There is a comfortable wooden chair next to the window.',
+              exampleTranslation: 'Deraza yonida qulay yog‘och stul bor.',
+            },
+            {
+              term: 'traffic',
+              meaning: 'tirbandlik / transport qatnovi (sanalmaydi)',
+              exampleSentence: 'There was heavy traffic on the road this morning.',
+              exampleTranslation: 'Bugun ertalab yo‘lda kuchli tirbandlik bor edi.',
+            },
+            {
+              term: 'news',
+              meaning: 'yangiliklar (birlik shaklda ishlatiladi)',
+              exampleSentence: 'The good news surprised everyone in the office.',
+              exampleTranslation: 'Xushxabar ofisdagi barchani hayron qoldirdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5860,6 +9712,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Quantities with Uncountable Nouns',
           explanation:
             'Sanalmaydigan ot miqdorini a piece of, a bottle of kabi birliklar bilan ko‘rsatish mumkin.',
+          vocabulary: [
+            {
+              term: 'a piece of advice',
+              meaning: 'bitta maslahat',
+              exampleSentence: 'Let me give you an important piece of advice.',
+              exampleTranslation: 'Ruxsat bering, sizga bitta muhim maslahat beray.',
+            },
+            {
+              term: 'a bottle of water',
+              meaning: 'bir shisha suv',
+              exampleSentence: 'I bought a cold bottle of water from the shop.',
+              exampleTranslation: 'Do‘kondan bir shisha sovuq suv sotib oldim.',
+            },
+            {
+              term: 'a cup of tea',
+              meaning: 'bir finjon choy',
+              exampleSentence: 'Would you like a hot cup of green tea?',
+              exampleTranslation: 'Bir finjon qaynoq ko‘k choy ichasizmi?',
+            },
+            {
+              term: 'a slice of bread',
+              meaning: 'bir tilim non',
+              exampleSentence: 'He spread butter on a fresh slice of bread.',
+              exampleTranslation: 'U yangi bir tilim nonga sariyog‘ surtdi.',
+            },
+            {
+              term: 'a bowl of rice',
+              meaning: 'bir kosa guruch',
+              exampleSentence: 'She ordered steamed chicken with a bowl of rice.',
+              exampleTranslation: 'U bir kosa guruch bilan dimlangan tovuq go‘shti buyurtma qildi.',
+            },
+            {
+              term: 'a piece of paper',
+              meaning: 'bir varaq qog‘oz',
+              exampleSentence: 'Write down your phone number on this piece of paper.',
+              exampleTranslation: 'Telefon raqamingizni mana bu varaqqa yozib qo‘ying.',
+            },
+            {
+              term: 'a glass of milk',
+              meaning: 'bir stakan sut',
+              exampleSentence: 'The child drinks a glass of warm milk every evening.',
+              exampleTranslation: 'Bola har oqshom bir stakan iliq sut ichadi.',
+            },
+            {
+              term: 'a piece of information',
+              meaning: 'bitta ma’lumot',
+              exampleSentence: 'That article revealed an interesting piece of information.',
+              exampleTranslation: 'Ushbu maqola qiziqarli bir ma’lumotni ochib berdi.',
+            },
+            {
+              term: 'a bar of chocolate',
+              meaning: 'bir plitka shokolad',
+              exampleSentence: 'She shared a bar of dark chocolate with her friend.',
+              exampleTranslation: 'U dugonasi bilan bir plitka qora shokoladni bo‘lishdi.',
+            },
+            {
+              term: 'a loaf of bread',
+              meaning: 'bir dona non (buxanka)',
+              exampleSentence: 'Can you buy a loaf of fresh bread from the bakery?',
+              exampleTranslation: 'Novvoyxonadan bir dona yangi non olib kela olasizmi?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -5943,6 +9857,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'A, An and The',
           explanation:
             'A/an ilk bor tilga olingan birlikdagi narsani, the esa suhbatdosh biladigan muayyan narsani bildirishi mumkin.',
+          vocabulary: [
+            {
+              term: 'a dog / the dog',
+              meaning: 'bir it (noma’lum) / o‘sha it (ma’lum)',
+              exampleSentence: 'We saw a dog in the park. The dog was very friendly.',
+              exampleTranslation: 'Bog‘da bir itni ko‘rdik. O‘sha it juda do‘stona edi.',
+            },
+            {
+              term: 'a hotel / the hotel',
+              meaning: 'bir mehmonxona / o‘sha mehmonxona',
+              exampleSentence: 'We booked a hotel in Bukhara. The hotel was comfortable.',
+              exampleTranslation: 'Buxoroda bir mehmonxona band qildik. Mehmonxona juda qulay edi.',
+            },
+            {
+              term: 'a car / the car',
+              meaning: 'bir mashina / o‘sha mashina',
+              exampleSentence: 'A car stopped outside. The car was white and clean.',
+              exampleTranslation: 'Tashqarida bir mashina to‘xtadi. O‘sha mashina oq va ozoda edi.',
+            },
+            {
+              term: 'a question / the question',
+              meaning: 'bir savol / o‘sha savol',
+              exampleSentence: 'He asked a question. The question was quite difficult.',
+              exampleTranslation: 'U bitta savol berdi. O‘sha savol ancha qiyin edi.',
+            },
+            {
+              term: 'a student / the student',
+              meaning: 'bir talaba / o‘sha talaba',
+              exampleSentence: 'A student knocked on the door. The student wanted help.',
+              exampleTranslation: 'Bir talaba eshikni taqillatdi. U talaba yordam so‘radi.',
+            },
+            {
+              term: 'a restaurant / the restaurant',
+              meaning: 'bir restoran / o‘sha restoran',
+              exampleSentence: 'We ate at a restaurant. The restaurant served good plov.',
+              exampleTranslation:
+                'Biz bir restoranda ovqatlandik. O‘sha restoran ajoyib palov berdi.',
+            },
+            {
+              term: 'the only one',
+              meaning: 'yagona / birdan-bir',
+              exampleSentence: 'He was the only person who answered all questions correctly.',
+              exampleTranslation: 'Barcha savollarga to‘g‘ri javob bergan yagona inson u bo‘ldi.',
+            },
+            {
+              term: 'the same',
+              meaning: 'bir xil / o‘xshash',
+              exampleSentence: 'My friend and I go to the same English academy.',
+              exampleTranslation: 'Do‘stim ikkalamiz bir xil ingliz tili akademiyasiga boramiz.',
+            },
+            {
+              term: 'a problem / the problem',
+              meaning: 'bir muammo / o‘sha muammo',
+              exampleSentence: 'There was a problem with the Wi-Fi. The problem is solved now.',
+              exampleTranslation: 'Wi-Fi bilan muammo bor edi. O‘sha muammo hozir hal qilindi.',
+            },
+            {
+              term: 'the best',
+              meaning: 'eng yaxshi',
+              exampleSentence: 'This is the best traditional restaurant in our town.',
+              exampleTranslation: 'Bu shahrimizdagi eng yaxshi an’anaviy restorandir.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6024,6 +10001,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'The with Known Things',
           explanation: 'Qaysi narsa nazarda tutilgani vaziyatdan aniq bo‘lsa the ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'close the door',
+              meaning: 'eshikni yoping (ma’lum eshik)',
+              exampleSentence: 'Please close the door; it is windy outside.',
+              exampleTranslation: 'Iltimos, eshikni yoping; tashqarida shamol esyapti.',
+            },
+            {
+              term: 'turn on the light',
+              meaning: 'chiroqni yoqing',
+              exampleSentence: 'It is getting dark; please turn on the light.',
+              exampleTranslation: 'Qorong‘i tushyapti; iltimos, chiroqni yoqing.',
+            },
+            {
+              term: 'in the kitchen',
+              meaning: 'oshxonada (uydagi aniq xona)',
+              exampleSentence: 'Mother is preparing herbal tea in the kitchen.',
+              exampleTranslation: 'Onam oshxonada giyohli choy tayyorlayapti.',
+            },
+            {
+              term: 'look at the ceiling',
+              meaning: 'shiftga qaramoq',
+              exampleSentence: 'There is a beautiful modern lamp on the ceiling.',
+              exampleTranslation: 'Shiftda chiroyli zamonaviy chiroq osig‘liq.',
+            },
+            {
+              term: 'the sun',
+              meaning: 'quyosh (yagona borliq)',
+              exampleSentence: 'The sun rises in the east and sets in the west.',
+              exampleTranslation: 'Quyosh sharqdan chiqadi va g‘arbga botadi.',
+            },
+            {
+              term: 'the moon',
+              meaning: 'oy (yagona borliq)',
+              exampleSentence: 'The moon looks bright and round tonight.',
+              exampleTranslation: 'Bugun oqshom oy juda yorug‘ va to‘lin ko‘rinyapti.',
+            },
+            {
+              term: 'the world',
+              meaning: 'dunyo',
+              exampleSentence: 'English is spoken by millions of people around the world.',
+              exampleTranslation:
+                'Ingliz tilida butun dunyo bo‘ylab millionlab odamlar gaplashadi.',
+            },
+            {
+              term: 'the sky',
+              meaning: 'osmon',
+              exampleSentence: 'There are no dark clouds in the sky today.',
+              exampleTranslation: 'Bugun osmonda birorta qora bulut yo‘q.',
+            },
+            {
+              term: 'the floor',
+              meaning: 'pol / pol usti',
+              exampleSentence: 'Please do not leave your heavy bags on the floor.',
+              exampleTranslation: 'Iltimos, og‘ir sumkalaringizni pol ustida qoldirmang.',
+            },
+            {
+              term: 'the capital',
+              meaning: 'poytaxt',
+              exampleSentence: 'Tashkent is the capital and largest city of Uzbekistan.',
+              exampleTranslation: 'Toshkent — O‘zbekistonning poytaxti va eng yirik shahri.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Qaysi narsa nazarda tutilgani vaziyatdan aniq bo‘lsa the ishlatiladi.',
@@ -6104,6 +10144,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Articles in Common Place Expressions',
           explanation:
             'Go to work va go home kabi iboralar artiklsiz keladi. Go to the cinema iborasida the ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'go to work',
+              meaning: 'ishga bormoq (artiklsiz)',
+              exampleSentence: 'He leaves his house at 7:30 to go to work.',
+              exampleTranslation: 'U ishga borish uchun soat 7:30 da uyidan chiqadi.',
+            },
+            {
+              term: 'go home',
+              meaning: 'uyga bormoq (artiklsiz)',
+              exampleSentence: 'After finishing all the tasks, we can go home.',
+              exampleTranslation: 'Barcha vazifalarni tugatgach, uyga ketsak bo‘ladi.',
+            },
+            {
+              term: 'go to bed',
+              meaning: 'uyquga yotmoq (artiklsiz)',
+              exampleSentence: 'I usually go to bed around eleven o’clock.',
+              exampleTranslation: 'Men odatda soat o‘n bir atrofida uyquga yotaman.',
+            },
+            {
+              term: 'at school',
+              meaning: 'maktabda (o‘qishda)',
+              exampleSentence: 'The children are at school until three in the afternoon.',
+              exampleTranslation: 'Bolalar tushdan keyin soat uchgacha maktabda bo‘lishadi.',
+            },
+            {
+              term: 'at university',
+              meaning: 'universitetda',
+              exampleSentence: 'My brother studies computer engineering at university.',
+              exampleTranslation: 'Akam universitetda kompyuter muhandisligi bo‘yicha o‘qiydi.',
+            },
+            {
+              term: 'in hospital',
+              meaning: 'shifoxonada (davolanmoqda)',
+              exampleSentence: 'His grandfather had to stay in hospital for a week.',
+              exampleTranslation: 'Uning bobosi bir hafta shifoxonada yotishiga to‘g‘ri keldi.',
+            },
+            {
+              term: 'go to the cinema',
+              meaning: 'kinoteatrga bormoq (the bilan)',
+              exampleSentence: 'We often go to the cinema on Saturday evenings.',
+              exampleTranslation: 'Biz shanba oqshomlarida ko‘pincha kinoteatrga boramiz.',
+            },
+            {
+              term: 'go to the bank',
+              meaning: 'bankka bormoq (the bilan)',
+              exampleSentence: 'I need to go to the bank to exchange some currency.',
+              exampleTranslation: 'Valyuta almashtirish uchun bankka borishim kerak.',
+            },
+            {
+              term: 'at the station',
+              meaning: 'vokzalda / bekatda',
+              exampleSentence: 'I will meet you at the central railway station.',
+              exampleTranslation: 'Men sizni markaziy temir yo‘l vokzalida kutib olaman.',
+            },
+            {
+              term: 'at home',
+              meaning: 'uyda (artiklsiz)',
+              exampleSentence: 'We stayed at home because the weather was stormy.',
+              exampleTranslation: 'Ob-havo bo‘ronli bo‘lgani sababli uyda qoldik.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6187,6 +10289,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'General Nouns without The',
           explanation:
             'Narsalar haqida umumiy gapirganda ko‘plik va sanalmaydigan otlar odatda artiklsiz ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'like music',
+              meaning: 'musiqani yoqtirmoq (umumiy)',
+              exampleSentence: 'Most young people like music and listen to it daily.',
+              exampleTranslation:
+                'Ko‘pchilik yoshlar musiqani yoqtirishadi va har kuni tinglashadi.',
+            },
+            {
+              term: 'books are useful',
+              meaning: 'kitoblar foydalidir (umumiy)',
+              exampleSentence: 'Reading books is useful for expanding your vocabulary.',
+              exampleTranslation: 'Kitob o‘qish so‘z boyligingizni oshirish uchun foydalidir.',
+            },
+            {
+              term: 'life is interesting',
+              meaning: 'hayot qiziq',
+              exampleSentence: 'Student life is interesting and full of adventures.',
+              exampleTranslation: 'Talabalik hayoti qiziqarli va sarguzashtlarga boy.',
+            },
+            {
+              term: 'drink coffee',
+              meaning: 'qahva ichmoq (umumiy modda)',
+              exampleSentence: 'Many people drink coffee in the morning to stay awake.',
+              exampleTranslation: 'Ko‘p odamlar tetik turish uchun ertalab qahva ichishadi.',
+            },
+            {
+              term: 'cars pollute',
+              meaning: 'mashinalar ifloslantiradi',
+              exampleSentence: 'Old petrol cars pollute the city environment.',
+              exampleTranslation: 'Eski benzinli mashinalar shahar atrof-muhitini ifloslantiradi.',
+            },
+            {
+              term: 'fear of spiders',
+              meaning: 'o‘rgimchaklardan qo‘rqish',
+              exampleSentence: 'She has a natural fear of spiders and snakes.',
+              exampleTranslation: 'Unda o‘rgimchaklar va ilonlardan tabiiy qo‘rquv bor.',
+            },
+            {
+              term: 'history is exciting',
+              meaning: 'tarix qiziqarli fan',
+              exampleSentence: 'I think ancient history is very exciting to study.',
+              exampleTranslation: 'Menimcha, qadimgi tarixni o‘rganish juda qiziqarli.',
+            },
+            {
+              term: 'sugar is sweet',
+              meaning: 'shakar shirin',
+              exampleSentence: 'Sugar is sweet, but too much of it is unhealthy.',
+              exampleTranslation: 'Shakar shirin, lekin uning ko‘pi sog‘liqqa zarar.',
+            },
+            {
+              term: 'love dogs',
+              meaning: 'itlarni yaxshi ko‘rmoq',
+              exampleSentence: 'They love dogs and have two pets at home.',
+              exampleTranslation: 'Ular itlarni yaxshi ko‘rishadi va uyida ikkita jonivor bor.',
+            },
+            {
+              term: 'play tennis',
+              meaning: 'tennis o‘ynamoq (sport turlari artiklsiz)',
+              exampleSentence: 'We play tennis together on weekend mornings.',
+              exampleTranslation: 'Biz dam olish kunlari ertalab birga tennis o‘ynaymiz.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6270,6 +10435,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'The in Place Names',
           explanation:
             'Shahar va ko‘p mamlakat nomlari artiklsiz. Daryo nomlari va United Kingdom kabi nomlar the bilan ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'the United Kingdom',
+              meaning: 'Birlashgan Qirollik (the bilan)',
+              exampleSentence: 'She went to study linguistics in the United Kingdom.',
+              exampleTranslation: 'U Birlashgan Qirollikka tilshunoslikni o‘rganish uchun ketdi.',
+            },
+            {
+              term: 'the United States',
+              meaning: 'Qo‘shma Shtatlar (the bilan)',
+              exampleSentence: 'My cousin works for an IT firm in the United States.',
+              exampleTranslation: 'Mening xolavachcham Qo‘shma Shtatlardagi IT firmasiga ishlaydi.',
+            },
+            {
+              term: 'Uzbekistan',
+              meaning: 'O‘zbekiston (artiklsiz)',
+              exampleSentence: 'Uzbekistan is famous for its rich history and hospitality.',
+              exampleTranslation:
+                'O‘zbekiston o‘zining boy tarixi va mehmondo‘stligi bilan mashhur.',
+            },
+            {
+              term: 'Tashkent',
+              meaning: 'Toshkent (shahar nomlari artiklsiz)',
+              exampleSentence: 'Tashkent has a modern underground metro system.',
+              exampleTranslation: 'Toshkentda zamonaviy yerosti metro tizimi mavjud.',
+            },
+            {
+              term: 'the Thames',
+              meaning: 'Temza daryosi (daryo nomlari the bilan)',
+              exampleSentence: 'The historic Tower Bridge crosses the Thames in London.',
+              exampleTranslation: 'Tarixiy Tauer ko‘prigi Londonda Temza daryosini kesib o‘tadi.',
+            },
+            {
+              term: 'the Pacific Ocean',
+              meaning: 'Tinch okeani (okean nomlari the bilan)',
+              exampleSentence: 'The Pacific Ocean is the largest ocean on Earth.',
+              exampleTranslation: 'Tinch okeani Yerdagi eng katta okeandir.',
+            },
+            {
+              term: 'the Alps',
+              meaning: 'Alp tog‘lari (tog‘ tizmalari the bilan)',
+              exampleSentence: 'Many tourists visit the Alps for winter skiing.',
+              exampleTranslation:
+                'Ko‘plab sayyohlar qishki chang‘i sporti uchun Alp tog‘lariga boradilar.',
+            },
+            {
+              term: 'Mount Everest',
+              meaning: 'Everest cho‘qqisi (yakka cho‘qqi artiklsiz)',
+              exampleSentence: 'Mount Everest is the highest mountain peak in the world.',
+              exampleTranslation: 'Everest — dunyodagi eng baland tog‘ cho‘qqisi.',
+            },
+            {
+              term: 'Lake Baikal',
+              meaning: 'Baykal ko‘li (yakka ko‘l artiklsiz)',
+              exampleSentence: 'Lake Baikal is the deepest freshwater lake on the planet.',
+              exampleTranslation: 'Baykal ko‘li sayyoradagi eng chuqur chuchuk suvli ko‘ldir.',
+            },
+            {
+              term: 'the Sahara',
+              meaning: 'Sahroi Kabir (sahrolar the bilan)',
+              exampleSentence: 'The Sahara is the largest hot desert in North Africa.',
+              exampleTranslation: 'Sahroi Kabir — Shimoliy Afrikadagi eng katta issiq sahro.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6353,6 +10582,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'This, That, These and Those',
           explanation:
             'This va these yaqin narsaga, that va those uzoq narsaga ishora qiladi. These va those ko‘plik uchun ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'this book',
+              meaning: 'mana bu kitob (yaqinda, birlik)',
+              exampleSentence: 'This book here on my desk is very interesting.',
+              exampleTranslation: 'Mening stolim ustidagi mana bu kitob juda qiziqarli.',
+            },
+            {
+              term: 'that building',
+              meaning: 'anavi bino (uzoqda, birlik)',
+              exampleSentence: 'That tall glass building in the distance is a bank.',
+              exampleTranslation: 'Uzoqdagi anavi baland shisha bino — bank.',
+            },
+            {
+              term: 'these shoes',
+              meaning: 'mana bu oyoq kiyimlar (yaqinda, ko‘plik)',
+              exampleSentence: 'These leather shoes are very comfortable for walking.',
+              exampleTranslation: 'Mana bu charm poyabzallar piyoda yurish uchun juda qulay.',
+            },
+            {
+              term: 'those mountains',
+              meaning: 'anavi tog‘lar (uzoqda, ko‘plik)',
+              exampleSentence: 'Those snow-capped mountains look magnificent from here.',
+              exampleTranslation: 'Anavi qorli tog‘lar bu yerdan ajoyib ko‘rinadi.',
+            },
+            {
+              term: 'this morning',
+              meaning: 'bugun ertalab',
+              exampleSentence: 'I drank two cups of green tea this morning.',
+              exampleTranslation: 'Bugun ertalab ikki finjon ko‘k choy ichdim.',
+            },
+            {
+              term: 'that was nice',
+              meaning: 'bu juda yoqimli bo‘ldi',
+              exampleSentence: 'Thank you for lunch; that was really delicious and nice.',
+              exampleTranslation: 'Tushlik uchun rahmat; bu juda mazali va yoqimli bo‘ldi.',
+            },
+            {
+              term: 'these days',
+              meaning: 'shu kunlarda',
+              exampleSentence: 'I am preparing intensively for my exam these days.',
+              exampleTranslation: 'Shu kunlarda imtihonimga jiddiy tayyorgarlik ko‘ryapman.',
+            },
+            {
+              term: 'who is that?',
+              meaning: 'anavi kim?',
+              exampleSentence: 'Who is that person waving at us from the car?',
+              exampleTranslation: 'Mashinadan bizga qo‘l silkayotgan anavi kim?',
+            },
+            {
+              term: 'this is my friend',
+              meaning: 'bu mening do‘stim (tanishtirishda)',
+              exampleSentence: 'Hello Rustam, this is my university friend Farhod.',
+              exampleTranslation: 'Salom Rustam, bu mening universitetdagi do‘stim Farhod.',
+            },
+            {
+              term: 'those were the days',
+              meaning: 'o‘sha paytlar ajoyib davr edi',
+              exampleSentence: 'We had so much fun as students; those were great days.',
+              exampleTranslation: 'Talabalikda juda qiziq yashardik; o‘sha davrlar ajoyib edi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6435,6 +10726,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'One and Ones',
           explanation:
             'Sanaladigan otni takrorlamaslik uchun birlikda one, ko‘plikda ones ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'the blue one',
+              meaning: 'ko‘k ranglisi (takrordan qochish)',
+              exampleSentence: 'Which shirt do you prefer? — I like the blue one.',
+              exampleTranslation: 'Qaysi ko‘ylakni ma’qul ko‘rasiz? — Ko‘k ranglisini yoqtiraman.',
+            },
+            {
+              term: 'the new ones',
+              meaning: 'yangi birlari (ko‘plikda)',
+              exampleSentence: 'These shoes are old, but the new ones fit perfectly.',
+              exampleTranslation: 'Bu poyabzallar eski, lekin yangilari juda loyiq keldi.',
+            },
+            {
+              term: 'which one?',
+              meaning: 'qaysi biri?',
+              exampleSentence: 'There are three hats on the shelf. Which one is yours?',
+              exampleTranslation: 'Javonda uchta bosh kiyim bor. Qaysi biri sizniki?',
+            },
+            {
+              term: 'this one',
+              meaning: 'mana bunisi',
+              exampleSentence: 'This one is much cheaper than that imported model.',
+              exampleTranslation: 'Mana bunisi anavi keltirilgan modeldan ancha arzon.',
+            },
+            {
+              term: 'that one',
+              meaning: 'anavi biri',
+              exampleSentence: 'Do you see that black car? That one belongs to our dean.',
+              exampleTranslation: 'Anavi qora mashinani ko‘ryapsizmi? Anavi biri dekanimizniki.',
+            },
+            {
+              term: 'another one',
+              meaning: 'boshqasi / yana bittasi',
+              exampleSentence: 'This pen is broken; please give me another one.',
+              exampleTranslation: 'Bu ruchka siniq; iltimos, menga boshqasini bering.',
+            },
+            {
+              term: 'the big ones',
+              meaning: 'katta bo‘lganlari',
+              exampleSentence: 'Don’t take the small apples; pick the big ones.',
+              exampleTranslation: 'Kichik olmalarni olmang; kattalarini tanlang.',
+            },
+            {
+              term: 'an easy one',
+              meaning: 'oson savol / osoni',
+              exampleSentence: 'That question was difficult, but this is an easy one.',
+              exampleTranslation: 'U savol qiyin edi, ammo bunisi oson savol.',
+            },
+            {
+              term: 'the red ones',
+              meaning: 'qizil ranglilari',
+              exampleSentence: 'I prefer the red ones because they look brighter.',
+              exampleTranslation:
+                'Men qizillarini afzal ko‘raman, chunki ular yorqinroq ko‘rinadi.',
+            },
+            {
+              term: 'a good one',
+              meaning: 'yaxshisi',
+              exampleSentence: 'If you need a dictionary, make sure you buy a good one.',
+              exampleTranslation: 'Agar sizga lug‘at kerak bo‘lsa, yaxshisini sotib oling.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6518,6 +10872,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Some and Any',
           explanation:
             'Some odatda darakda, any savol va inkorda ishlatiladi. Taklif yoki iltimosda some ham keladi.',
+          vocabulary: [
+            {
+              term: 'some water',
+              meaning: 'biroz suv (darak gapda)',
+              exampleSentence: 'I am thirsty; please give me some cold water.',
+              exampleTranslation: 'Chanqadim; iltimos, menga biroz sovuq suv bering.',
+            },
+            {
+              term: 'any questions',
+              meaning: 'biror savol (so‘roqda)',
+              exampleSentence: 'Do you have any questions about today’s lesson?',
+              exampleTranslation: 'Bugungi dars yuzasidan biron savolingiz bormi?',
+            },
+            {
+              term: "haven't got any",
+              meaning: 'hech qancha yo‘q (inkorda)',
+              exampleSentence: 'I looked in my wallet, but I haven’t got any cash.',
+              exampleTranslation: 'Hamyonimga qaradim, lekin menda hech qancha naqd pul yo‘q ekan.',
+            },
+            {
+              term: 'some tea',
+              meaning: 'choy (taklif qilishda)',
+              exampleSentence: 'Would you like some hot green tea with lemon?',
+              exampleTranslation: 'Limonli qaynoq ko‘k choy ichasizmi?',
+            },
+            {
+              term: 'some friends',
+              meaning: 'bir nechta do‘stlar',
+              exampleSentence: 'I invited some close friends over for dinner.',
+              exampleTranslation: 'Kechki ovqatga bir nechta yaqin do‘stlarimni taklif qildim.',
+            },
+            {
+              term: 'any milk',
+              meaning: 'biror miqdorda sut',
+              exampleSentence: 'Is there any milk left in the refrigerator?',
+              exampleTranslation: 'Muzlatgichda biror miqdorda sut qolganmi?',
+            },
+            {
+              term: 'some money',
+              meaning: 'biroz pul',
+              exampleSentence: 'He lent me some money until next Friday.',
+              exampleTranslation: 'U kelasi jumagacha menga biroz pul qarz berib turdi.',
+            },
+            {
+              term: "didn't see any",
+              meaning: 'hech qaysisini ko‘rmadim',
+              exampleSentence: 'We looked for taxis, but we didn’t see any.',
+              exampleTranslation: 'Taksi qidirdik, lekin birorta ham ko‘rmadik.',
+            },
+            {
+              term: 'Can I have some...?',
+              meaning: 'Menga biroz ... bersangiz (iltimos)',
+              exampleSentence: 'Can I have some sugar in my coffee, please?',
+              exampleTranslation: 'Qahvamga biroz shakar solib bersangiz, iltimos.',
+            },
+            {
+              term: 'without any help',
+              meaning: 'hech qanday yordamsiz',
+              exampleSentence: 'He solved the complex grammar problem without any help.',
+              exampleTranslation: 'U murakkab grammatika masalasini hech qanday yordamsiz yechdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6601,6 +11017,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'No, Not Any and None',
           explanation:
             'No otdan oldin keladi. Not any fe’l inkori bilan ishlatiladi. None otni takrorlamasdan miqdor nol ekanini bildiradi.',
+          vocabulary: [
+            {
+              term: 'no money',
+              meaning: 'pul yo‘q (no + ot)',
+              exampleSentence: 'I have no money with me right now.',
+              exampleTranslation: 'Ayni damda yonimda hech qancha pul yo‘q.',
+            },
+            {
+              term: 'no time',
+              meaning: 'vaqt yo‘q',
+              exampleSentence: 'We have no time to lose; the train leaves soon.',
+              exampleTranslation: 'Yo‘qotishga vaqtimiz yo‘q; poyezd tez orada jo‘naydi.',
+            },
+            {
+              term: "don't have any",
+              meaning: 'hech qancha yo‘q (not any)',
+              exampleSentence: 'I don’t have any free time this afternoon.',
+              exampleTranslation: 'Bugun tushdan keyin menda hech qanday bo‘sh vaqt yo‘q.',
+            },
+            {
+              term: 'none left',
+              meaning: 'hech qancha qolmadi (mustaqil olmosh)',
+              exampleSentence: 'How many apples are there? — None left.',
+              exampleTranslation: 'Nechta olma bor? — Hech qancha qolmadi.',
+            },
+            {
+              term: 'none of them',
+              meaning: 'ularning hech biri',
+              exampleSentence: 'None of the students arrived late for the exam.',
+              exampleTranslation: 'Talabalarning hech biri imtihonga kechikib kelmadi.',
+            },
+            {
+              term: 'no cars',
+              meaning: 'mashinalar yo‘q',
+              exampleSentence: 'There are no cars allowed on this walking street.',
+              exampleTranslation: 'Ushbu piyodalar ko‘chasida mashinalar harakati taqiqlangan.',
+            },
+            {
+              term: 'no problem',
+              meaning: 'muammo yo‘q / arzimaydi',
+              exampleSentence: 'Thank you for your help. — No problem at all!',
+              exampleTranslation: 'Yordamingiz uchun rahmat. — Arzimaydi!',
+            },
+            {
+              term: "haven't got any friends",
+              meaning: 'hech qanday do‘stlari yo‘q',
+              exampleSentence: 'He is new in the city and hasn’t got any friends yet.',
+              exampleTranslation: 'U shaharda yangi va hali hech qanday do‘stlari yo‘q.',
+            },
+            {
+              term: 'none of my business',
+              meaning: 'mening ishim emas',
+              exampleSentence: 'What they decided is none of my business.',
+              exampleTranslation: 'Ular nima qaror qilgani mening ishim emas.',
+            },
+            {
+              term: 'no idea',
+              meaning: 'hech qanday tasavvur / bilmaslik',
+              exampleSentence: 'I have no idea where he parked his car.',
+              exampleTranslation:
+                'U mashinasini qayerga qo‘ygani haqida hech qanday tasavvurim yo‘q.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6684,6 +11163,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Nobody, Nothing and No One',
           explanation:
             'Nobody va no one odam yo‘qligini, nothing esa narsa yo‘qligini bildiradi. Bu shakllar bilan fe’l odatda darak shaklida keladi.',
+          vocabulary: [
+            {
+              term: 'nobody',
+              meaning: 'hech kim',
+              exampleSentence: 'Nobody answered the phone when I called the office.',
+              exampleTranslation: 'Ofisga qo‘ng‘iroq qilganimda hech kim javob bermadi.',
+            },
+            {
+              term: 'nothing',
+              meaning: 'hech narsa',
+              exampleSentence: 'There was nothing in the mailbox this morning.',
+              exampleTranslation: 'Bugun ertalab pochta qutisida hech narsa yo‘q edi.',
+            },
+            {
+              term: 'no one',
+              meaning: 'hech kim',
+              exampleSentence: 'No one knew the correct answer to that difficult question.',
+              exampleTranslation: 'U qiyin savolga hech kim to‘g‘ri javobni bilmas edi.',
+            },
+            {
+              term: 'nowhere',
+              meaning: 'hech qayerga / hech qayerda',
+              exampleSentence: 'I looked around, but there was nowhere to sit.',
+              exampleTranslation: 'Atrofga qaradim, lekin o‘tirishga hech qayer yo‘q edi.',
+            },
+            {
+              term: 'nothing to do',
+              meaning: 'qiladigan hech narsa yo‘q',
+              exampleSentence: 'It was raining all day, so we had nothing to do.',
+              exampleTranslation:
+                'Kun bo‘yi yomg‘ir yog‘di, shuning uchun qiladigan hech narsamiz yo‘q edi.',
+            },
+            {
+              term: 'nobody knows',
+              meaning: 'hech kim bilmaydi',
+              exampleSentence: 'Nobody knows the exact date of the next holiday.',
+              exampleTranslation: 'Keyingi ta’tilning aniq sanasini hech kim bilmaydi.',
+            },
+            {
+              term: 'nothing happened',
+              meaning: 'hech narsa bo‘lmadi',
+              exampleSentence: 'Don’t worry; nothing serious happened to the car.',
+              exampleTranslation: 'Xavotir olmang; mashinaga jiddiy hech narsa bo‘lmadi.',
+            },
+            {
+              term: 'no one is here',
+              meaning: 'bu yerda hech kim yo‘q',
+              exampleSentence: 'The building is empty; no one is here on Sundays.',
+              exampleTranslation: 'Bino bo‘sh; yakshanba kunlari bu yerda hech kim bo‘lmaydi.',
+            },
+            {
+              term: 'nowhere to go',
+              meaning: 'boradigan hech qayer yo‘q',
+              exampleSentence: 'It was late at night, and we had nowhere to go.',
+              exampleTranslation:
+                'Kechasi kech bo‘lib qolgan edi va bizning boradigan hech qayerimiz yo‘q edi.',
+            },
+            {
+              term: 'say nothing',
+              meaning: 'hech narsa demaslik',
+              exampleSentence: 'Please say nothing about our secret plan.',
+              exampleTranslation: 'Iltimos, maxfiy rejamiz haqida hech narsa demang.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6767,6 +11310,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Someone, Anyone and Something',
           explanation:
             'Some- va any- bilan boshlanadigan shakllar noma’lum odam, narsa yoki joyni bildiradi.',
+          vocabulary: [
+            {
+              term: 'someone',
+              meaning: 'kimdir',
+              exampleSentence: 'Someone is knocking on the front door.',
+              exampleTranslation: 'Kimdir kirish eshigini taqillatyapti.',
+            },
+            {
+              term: 'anyone',
+              meaning: 'biron kim / hech kim (so‘roq va inkorda)',
+              exampleSentence: 'Did anyone call while I was out of the room?',
+              exampleTranslation: 'Men xonadan chiqqan paytimda biron kim qo‘ng‘iroq qildimi?',
+            },
+            {
+              term: 'something',
+              meaning: 'nimadir',
+              exampleSentence: 'I want to tell you something important about the project.',
+              exampleTranslation: 'Loyiha haqida sizga bir muhim narsa aytmoqchiman.',
+            },
+            {
+              term: 'anything',
+              meaning: 'biron narsa / hech narsa',
+              exampleSentence: 'Do you want anything to eat from the bakery?',
+              exampleTranslation: 'Novvoyxonadan yeyishga biron narsa xohlaysizmi?',
+            },
+            {
+              term: 'somewhere',
+              meaning: 'qayergadir / qayerdadir',
+              exampleSentence: 'Let’s go somewhere quiet to talk in peace.',
+              exampleTranslation:
+                'Keling, xotirjam gaplashish uchun tinchroq biror joyga boraylik.',
+            },
+            {
+              term: 'anywhere',
+              meaning: 'biron joyga / hech qayerda',
+              exampleSentence: 'I cannot find my car keys anywhere in the house.',
+              exampleTranslation: 'Uyning hech bir joyidan mashinam kalitlarini topa olmayapman.',
+            },
+            {
+              term: 'something to drink',
+              meaning: 'ichishga biror narsa',
+              exampleSentence: 'Would you like something cold to drink?',
+              exampleTranslation: 'Ichishga biror sovuq ichimlik xohlaysizmi?',
+            },
+            {
+              term: 'someone special',
+              meaning: 'o‘ziga xos kimdir',
+              exampleSentence: 'She is preparing a gift for someone special.',
+              exampleTranslation: 'U o‘ziga xos bir inson uchun sovg‘a tayyorlayapti.',
+            },
+            {
+              term: 'hardly anyone',
+              meaning: 'deyarli hech kim',
+              exampleSentence: 'There was hardly anyone on the bus so early.',
+              exampleTranslation: 'Bunday erta vaqtda avtobusda deyarli hech kim yo‘q edi.',
+            },
+            {
+              term: 'somewhere warm',
+              meaning: 'iliqroq biror joy',
+              exampleSentence: 'We want to travel somewhere warm this winter.',
+              exampleTranslation: 'Bu qishda iliqroq biror joyga sayohat qilishni xohlaymiz.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6850,6 +11456,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Every and All',
           explanation:
             'Every birlikdagi ot bilan guruhning har bir a’zosini, all ko‘plik yoki sanalmaydigan ot bilan butun guruh yoki miqdorni bildiradi.',
+          vocabulary: [
+            {
+              term: 'every day',
+              meaning: 'har kuni',
+              exampleSentence: 'I practice English vocabulary for thirty minutes every day.',
+              exampleTranslation: 'Har kuni o‘ttiz daqiqa ingliz tili so‘zlarini mashq qilaman.',
+            },
+            {
+              term: 'all day',
+              meaning: 'kun bo‘yi / butun kun',
+              exampleSentence: 'It was raining all day, so we stayed indoors.',
+              exampleTranslation: 'Kun bo‘yi yomg‘ir yog‘ib turdi, shuning uchun uyda o‘tirdik.',
+            },
+            {
+              term: 'every student',
+              meaning: 'har bir o‘quvchi (birlik ot bilan)',
+              exampleSentence: 'Every student in the group received a course book.',
+              exampleTranslation: 'Guruhdagi har bir talaba darslik oldi.',
+            },
+            {
+              term: 'all students',
+              meaning: 'barcha o‘quvchilar (ko‘plik ot bilan)',
+              exampleSentence: 'All students must register before the beginning of classes.',
+              exampleTranslation:
+                'Barcha talabalar darslar boshlanishidan oldin ro‘yxatdan o‘tishlari kerak.',
+            },
+            {
+              term: 'every morning',
+              meaning: 'har ertalab',
+              exampleSentence: 'My grandfather goes for a walk in the park every morning.',
+              exampleTranslation: 'Bobom har tong bog‘da sayr qiladi.',
+            },
+            {
+              term: 'all night',
+              meaning: 'tun bo‘yi / butun tun',
+              exampleSentence: 'He studied all night to prepare for his final exam.',
+              exampleTranslation:
+                'U bitiruv imtihoniga tayyorgarlik ko‘rish uchun tun bo‘yi o‘qidi.',
+            },
+            {
+              term: 'every week',
+              meaning: 'har hafta',
+              exampleSentence: 'We write an IELTS essay every week for practice.',
+              exampleTranslation: 'Biz mashq uchun har hafta bitta IELTS inshosi yozamiz.',
+            },
+            {
+              term: 'all the time',
+              meaning: 'doimo / har doim',
+              exampleSentence: 'She listens to English audio podcasts all the time.',
+              exampleTranslation: 'U doimiy ravishda inglizcha audio podkastlarni tinglaydi.',
+            },
+            {
+              term: 'every room',
+              meaning: 'har bir xona',
+              exampleSentence: 'Every room in the newly built hotel has free Wi-Fi.',
+              exampleTranslation: 'Yangi qurilgan mehmonxonaning har bir xonasida bepul Wi-Fi bor.',
+            },
+            {
+              term: 'all my life',
+              meaning: 'butun umrim davomida',
+              exampleSentence: 'I have lived in this beautiful green city all my life.',
+              exampleTranslation:
+                'Men butun umrim davomida shu go‘zal yashil shaharda yashaganman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -6933,6 +11604,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'All, Most, Some and None of',
           explanation:
             'Muayyan guruh haqida gapirganda most of the students yoki some of them kabi shakllar ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'most of the students',
+              meaning: 'talabalarning aksariyati',
+              exampleSentence: 'Most of the students passed the test with good grades.',
+              exampleTranslation: 'Talabalarning aksariyati testdan yaxshi baholar bilan o‘tishdi.',
+            },
+            {
+              term: 'some of them',
+              meaning: 'ularning ba’zilari',
+              exampleSentence: 'I invited twenty guests, but only some of them came.',
+              exampleTranslation:
+                'Yigirma nafar mehmon chaqirdim, lekin ularning ba’zilarigina keldi.',
+            },
+            {
+              term: 'all of us',
+              meaning: 'barchamiz',
+              exampleSentence: 'All of us are excited about the upcoming excursion.',
+              exampleTranslation: 'Barchamiz yaqinlashib kelayotgan sayohatdan xursandmiz.',
+            },
+            {
+              term: 'none of the books',
+              meaning: 'kitoblarning hech biri',
+              exampleSentence: 'None of the books on the shelf was written in French.',
+              exampleTranslation: 'Javondagi kitoblarning hech biri fransuz tilida yozilmagan edi.',
+            },
+            {
+              term: 'most people',
+              meaning: 'ko‘pchilik insonlar (umumiy)',
+              exampleSentence: 'Most people use smartphones to communicate daily.',
+              exampleTranslation:
+                'Ko‘pchilik odamlar kundalik muloqot uchun smartfonlardan foydalanadilar.',
+            },
+            {
+              term: 'some of this food',
+              meaning: 'bu ovqatning bir qismi',
+              exampleSentence: 'Would you like to try some of this delicious food?',
+              exampleTranslation: 'Ushbu mazali taomdan biroz tatib ko‘rishni xohlaysizmi?',
+            },
+            {
+              term: 'all of the money',
+              meaning: 'barcha pul',
+              exampleSentence: 'He spent all of the money on buying new school supplies.',
+              exampleTranslation: 'U barcha pulini yangi o‘quv qurollarini sotib olishga sarfladi.',
+            },
+            {
+              term: 'none of my friends',
+              meaning: 'do‘stlarimning hech biri',
+              exampleSentence: 'None of my friends smoke cigarettes.',
+              exampleTranslation: 'Mening do‘stlarimning hech biri sigareta chekmaydi.',
+            },
+            {
+              term: 'most of the day',
+              meaning: 'kunning katta qismi',
+              exampleSentence: 'We spent most of the day exploring the historic sights.',
+              exampleTranslation:
+                'Kunning katta qismini tarixiy obidalarni tomosha qilish bilan o‘tkazdik.',
+            },
+            {
+              term: 'half of the class',
+              meaning: 'sinfning yarmi',
+              exampleSentence: 'Half of the class completed the task ahead of time.',
+              exampleTranslation: 'Sinfning yarmi topshiriqni vaqtidan oldin bajarib bo‘ldi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7016,6 +11752,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Both, Either and Neither',
           explanation:
             'Both ikki narsaning ikkalasini, either ikkitasidan birini, neither esa ikkalasidan hech birini bildiradi.',
+          vocabulary: [
+            {
+              term: 'both books',
+              meaning: 'ikkala kitob',
+              exampleSentence: 'Both books are very useful for IELTS preparation.',
+              exampleTranslation: 'Ikkala kitob ham IELTS tayyorgarligi uchun juda foydali.',
+            },
+            {
+              term: 'both of them',
+              meaning: 'ularning ikkalasi',
+              exampleSentence: 'Both of them arrived on time for the meeting.',
+              exampleTranslation: 'Ularning ikkalasi ham uchrashuvga o‘z vaqtida kelishdi.',
+            },
+            {
+              term: 'either day',
+              meaning: 'ikkala kundan biri',
+              exampleSentence: 'You can come on either Monday or Tuesday.',
+              exampleTranslation:
+                'Dushanba yoki seshanba — ikkala kundan birida kelishingiz mumkin.',
+            },
+            {
+              term: 'neither answer',
+              meaning: 'ikkala javobdan hech biri',
+              exampleSentence: 'Neither answer was correct on the test.',
+              exampleTranslation: 'Testdagi ikkala javobning hech biri to‘g‘ri emas edi.',
+            },
+            {
+              term: 'neither of us',
+              meaning: 'ikkalamizdan hech birimiz',
+              exampleSentence: 'Neither of us has ever visited London.',
+              exampleTranslation: 'Ikkalamizdan hech birimiz Londonda bo‘lmaganmiz.',
+            },
+            {
+              term: 'both Ali and Hasan',
+              meaning: 'Ali ham, Hasan ham',
+              exampleSentence: 'Both Ali and Hasan study English at our academy.',
+              exampleTranslation: 'Ali ham, Hasan ham akademiyamizda ingliz tilini o‘rganishadi.',
+            },
+            {
+              term: 'either of them',
+              meaning: 'ulardan biri',
+              exampleSentence: 'Do you know either of them?',
+              exampleTranslation: 'Ulardan birortasini taniysizmi?',
+            },
+            {
+              term: 'neither of the cars',
+              meaning: 'ikkala mashinadan hech biri',
+              exampleSentence: 'Neither of the cars was working this morning.',
+              exampleTranslation: 'Bugun ertalab ikkala mashinaning hech biri ishlamayotgan edi.',
+            },
+            {
+              term: 'both my parents',
+              meaning: 'ota-onamning ikkalasi ham',
+              exampleSentence: 'Both my parents are teachers at the high school.',
+              exampleTranslation: 'Ota-onamning ikkalasi ham yuqori maktabda o‘qituvchi.',
+            },
+            {
+              term: 'neither hot nor cold',
+              meaning: 'na issiq, na sovuq',
+              exampleSentence: 'The spring weather was pleasant: neither hot nor cold.',
+              exampleTranslation: 'Bahor havosi yoqimli edi: na issiq, na sovuq.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7095,6 +11894,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'A Lot, Much and Many',
           explanation:
             'Many ko‘plikdagi sanaladigan ot bilan, much sanalmaydigan ot bilan, a lot of esa ikkala tur bilan ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'a lot of books',
+              meaning: 'ko‘p kitoblar (ko‘plik ot bilan)',
+              exampleSentence: 'There are a lot of books in the library.',
+              exampleTranslation: 'Kutubxonada juda ko‘p kitoblar bor.',
+            },
+            {
+              term: 'a lot of water',
+              meaning: 'ko‘p suv (sanalmaydigan ot bilan)',
+              exampleSentence: 'He drank a lot of water after the training.',
+              exampleTranslation: 'U mashg‘ulotdan keyin ko‘p suv ichdi.',
+            },
+            {
+              term: 'much time',
+              meaning: 'ko‘p vaqt (inkor va so‘roqda)',
+              exampleSentence: "We don't have much time before the train departs.",
+              exampleTranslation: 'Poyezd jo‘nashidan oldin bizda ko‘p vaqt yo‘q.',
+            },
+            {
+              term: 'many students',
+              meaning: 'ko‘plab talabalar',
+              exampleSentence: 'Many students attended the open lecture yesterday.',
+              exampleTranslation: 'Kecha ko‘plab talabalar ochiq darsda qatnashdilar.',
+            },
+            {
+              term: 'How much does it cost?',
+              meaning: 'Bu qancha turadi?',
+              exampleSentence: 'How much does this textbook cost?',
+              exampleTranslation: 'Bu darslik qancha turadi?',
+            },
+            {
+              term: 'How many brothers?',
+              meaning: 'Nechta aka-uka?',
+              exampleSentence: 'How many brothers and sisters have you got?',
+              exampleTranslation: 'Nechta aka-uka va opa-singillaringiz bor?',
+            },
+            {
+              term: 'not much money',
+              meaning: 'ko‘p pul emas',
+              exampleSentence: 'I spent not much money at the supermarket.',
+              exampleTranslation: 'Supermarketda ko‘p pul sarflamadim.',
+            },
+            {
+              term: 'not many people',
+              meaning: 'ko‘p odam emas / kam odam',
+              exampleSentence: 'There were not many people at the park today.',
+              exampleTranslation: 'Bugun bog‘da uncha ko‘p odam yo‘q edi.',
+            },
+            {
+              term: 'a lot of noise',
+              meaning: 'ko‘p shovqin',
+              exampleSentence: 'There was a lot of traffic noise outside our hotel.',
+              exampleTranslation: 'Mehmonxonamiz tashqarisida juda ko‘p mashina shovqini bor edi.',
+            },
+            {
+              term: 'so many questions',
+              meaning: 'shunchalik ko‘p savollar',
+              exampleSentence: 'Why do you ask so many questions?',
+              exampleTranslation: 'Nega bunchalik ko‘p savol berayapsiz?',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7178,6 +12039,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'A Little and A Few',
           explanation:
             'A little sanalmaydigan ot bilan, a few ko‘plikdagi sanaladigan ot bilan oz miqdorni bildiradi.',
+          vocabulary: [
+            {
+              term: 'a little water',
+              meaning: 'biroz suv (yetarli darajada)',
+              exampleSentence: 'Please put a little cold water in my tea.',
+              exampleTranslation: 'Iltimos, choyimga biroz sovuq suv qo‘shib yuboring.',
+            },
+            {
+              term: 'a few days',
+              meaning: 'bir necha kun',
+              exampleSentence: 'We will stay in Samarkand for a few days.',
+              exampleTranslation: 'Biz Samarqandda bir necha kun qolamiz.',
+            },
+            {
+              term: 'a little milk',
+              meaning: 'biroz sut',
+              exampleSentence: 'Can I have a little milk in my coffee, please?',
+              exampleTranslation: 'Qahvamga biroz sut qo‘shib bera olasizmi, iltimos?',
+            },
+            {
+              term: 'a few questions',
+              meaning: 'bir nechta savol',
+              exampleSentence: 'I would like to ask a few questions about the schedule.',
+              exampleTranslation: 'Jadval haqida bir nechta savol so‘ramoqchi edim.',
+            },
+            {
+              term: 'little time',
+              meaning: 'juda oz vaqt (yetarsiz darajada)',
+              exampleSentence: 'Hurry up! We have little time left before the exam.',
+              exampleTranslation: 'Tezlashing! Imtihongacha juda oz vaqtimiz qoldi.',
+            },
+            {
+              term: 'few friends',
+              meaning: 'kam sonli do‘stlar',
+              exampleSentence: 'He is very quiet and has few friends in the city.',
+              exampleTranslation: 'U juda kamgap va shaharda do‘stlari juda oz.',
+            },
+            {
+              term: 'a little money',
+              meaning: 'biroz pul',
+              exampleSentence: 'I managed to save a little money this month.',
+              exampleTranslation: 'Shu oy biroz pul tejab qolishga muvaffaq bo‘ldim.',
+            },
+            {
+              term: 'a few minutes',
+              meaning: 'bir necha daqiqa',
+              exampleSentence: 'Please wait a few minutes; the doctor is coming.',
+              exampleTranslation: 'Iltimos, bir necha daqiqa kuting; shifokor kelyapti.',
+            },
+            {
+              term: 'speak a little English',
+              meaning: 'biroz inglizcha gapirmoq',
+              exampleSentence: 'My grandmother can speak a little English.',
+              exampleTranslation: 'Buvim biroz inglizcha gapira oladi.',
+            },
+            {
+              term: 'a few words',
+              meaning: 'bir necha so‘z',
+              exampleSentence: 'The director said a few encouraging words to the students.',
+              exampleTranslation: 'Direktor o‘quvchilarga bir necha dalda beruvchi so‘z aytdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7261,6 +12184,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Adjectives',
           explanation:
             'Sifat odatda otdan oldin yoki be dan keyin keladi. Ingliz tilida sifat ko‘plik qo‘shimchasini olmaydi.',
+          vocabulary: [
+            {
+              term: 'red bags',
+              meaning: 'qizil sumkalar (sifat ko‘plik qo‘shimchasini olmaydi)',
+              exampleSentence: 'They bought two modern red bags for traveling.',
+              exampleTranslation: 'Ular sayohat uchun ikkita zamonaviy qizil sumka sotib olishdi.',
+            },
+            {
+              term: 'cold weather',
+              meaning: 'sovuq ob-havo',
+              exampleSentence: 'I really dislike cold weather in the winter.',
+              exampleTranslation: 'Qishdagi sovuq ob-havoni umuman yoqtirmayman.',
+            },
+            {
+              term: 'looks happy',
+              meaning: 'xursand ko‘rinadi',
+              exampleSentence: 'The student looks happy after seeing her exam score.',
+              exampleTranslation: 'Imtihon balini ko‘rgach, talaba xursand ko‘rinyapti.',
+            },
+            {
+              term: 'tastes delicious',
+              meaning: 'mazali ta’mga ega',
+              exampleSentence: 'This traditional plov tastes absolutely delicious.',
+              exampleTranslation: 'Bu an’anaviy palov juda mazali ekan.',
+            },
+            {
+              term: 'sounds interesting',
+              meaning: 'qiziqarli eshitiladi',
+              exampleSentence: 'Your new educational project sounds very interesting.',
+              exampleTranslation: 'Yangi ta’lim loyihangiz juda qiziqarli eshitilyapti.',
+            },
+            {
+              term: 'expensive car',
+              meaning: 'qimmat mashina',
+              exampleSentence: 'He drives a fast and expensive German car.',
+              exampleTranslation: 'U tez yurar va qimmat nemis mashinasini haydaydi.',
+            },
+            {
+              term: 'feel tired',
+              meaning: 'charchoq his qilmoq',
+              exampleSentence: 'I feel tired after working for eight hours.',
+              exampleTranslation:
+                'Sakkiz soat ishlaganimdan so‘ng o‘zimni charchagan his qilyapman.',
+            },
+            {
+              term: 'smells fresh',
+              meaning: 'toza / xushbo‘y hid taratmoq',
+              exampleSentence: 'The morning mountain air smells completely fresh.',
+              exampleTranslation: 'Ertalabki tog‘ havosi butunlay musaffo hid taratadi.',
+            },
+            {
+              term: 'quiet district',
+              meaning: 'sokin tuman',
+              exampleSentence: 'We live in a quiet and green district of Tashkent.',
+              exampleTranslation: 'Biz Toshkentning sokin va ko‘kalamzor tumanida yashaymiz.',
+            },
+            {
+              term: 'friendly people',
+              meaning: 'do‘stona insonlar',
+              exampleSentence: 'The local people were very warm and friendly.',
+              exampleTranslation: 'Mahalliy aholi juda samimiy va do‘stona edi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7344,6 +12330,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Adverbs',
           explanation:
             'Ravish ish qanday bajarilganini bildirishi mumkin. Ko‘p ravishlar -ly bilan yasaladi, good ning ravish shakli well.',
+          vocabulary: [
+            {
+              term: 'clearly',
+              meaning: 'aniq qilib / ravon ravishda',
+              exampleSentence: 'Please speak clearly so that everyone can hear you.',
+              exampleTranslation: 'Iltimos, hamma eshitishi uchun aniq gapiring.',
+            },
+            {
+              term: 'well',
+              meaning: 'yaxshi (good ning ravishi)',
+              exampleSentence: 'She plays the piano remarkably well.',
+              exampleTranslation: 'U pianinoni nihoyatda yaxshi chaladi.',
+            },
+            {
+              term: 'fast',
+              meaning: 'tez (sifat va ravish bir xil)',
+              exampleSentence: 'He runs very fast in the marathon races.',
+              exampleTranslation: 'U marafon poygalarida juda tez yuguradi.',
+            },
+            {
+              term: 'hard',
+              meaning: 'qattiq / tirishqoqlik bilan',
+              exampleSentence: 'Students must study hard to achieve Band 7.',
+              exampleTranslation: '7 ball olish uchun talabalar qattiq o‘qishlari kerak.',
+            },
+            {
+              term: 'slowly',
+              meaning: 'sekinlik bilan',
+              exampleSentence: 'The teacher walked slowly through the classroom.',
+              exampleTranslation: 'O‘qituvchi sinf xonasi bo‘ylab sekin qadam tashladi.',
+            },
+            {
+              term: 'carefully',
+              meaning: 'ehtiyotkorlik bilan',
+              exampleSentence: 'Read the exam instructions carefully before writing.',
+              exampleTranslation:
+                'Yozishni boshlashdan oldin imtihon ko‘rsatmalarini diqqat bilan o‘qing.',
+            },
+            {
+              term: 'politely',
+              meaning: 'muloyimlik bilan',
+              exampleSentence: 'He answered the examiner’s questions very politely.',
+              exampleTranslation: 'U imtihon oluvchining savollariga juda xushmuomala javob berdi.',
+            },
+            {
+              term: 'easily',
+              meaning: 'osonlikcha',
+              exampleSentence: 'She passed the driving test easily on her first try.',
+              exampleTranslation:
+                'U birinchi urinishdayoq haydovchilik imtihonidan osonlikcha o‘tdi.',
+            },
+            {
+              term: 'badly',
+              meaning: 'yomon tarzda',
+              exampleSentence: 'Our team played badly in the second half of the match.',
+              exampleTranslation: 'Jamoamiz o‘yinning ikkinchi yarmida yomon o‘ynadi.',
+            },
+            {
+              term: 'late',
+              meaning: 'kech (ravish)',
+              exampleSentence: 'The evening train arrived very late due to snow.',
+              exampleTranslation: 'Qor sababli kechki poyezd juda kech yetib keldi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7422,6 +12472,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Comparatives',
           explanation:
             'Qisqa sifatlarga ko‘pincha -er qo‘shiladi, uzun sifatlarda more ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'taller',
+              meaning: 'balandroq',
+              exampleSentence: 'My brother is taller than me by five centimeters.',
+              exampleTranslation: 'Akam mendan besh santimetrga balandroq.',
+            },
+            {
+              term: 'cheaper',
+              meaning: 'arzonroq',
+              exampleSentence: 'Metro tickets are much cheaper than taxi fares.',
+              exampleTranslation: 'Metro chiptalari taksi narxidan ancha arzonroq.',
+            },
+            {
+              term: 'more expensive',
+              meaning: 'qimmatroq (uzun sifat)',
+              exampleSentence: 'Eating at a restaurant is more expensive than cooking at home.',
+              exampleTranslation: 'Restoranda ovqatlanish uyda pishirishdan ko‘ra qimmatroq.',
+            },
+            {
+              term: 'more interesting',
+              meaning: 'qiziqroq',
+              exampleSentence: 'This historical novel is more interesting than that movie.',
+              exampleTranslation: 'Bu tarixiy roman anavi kinodan ko‘ra qiziqroq.',
+            },
+            {
+              term: 'better',
+              meaning: 'yaxshiroq (good ning qiyosiy darajasi)',
+              exampleSentence: 'Your pronunciation is much better today.',
+              exampleTranslation: 'Bugun talaffuzingiz ancha yaxshiroq.',
+            },
+            {
+              term: 'worse',
+              meaning: 'yomonroq (bad ning qiyosiy darajasi)',
+              exampleSentence: 'The traffic was worse in the evening than in the morning.',
+              exampleTranslation: 'Kechqurun tirbandlik ertalabgidan ko‘ra yomonroq edi.',
+            },
+            {
+              term: 'further',
+              meaning: 'uzoqroq (far ning qiyosi)',
+              exampleSentence: 'The new airport is further from the city center.',
+              exampleTranslation: 'Yangi aeroport shahar markazidan uzoqroq joylashgan.',
+            },
+            {
+              term: 'easier',
+              meaning: 'osonroq (easy -> easier)',
+              exampleSentence: 'Reading is usually easier for students than writing.',
+              exampleTranslation: 'O‘qish ko‘pincha talabalar uchun yozishdan osonroq bo‘ladi.',
+            },
+            {
+              term: 'bigger',
+              meaning: 'kattaroq (big -> bigger)',
+              exampleSentence: 'We moved to a bigger apartment with three rooms.',
+              exampleTranslation: 'Biz uch xonali kattaroq xonadonga ko‘chdik.',
+            },
+            {
+              term: 'hotter',
+              meaning: 'issiqroq',
+              exampleSentence: 'July is usually hotter than June in Uzbekistan.',
+              exampleTranslation: 'O‘zbekistonda iyul odatda iyundan ko‘ra issiqroq bo‘ladi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7503,6 +12615,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Comparatives with Than',
           explanation: 'Ikki narsani solishtirganda qiyosiy sifatdan keyin than ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'taller than',
+              meaning: '...dan balandroq',
+              exampleSentence: 'Ali is five centimeters taller than Hasan.',
+              exampleTranslation: 'Ali Hasandan besh santimetr balandroq.',
+            },
+            {
+              term: 'faster than',
+              meaning: '...dan tezroq',
+              exampleSentence: 'The bullet train travels much faster than the bus.',
+              exampleTranslation: 'Tezyurar poyezd avtobusdan ancha tezroq harakatlanadi.',
+            },
+            {
+              term: 'more difficult than',
+              meaning: '...dan qiyinroq',
+              exampleSentence: 'The IELTS listening section was more difficult than reading.',
+              exampleTranslation: 'IELTS tinglash bo‘limi o‘qish bo‘limidan ko‘ra qiyinroq edi.',
+            },
+            {
+              term: 'older than',
+              meaning: '...dan yoshi kattaroq',
+              exampleSentence: 'My cousin is two years older than me.',
+              exampleTranslation: 'Mening amakivachcham mendan ikki yosh katta.',
+            },
+            {
+              term: 'colder than',
+              meaning: '...dan sovuqroq',
+              exampleSentence: 'Winter in the mountains is much colder than in the valley.',
+              exampleTranslation: 'Tog‘dagi qish vodiyga qaraganda ancha sovuqroq bo‘ladi.',
+            },
+            {
+              term: 'more comfortable than',
+              meaning: '...dan qulayroq',
+              exampleSentence: 'This leather sofa is more comfortable than the wooden chair.',
+              exampleTranslation: 'Bu charm divan yog‘och stuldan ko‘ra qulayroq.',
+            },
+            {
+              term: 'better than',
+              meaning: '...dan yaxshiroq',
+              exampleSentence: 'His speaking score was better than his writing score.',
+              exampleTranslation: 'Uning gapirish bali yozish balidan yaxshiroq chiqdi.',
+            },
+            {
+              term: 'worse than',
+              meaning: '...dan yomonroq',
+              exampleSentence: 'Today’s weather is worse than yesterday’s.',
+              exampleTranslation: 'Bugungi ob-havo kechagidan ko‘ra yomonroq.',
+            },
+            {
+              term: 'more useful than',
+              meaning: '...dan foydaliroq',
+              exampleSentence: 'Daily practice is more useful than cramming before exams.',
+              exampleTranslation:
+                'Har kungi mashq imtihondan oldin shoshma-shosharlik qilishdan foydaliroq.',
+            },
+            {
+              term: 'richer than',
+              meaning: '...dan boyroq',
+              exampleSentence: 'The national museum is richer in exhibits than we expected.',
+              exampleTranslation: 'Milliy muzey eksponatlarga biz kutgandan ko‘ra boyroq ekan.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Ikki narsani solishtirganda qiyosiy sifatdan keyin than ishlatiladi.',
@@ -7583,6 +12758,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Not As … As',
           explanation:
             'Not as + sifat + as birinchi narsa shu sifat bo‘yicha ikkinchisiga teng emasligini bildiradi.',
+          vocabulary: [
+            {
+              term: 'not as tall as',
+              meaning: '...chalik baland emas',
+              exampleSentence: 'Hasan is not as tall as his older brother Ali.',
+              exampleTranslation: 'Hasan akasi Alichalik baland emas.',
+            },
+            {
+              term: 'not as expensive as',
+              meaning: '...chalik qimmat emas',
+              exampleSentence: 'Traveling by train is not as expensive as flying.',
+              exampleTranslation: 'Poyezdda sayohat qilish samolyotdagidek qimmat emas.',
+            },
+            {
+              term: 'as warm as',
+              meaning: '...dek iliq / kabi issiq',
+              exampleSentence: 'Today is as warm as yesterday was.',
+              exampleTranslation: 'Bugun xuddi kechagidek iliq.',
+            },
+            {
+              term: 'not as difficult as',
+              meaning: '...chalik qiyin emas',
+              exampleSentence: 'The test was not as difficult as I had feared.',
+              exampleTranslation: 'Test men qo‘rqqanimchalik qiyin bo‘lmadi.',
+            },
+            {
+              term: 'as fast as',
+              meaning: '...dek tez',
+              exampleSentence: 'He can run as fast as an Olympic athlete.',
+              exampleTranslation: 'U Olimpiada sportchilaridek tez yugura oladi.',
+            },
+            {
+              term: 'not as big as',
+              meaning: '...chalik katta emas',
+              exampleSentence: 'Our current classroom is not as big as the auditorium.',
+              exampleTranslation: 'Hozirgi sinf xonamiz zalchalik katta emas.',
+            },
+            {
+              term: 'as well as',
+              meaning: '...chalik yaxshi / teng darajada',
+              exampleSentence: 'She speaks English as well as a native speaker.',
+              exampleTranslation: 'U ingliz tilida ona tilidagilar kabi yaxshi gapiradi.',
+            },
+            {
+              term: 'not as crowded as',
+              meaning: '...chalik gavjum emas',
+              exampleSentence: 'The morning metro was not as crowded as usual.',
+              exampleTranslation: 'Ertalabki metro odatdagidek gavjum emas edi.',
+            },
+            {
+              term: 'as soon as possible',
+              meaning: 'imkon qadar tezroq',
+              exampleSentence: 'Please submit your completed application as soon as possible.',
+              exampleTranslation:
+                'Iltimos, to‘ldirilgan arizangizni imkon qadar tezroq topshiring.',
+            },
+            {
+              term: 'not as good as',
+              meaning: '...chalik yaxshi emas',
+              exampleSentence: 'The second movie was not as good as the original one.',
+              exampleTranslation: 'Ikkinchi film birinchisichalik yaxshi emas edi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7665,6 +12903,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Superlatives',
           explanation:
             'Guruh ichida eng yuqori darajani the + -est yoki the most bilan ifodalaymiz.',
+          vocabulary: [
+            {
+              term: 'the tallest building',
+              meaning: 'eng baland bino',
+              exampleSentence: 'This skyscraper is the tallest building in our capital city.',
+              exampleTranslation: 'Bu osmono‘par bino poytaxtimizdagi eng baland binodir.',
+            },
+            {
+              term: 'the most expensive',
+              meaning: 'eng qimmat',
+              exampleSentence: 'This luxury watch is the most expensive item in the shop.',
+              exampleTranslation: 'Bu qimmatbaho soat do‘kondagi eng qimmat buyumdir.',
+            },
+            {
+              term: 'the best student',
+              meaning: 'eng yaxshi talaba',
+              exampleSentence: 'Malika was recognized as the best student in our faculty.',
+              exampleTranslation: 'Malika fakultetimizdagi eng yaxshi talaba deb e’tirof etildi.',
+            },
+            {
+              term: 'the worst day',
+              meaning: 'eng yomon kun',
+              exampleSentence: 'That was the worst day of weather we had all month.',
+              exampleTranslation: 'Bu butun oy davomida ko‘rgan eng yomon ob-havoli kunimiz edi.',
+            },
+            {
+              term: 'the oldest monument',
+              meaning: 'eng qadimiy obida',
+              exampleSentence: 'This is the oldest historical monument in the entire region.',
+              exampleTranslation: 'Bu butun mintaqadagi eng qadimiy tarixiy obidadir.',
+            },
+            {
+              term: 'the most popular',
+              meaning: 'eng mashhur / ommabop',
+              exampleSentence: 'Football is the most popular sport among young people.',
+              exampleTranslation: 'Futbol yoshlar orasidagi eng ommabop sport turidir.',
+            },
+            {
+              term: 'the highest mountain',
+              meaning: 'eng baland tog‘',
+              exampleSentence: 'Mount Everest is the highest mountain peak in the world.',
+              exampleTranslation: 'Everest — dunyodagi eng baland tog‘ cho‘qqisi.',
+            },
+            {
+              term: 'the easiest way',
+              meaning: 'eng oson yo‘l',
+              exampleSentence: 'Taking the express train is the easiest way to travel there.',
+              exampleTranslation:
+                'Tezyurar poyezdda borish — u yerga sayohat qilishning eng oson yo‘li.',
+            },
+            {
+              term: 'the most beautiful city',
+              meaning: 'eng go‘zal shahar',
+              exampleSentence: 'Samarkand is considered the most beautiful city by many tourists.',
+              exampleTranslation:
+                'Samarqand ko‘plab sayyohlar tomonidan eng go‘zal shahar deb hisoblanadi.',
+            },
+            {
+              term: 'the fastest train',
+              meaning: 'eng tezyurar poyezd',
+              exampleSentence: 'Afrosiyob is the fastest passenger train in Uzbekistan.',
+              exampleTranslation: 'Afrosiyob — O‘zbekistondagi eng tezyurar yo‘lovchi poyezdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7746,6 +13048,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Enough',
           explanation: 'Enough otdan oldin, sifat yoki ravishdan keyin keladi.',
+          vocabulary: [
+            {
+              term: 'enough food',
+              meaning: 'yetarli ovqat (otdan oldin)',
+              exampleSentence: 'We prepared enough food for all forty guests.',
+              exampleTranslation: 'Biz barcha qirqta mehmon uchun yetarli taom tayyorladik.',
+            },
+            {
+              term: 'enough time',
+              meaning: 'yetarli vaqt',
+              exampleSentence: 'Do we have enough time to finish the essay before noon?',
+              exampleTranslation: 'Tushgacha inshoni tugatishga bizda yetarli vaqt bormi?',
+            },
+            {
+              term: 'warm enough',
+              meaning: 'yetarlicha iliq (sifatdan keyin)',
+              exampleSentence: 'The weather is warm enough to wear just a light shirt.',
+              exampleTranslation: 'Ob-havo faqat yengil ko‘ylak kiyishga yetarlicha iliq.',
+            },
+            {
+              term: 'old enough',
+              meaning: 'yetarli yoshda / voyaga yetgan',
+              exampleSentence: 'He is eighteen and old enough to get a driving license.',
+              exampleTranslation:
+                'U o‘n sakkiz yoshda va haydovchilik guvohnomasi olishga yoshi yetadi.',
+            },
+            {
+              term: 'not fast enough',
+              meaning: 'yetarlicha tez emas (ravishdan keyin)',
+              exampleSentence: 'We ran, but not fast enough to catch the morning train.',
+              exampleTranslation:
+                'Yugurdik, ammo ertalabki poyezdga yetib olish uchun yetarlicha tez emas edi.',
+            },
+            {
+              term: 'enough money',
+              meaning: 'yetarli pul',
+              exampleSentence: 'I have saved enough money to buy a new laptop.',
+              exampleTranslation: 'Yangi noutbuk sotib olish uchun yetarli pul tejab qo‘ydim.',
+            },
+            {
+              term: 'big enough',
+              meaning: 'yetarlicha katta',
+              exampleSentence: 'Our classroom is big enough for thirty desks.',
+              exampleTranslation: 'Sinf xonamiz o‘ttizta parta sig‘ishi uchun yetarlicha katta.',
+            },
+            {
+              term: 'enough chairs',
+              meaning: 'yetarli stullar',
+              exampleSentence: 'Are there enough chairs for everyone in the room?',
+              exampleTranslation: 'Xonada hamma uchun yetarli stullar bormi?',
+            },
+            {
+              term: 'well enough',
+              meaning: 'yetarlicha yaxshi',
+              exampleSentence: 'She understands the rules well enough to teach them.',
+              exampleTranslation:
+                'U qoidalarni boshqalarga o‘rgata oladigan darajada yaxshi tushunadi.',
+            },
+            {
+              term: 'enough experience',
+              meaning: 'yetarli tajriba',
+              exampleSentence: 'He has enough experience to manage this construction project.',
+              exampleTranslation:
+                'Unda ushbu qurilish loyihasini boshqarish uchun yetarli tajriba bor.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Enough otdan oldin, sifat yoki ravishdan keyin keladi.',
@@ -7824,6 +13192,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Too',
           explanation: 'Too + sifat yoki ravish miqdor kerakligidan ortiq ekanini bildiradi.',
+          vocabulary: [
+            {
+              term: 'too heavy',
+              meaning: 'juda og‘ir (keragidan ortiq)',
+              exampleSentence: 'This suitcase is too heavy for me to carry alone.',
+              exampleTranslation: 'Bu chamadon bir o‘zim ko‘tarishim uchun juda og‘ir.',
+            },
+            {
+              term: 'too expensive',
+              meaning: 'haddan tashqari qimmat',
+              exampleSentence: 'The luxury watch was too expensive, so I did not buy it.',
+              exampleTranslation:
+                'Qimmatbaho soat haddan tashqari qimmat edi, shuning uchun olmadi.',
+            },
+            {
+              term: 'too late',
+              meaning: 'juda kech',
+              exampleSentence: 'It is too late to register for the upcoming competition.',
+              exampleTranslation:
+                'Yaqinlashib kelayotgan musobaqaga ro‘yxatdan o‘tish uchun juda kech.',
+            },
+            {
+              term: 'too cold',
+              meaning: 'haddan tashqari sovuq',
+              exampleSentence: 'The lake water is too cold for swimming today.',
+              exampleTranslation: 'Ko‘l suvi bugun cho‘milish uchun haddan tashqari sovuq.',
+            },
+            {
+              term: 'too fast',
+              meaning: 'juda tez (keragidan ortiq)',
+              exampleSentence: 'Please do not drive too fast on this slippery mountain road.',
+              exampleTranslation:
+                'Iltimos, bu sirpanchiq tog‘ yo‘lida haddan tashqari tez haydamang.',
+            },
+            {
+              term: 'too much sugar',
+              meaning: 'haddan tashqari ko‘p shakar',
+              exampleSentence: 'Drinking tea with too much sugar is unhealthy.',
+              exampleTranslation: 'Haddan tashqari ko‘p shakar bilan choy ichish sog‘liqqa zarar.',
+            },
+            {
+              term: 'too many people',
+              meaning: 'juda ko‘p odamlar',
+              exampleSentence: 'There were too many people waiting in the bus station.',
+              exampleTranslation: 'Avtobus bekatida juda ko‘p odamlar kutib turgan edi.',
+            },
+            {
+              term: 'too difficult',
+              meaning: 'o‘ta qiyin',
+              exampleSentence: 'The last problem was too difficult for beginners to solve.',
+              exampleTranslation: 'Oxirgi masala boshlovchilar yechishi uchun o‘ta qiyin edi.',
+            },
+            {
+              term: 'too tired to work',
+              meaning: 'ishlash uchun juda charchagan',
+              exampleSentence: 'I was too tired to work on my assignment last night.',
+              exampleTranslation:
+                'Kecha tunda topshirig‘im ustida ishlash uchun juda charchagan edim.',
+            },
+            {
+              term: 'too small',
+              meaning: 'juda kichik',
+              exampleSentence: 'These shoes are too small; I need a larger size.',
+              exampleTranslation: 'Bu poyabzal juda kichik; menga kattaroq o‘lcham kerak.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Too + sifat yoki ravish miqdor kerakligidan ortiq ekanini bildiradi.',
@@ -7904,6 +13338,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Basic Word Order',
           explanation:
             'Darak gapda ega, fe’l va to‘ldiruvchi shu tartibda keladi. Tarz ravishi odatda to‘ldiruvchidan keyin keladi.',
+          vocabulary: [
+            {
+              term: 'speaks English well',
+              meaning: 'inglizchada yaxshi gapiradi (Ega + Fe’l + To‘ldiruvchi + Ravish)',
+              exampleSentence: 'She speaks English very well in everyday conversation.',
+              exampleTranslation: 'U kundalik muloqotda ingliz tilida juda yaxshi gapiradi.',
+            },
+            {
+              term: 'plays tennis every week',
+              meaning: 'har hafta tennis o‘ynaydi (Vaqt oxirida)',
+              exampleSentence: 'My brother plays tennis with his friends every week.',
+              exampleTranslation: 'Akam har hafta do‘stlari bilan tennis o‘ynaydi.',
+            },
+            {
+              term: 'drank coffee quickly',
+              meaning: 'qahvani tez ichdi',
+              exampleSentence: 'He drank his hot coffee quickly and left for the bus.',
+              exampleTranslation: 'U issiq qahvasini tez ichib, avtobusga qarab ketdi.',
+            },
+            {
+              term: 'bought a car yesterday',
+              meaning: 'kecha mashina sotib oldi',
+              exampleSentence: 'My uncle bought a new white car yesterday morning.',
+              exampleTranslation: 'Amakim kecha ertalab yangi oq mashina sotib oldi.',
+            },
+            {
+              term: 'read the book carefully',
+              meaning: 'kitobni diqqat bilan o‘qidi',
+              exampleSentence: 'She read the grammar book carefully before the exam.',
+              exampleTranslation:
+                'U imtihondan oldin grammatika kitobini diqqat bilan o‘qib chiqdi.',
+            },
+            {
+              term: 'went home by bus',
+              meaning: 'uyga avtobusda ketdi (Yo‘nalish + Usul)',
+              exampleSentence: 'We went home by bus after finishing our lessons.',
+              exampleTranslation: 'Darslarimizni tugatgach, uyga avtobusda ketdik.',
+            },
+            {
+              term: 'arrived at the airport early',
+              meaning: 'aeroportga erta yetib keldi',
+              exampleSentence: 'They arrived at the airport early to check in their bags.',
+              exampleTranslation:
+                'Ular yuklarini topshirish uchun aeroportga barvaqt yetib kelishdi.',
+            },
+            {
+              term: 'did the homework in the library',
+              meaning: 'uy vazifasini kutubxonada bajardi (Joy oxirida)',
+              exampleSentence: 'I did my homework in the quiet university library.',
+              exampleTranslation: 'Men uy vazifamni sokin universitet kutubxonasida bajardim.',
+            },
+            {
+              term: 'speak slowly, please',
+              meaning: 'iltimos, sekin gapiring',
+              exampleSentence: 'Could you please speak slowly so that I understand?',
+              exampleTranslation: 'Men tushunishim uchun, iltimos, sekinroq gapira olasizmi?',
+            },
+            {
+              term: 'cleaned the room thoroughly',
+              meaning: 'xonani to‘liq tozaladi',
+              exampleSentence: 'We cleaned the living room thoroughly before the guests arrived.',
+              exampleTranslation: 'Mehmonlar kelishidan oldin mehmonxonani to‘liq tozaladik.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -7989,6 +13487,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Frequency Adverbs',
           explanation: 'Always, usually va often asosiy fe’ldan oldin, be dan keyin keladi.',
+          vocabulary: [
+            {
+              term: 'always arrives early',
+              meaning: 'har doim erta keladi (fe’ldan oldin)',
+              exampleSentence: 'She always arrives early for her morning English classes.',
+              exampleTranslation: 'U ertalabki ingliz tili darslariga doimo barvaqt keladi.',
+            },
+            {
+              term: 'usually walks',
+              meaning: 'odatda piyoda yuradi',
+              exampleSentence: 'He usually walks to university because it is close.',
+              exampleTranslation: 'U universitetga odatda piyoda boradi, chunki u yaqin.',
+            },
+            {
+              term: 'often reads',
+              meaning: 'tez-tez o‘qiydi',
+              exampleSentence: 'My father often reads international news online.',
+              exampleTranslation: 'Otam onlayn xalqaro yangiliklarni tez-tez o‘qib turadi.',
+            },
+            {
+              term: 'sometimes drinks',
+              meaning: 'ba’zan ichadi',
+              exampleSentence: 'I sometimes drink green tea with natural honey.',
+              exampleTranslation: 'Men ba’zan tabiiy asal bilan ko‘k choy ichaman.',
+            },
+            {
+              term: 'rarely watches',
+              meaning: 'kamdan-kam tomosha qiladi',
+              exampleSentence: 'He rarely watches television on busy weekdays.',
+              exampleTranslation: 'U sergap ish kunlarida televizorni kamdan-kam ko‘radi.',
+            },
+            {
+              term: 'never arrives late',
+              meaning: 'hech qachon kechikmaydi',
+              exampleSentence: 'Our professor never arrives late to any lecture.',
+              exampleTranslation: 'Professorimiz hech bir ma’ruzaga kechikib kelmaydi.',
+            },
+            {
+              term: 'is always polite',
+              meaning: 'har doim muloyim (be dan keyin)',
+              exampleSentence: 'The receptionist is always polite and helpful to visitors.',
+              exampleTranslation:
+                'Qabulxona xodimi tashrif buyuruvchilarga doim xushmuomala va yordamga shay.',
+            },
+            {
+              term: 'are usually busy',
+              meaning: 'odatda band bo‘ladilar',
+              exampleSentence: 'Doctors are usually busy throughout the entire morning.',
+              exampleTranslation: 'Shifokorlar butun ertalab davomida odatda band bo‘ladilar.',
+            },
+            {
+              term: 'have never visited',
+              meaning: 'hech qachon bormaganman (have va V3 o‘rtasida)',
+              exampleSentence: 'I have never visited an ocean in my life.',
+              exampleTranslation: 'Hayotimda hech qachon okean ko‘rgani bormaganman.',
+            },
+            {
+              term: 'can sometimes help',
+              meaning: 'ba’zan yordam bera oladi',
+              exampleSentence: 'Online dictionaries can sometimes help with pronunciation.',
+              exampleTranslation: 'Onlayn lug‘atlar ba’zan talaffuz borasida yordam bera oladi.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Always, usually va often asosiy fe’ldan oldin, be dan keyin keladi.',
@@ -8069,6 +13630,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Still, Yet and Already',
           explanation:
             'Still davom etayotgan holatni, already ish allaqachon bajarilganini, yet kutilayotgan ishni bildiradi.',
+          vocabulary: [
+            {
+              term: 'still waiting',
+              meaning: 'hali ham kutmoqda (davom etayotgan holat)',
+              exampleSentence: 'We are still waiting for the bus to arrive.',
+              exampleTranslation: 'Biz hali ham avtobus kelishini kutyapmiz.',
+            },
+            {
+              term: 'has already left',
+              meaning: 'allaqachon ketib bo‘ldi',
+              exampleSentence: 'The fast train has already left the central station.',
+              exampleTranslation: 'Tezyurar poyezd allaqachon markaziy vokzaldan jo‘nab ketdi.',
+            },
+            {
+              term: 'not ready yet',
+              meaning: 'hali tayyor emas (inkor oxirida)',
+              exampleSentence: 'The exam results are not ready yet; check tomorrow.',
+              exampleTranslation: 'Imtihon natijalari hali tayyor emas; ertaga tekshirib ko‘ring.',
+            },
+            {
+              term: 'Have you eaten yet?',
+              meaning: 'Ovqatlandingizmi? (savol oxirida)',
+              exampleSentence: 'Have you eaten dinner yet? — Yes, I have.',
+              exampleTranslation: 'Kechki ovqatni yeb bo‘ldingizmi? — Ha, yedim.',
+            },
+            {
+              term: 'still lives here',
+              meaning: 'hali ham shu yerda yashaydi',
+              exampleSentence: 'My primary school teacher still lives in our old street.',
+              exampleTranslation:
+                'Boshlang‘ich sinf o‘qituvchim hali ham eski ko‘chamizda yashaydi.',
+            },
+            {
+              term: 'already know',
+              meaning: 'allaqachon bilaman',
+              exampleSentence: 'I already know the answer to this basic grammar question.',
+              exampleTranslation: 'Ushbu oddiy grammatika savolining javobini allaqachon bilaman.',
+            },
+            {
+              term: "haven't finished yet",
+              meaning: 'hali tugatganim yo‘q',
+              exampleSentence: 'I haven’t finished my practice test yet.',
+              exampleTranslation: 'Men amaliyot testimni hali tugatganim yo‘q.',
+            },
+            {
+              term: 'still asleep',
+              meaning: 'hali ham uxlab yotibdi',
+              exampleSentence: 'It is nine o’clock, but my brother is still asleep.',
+              exampleTranslation: 'Soat to‘qqiz bo‘ldi, lekin ukam hali ham uxlab yotibdi.',
+            },
+            {
+              term: 'already finished',
+              meaning: 'allaqachon tugatgan',
+              exampleSentence: 'She has already finished reading the entire book.',
+              exampleTranslation: 'U butun kitobni o‘qib tugatib bo‘lgan.',
+            },
+            {
+              term: 'not yet',
+              meaning: 'hali yo‘q / hali emas',
+              exampleSentence: 'Are you ready to go? — Not yet, give me five minutes.',
+              exampleTranslation: 'Ketishga tayyormisiz? — Hali yo‘q, besh daqiqa bering.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8148,6 +13772,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Two Objects',
           explanation:
             'Give kabi fe’llarda odam keyin narsa kelishi mumkin. Narsa birinchi kelsa, odam odatda to bilan beriladi.',
+          vocabulary: [
+            {
+              term: 'gave me a book',
+              meaning: 'menga kitob berdi (Odam + Narsa)',
+              exampleSentence: 'The teacher gave me an interesting English book.',
+              exampleTranslation: 'O‘qituvchi menga qiziqarli inglizcha kitob berdi.',
+            },
+            {
+              term: 'gave the book to me',
+              meaning: 'kitobni menga berdi (Narsa + to + Odam)',
+              exampleSentence: 'She gave the course book to me after the lesson.',
+              exampleTranslation: 'U darsdan so‘ng darslikni menga berdi.',
+            },
+            {
+              term: 'sent him an email',
+              meaning: 'unga elektron xat yubordi',
+              exampleSentence: 'I sent him an email with the attached document.',
+              exampleTranslation: 'Men unga biriktirilgan hujjat bilan elektron xat yubordim.',
+            },
+            {
+              term: 'showed us the photos',
+              meaning: 'bizga fotosuratlarni ko‘rsatdi',
+              exampleSentence: 'My friend showed us the photos from his holiday in Turkey.',
+              exampleTranslation:
+                'Do‘stim bizga Turkiyadagi ta’tildan olgan fotosuratlarini ko‘rsatdi.',
+            },
+            {
+              term: 'bought her flowers',
+              meaning: 'unga gullar sotib oldi',
+              exampleSentence: 'He bought her fresh red flowers for her birthday.',
+              exampleTranslation: 'U uning tug‘ilgan kuniga yangi qizil gullar sotib oldi.',
+            },
+            {
+              term: 'bought flowers for her',
+              meaning: 'u uchun gullar sotib oldi (for bilan)',
+              exampleSentence: 'He bought a bouquet of flowers for his mother.',
+              exampleTranslation: 'U onasi uchun bir guldasta sotib oldi.',
+            },
+            {
+              term: 'lent me some money',
+              meaning: 'menga biroz pul qarz berib turdi',
+              exampleSentence: 'My colleague lent me some money until payday.',
+              exampleTranslation: 'Hamkasbim maosh kunigacha menga biroz pul qarz berib turdi.',
+            },
+            {
+              term: 'told us a story',
+              meaning: 'bizga hikoya aytib berdi',
+              exampleSentence: 'Grandmother told us an exciting traditional story.',
+              exampleTranslation: 'Buvim bizga qiziqarli an’anaviy hikoya aytib berdi.',
+            },
+            {
+              term: 'pass me the salt',
+              meaning: 'menga tuzni uzatib yuboring',
+              exampleSentence: 'Could you please pass me the salt from the table?',
+              exampleTranslation: 'Iltimos, stoldagi tuzni menga uzatib yubora olasizmi?',
+            },
+            {
+              term: 'brought us tea',
+              meaning: 'bizga choy olib keldi',
+              exampleSentence: 'The waiter brought us green tea with sweets.',
+              exampleTranslation: 'Ofitsiant bizga shirinliklar bilan birga ko‘k choy olib keldi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8225,6 +13912,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'At, On and In for Time',
           explanation: 'Soat bilan at, kun va sana bilan on, oy va yil bilan in ishlatiladi.',
+          vocabulary: [
+            {
+              term: "at six o'clock",
+              meaning: 'soat oltida (aniq vaqt bilan at)',
+              exampleSentence: 'The morning train departs at six o’clock sharp.',
+              exampleTranslation: 'Ertalabki poyezd rosa soat oltida jo‘naydi.',
+            },
+            {
+              term: 'on Monday',
+              meaning: 'dushanba kuni (hafta kunlari bilan on)',
+              exampleSentence: 'We have our first English grammar lesson on Monday.',
+              exampleTranslation: 'Bizning birinchi ingliz tili darsimiz dushanba kuni bo‘ladi.',
+            },
+            {
+              term: 'in July',
+              meaning: 'iyulda (oylar bilan in)',
+              exampleSentence: 'The weather is usually very hot in July in Tashkent.',
+              exampleTranslation: 'Toshkentda iyul oyida ob-havo odatda juda issiq bo‘ladi.',
+            },
+            {
+              term: 'in 2024',
+              meaning: '2024-yilda (yillar bilan in)',
+              exampleSentence: 'He graduated from the state university in 2024.',
+              exampleTranslation: 'U davlat universitetini 2024-yilda bitirdi.',
+            },
+            {
+              term: 'in the morning',
+              meaning: 'ertalab (kun qismi bilan in)',
+              exampleSentence: 'I prefer doing reading exercises in the morning.',
+              exampleTranslation: 'Men o‘qish mashqlarini ertalab bajarishni afzal ko‘raman.',
+            },
+            {
+              term: 'at night',
+              meaning: 'tunda (at bilan)',
+              exampleSentence: 'The city streets are quiet and peaceful at night.',
+              exampleTranslation: 'Tunda shahar ko‘chalari sokin va tinch bo‘ladi.',
+            },
+            {
+              term: 'at the weekend',
+              meaning: 'dam olish kunlarida (at bilan)',
+              exampleSentence: 'We usually visit our grandparents at the weekend.',
+              exampleTranslation: 'Biz dam olish kunlarida odatda bobo-buvimiznikiga boramiz.',
+            },
+            {
+              term: 'on Friday evening',
+              meaning: 'juma oqshomida (on bilan)',
+              exampleSentence: 'We are meeting our old classmates on Friday evening.',
+              exampleTranslation: 'Biz juma oqshomida eski sinfdoshlarimiz bilan uchrashamiz.',
+            },
+            {
+              term: 'in spring',
+              meaning: 'bahorda (fasllar bilan in)',
+              exampleSentence: 'Many colorful flowers bloom in spring in Uzbekistan.',
+              exampleTranslation: 'O‘zbekistonda bahorda ko‘plab rang-barang gullar ochiladi.',
+            },
+            {
+              term: 'at lunchtime',
+              meaning: 'tushlik paytida (at bilan)',
+              exampleSentence: 'I usually go for a short walk at lunchtime.',
+              exampleTranslation: 'Tushlik paytida odatda qisqa sayrga chiqaman.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Soat bilan at, kun va sana bilan on, oy va yil bilan in ishlatiladi.',
@@ -8305,6 +14054,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'From, To, Until, Since and For',
           explanation:
             'From va to oraliq chegaralarini, until oxirgi nuqtani, since boshlanishni, for davomiylikni bildiradi.',
+          vocabulary: [
+            {
+              term: 'from nine to five',
+              meaning: 'to‘qqizdan beshgacha (oraliq chegara)',
+              exampleSentence: 'Most administrative staff work from nine to five.',
+              exampleTranslation:
+                'Aksariyat ma’muriy xodimlar soat to‘qqizdan beshgacha ishlaydilar.',
+            },
+            {
+              term: 'until Friday',
+              meaning: 'jumagacha (oxirgi muddat)',
+              exampleSentence: 'You can keep the library book until Friday.',
+              exampleTranslation: 'Kutubxona kitobini jumagacha saqlab turishingiz mumkin.',
+            },
+            {
+              term: 'since 2020',
+              meaning: '2020-yildan beri (boshlanish nuqtasi)',
+              exampleSentence: 'She has lived and worked in Tashkent since 2020.',
+              exampleTranslation: 'U 2020-yildan beri Toshkentda yashab, ishlab kelmoqda.',
+            },
+            {
+              term: 'for two hours',
+              meaning: 'ikki soat davomida (davomiylik)',
+              exampleSentence: 'We waited for the doctor for two hours in the clinic.',
+              exampleTranslation: 'Biz klinikada shifokorni ikki soat davomida kutdik.',
+            },
+            {
+              term: 'until midnight',
+              meaning: 'yarim tungacha',
+              exampleSentence: 'The university library remains open until midnight.',
+              exampleTranslation: 'Universitet kutubxonasi yarim tungacha ochiq turadi.',
+            },
+            {
+              term: 'since morning',
+              meaning: 'ertalabdan beri',
+              exampleSentence: 'It has been raining continuously since morning.',
+              exampleTranslation: 'Ertalabdan beri to‘xtovsiz yomg‘ir yog‘moqda.',
+            },
+            {
+              term: 'for three years',
+              meaning: 'uch yil davomida',
+              exampleSentence: 'I have studied academic English for three years.',
+              exampleTranslation: 'Men akademik ingliz tilini uch yil davomida o‘rgandim.',
+            },
+            {
+              term: 'from Monday to Wednesday',
+              meaning: 'dushanbadan chorshanbagacha',
+              exampleSentence: 'The training course runs from Monday to Wednesday.',
+              exampleTranslation: 'O‘quv kursi dushanbadan chorshanbagacha davom etadi.',
+            },
+            {
+              term: 'until tomorrow',
+              meaning: 'ertagacha',
+              exampleSentence: 'Goodbye, see you and take care until tomorrow!',
+              exampleTranslation: 'Xayr, ertagacha ko‘rishguncha o‘zingizni ehtiyot qiling!',
+            },
+            {
+              term: 'for a long time',
+              meaning: 'uzoq vaqt mobaynida',
+              exampleSentence: 'They have been close friends for a very long time.',
+              exampleTranslation: 'Ular juda uzoq vaqt mobaynida yaqin do‘st bo‘lib kelishgan.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8388,6 +14200,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Before, After, During and While',
           explanation:
             'During otdan oldin, while ega va fe’l qatnashgan gapdan oldin keladi. Before va after vaqt tartibini bildiradi.',
+          vocabulary: [
+            {
+              term: 'during the film',
+              meaning: 'film davomida (during + ot)',
+              exampleSentence: 'Please do not use your mobile phone during the film.',
+              exampleTranslation: 'Iltimos, film davomida mobil telefoningizdan foydalanmang.',
+            },
+            {
+              term: 'while we were walking',
+              meaning: 'biz sayr qilayotganimizda (while + gap)',
+              exampleSentence: 'It started to rain while we were walking in the park.',
+              exampleTranslation: 'Bog‘da sayr qilib yurganimizda yomg‘ir yog‘a boshladi.',
+            },
+            {
+              term: 'before dinner',
+              meaning: 'kechki ovqatdan oldin',
+              exampleSentence: 'Always wash your hands thoroughly before dinner.',
+              exampleTranslation: 'Kechki ovqatdan oldin doim qo‘llaringizni yaxshilab yuving.',
+            },
+            {
+              term: 'after work',
+              meaning: 'ishdan keyin',
+              exampleSentence: 'Let’s meet for a cup of tea after work today.',
+              exampleTranslation: 'Bugun ishdan keyin bir chashka choy ustida uchrashaylik.',
+            },
+            {
+              term: 'during the summer',
+              meaning: 'yoz fasli davomida',
+              exampleSentence: 'Many students take internship courses during the summer.',
+              exampleTranslation:
+                'Ko‘plab talabalar yoz davomida amaliyot kurslarida qatnashadilar.',
+            },
+            {
+              term: 'while I was sleeping',
+              meaning: 'men uxlayotganimda',
+              exampleSentence: 'The courier arrived while I was sleeping in the afternoon.',
+              exampleTranslation: 'Tushdan keyin men uxlayotgan paytimda kuryer yetib keldi.',
+            },
+            {
+              term: 'before the exam',
+              meaning: 'imtihondan oldin',
+              exampleSentence: 'Review all basic vocabulary items before the exam.',
+              exampleTranslation:
+                'Imtihondan oldin barcha asosiy lug‘at birliklarini takrorlab chiqing.',
+            },
+            {
+              term: 'after graduating',
+              meaning: 'o‘qishni bitirgach',
+              exampleSentence: 'She plans to work as an English teacher after graduating.',
+              exampleTranslation:
+                'U universitetni bitirgach ingliz tili o‘qituvchisi bo‘lib ishlashni rejalashtirmoqda.',
+            },
+            {
+              term: 'during the meeting',
+              meaning: 'yig‘ilish davomida',
+              exampleSentence: 'He took detailed notes during the faculty meeting.',
+              exampleTranslation: 'Fakultet yig‘ilishi davomida u batafsil qaydlar yozib bordi.',
+            },
+            {
+              term: 'while listening',
+              meaning: 'eshitish jarayonida',
+              exampleSentence: 'You can write answers while listening to the audio recording.',
+              exampleTranslation:
+                'Audio yozuvni tinglash jarayonida javoblarni yozib borishingiz mumkin.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8469,6 +14347,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'In, At and On for Position',
           explanation: 'In ichkarini, on sirtni, at esa joyni nuqta sifatida bildirishi mumkin.',
+          vocabulary: [
+            {
+              term: 'in the room',
+              meaning: 'xona ichida (in bilan)',
+              exampleSentence: 'There are three comfortable armchairs in the room.',
+              exampleTranslation: 'Xona ichida uchta qulay kreslo bor.',
+            },
+            {
+              term: 'on the table',
+              meaning: 'stol ustida (on bilan sirt)',
+              exampleSentence: 'Leave the signed documents on the table, please.',
+              exampleTranslation: 'Imzolangan hujjatlarni stol ustida qoldiring, iltimos.',
+            },
+            {
+              term: 'at the door',
+              meaning: 'eshik yonida / eshik oldida (at bilan nuqta)',
+              exampleSentence: 'Someone is knocking; there is a guest at the door.',
+              exampleTranslation: 'Kimdir taqillatyapti; eshik oldida mehmon turibdi.',
+            },
+            {
+              term: 'in Tashkent',
+              meaning: 'Toshkentda (shahar ichida in)',
+              exampleSentence: 'My family has lived in Tashkent for many years.',
+              exampleTranslation: 'Mening oilam ko‘p yillardan beri Toshkentda yashaydi.',
+            },
+            {
+              term: 'on the wall',
+              meaning: 'devorda (sirtda on)',
+              exampleSentence: 'There is a map of Uzbekistan hanging on the wall.',
+              exampleTranslation: 'Devorda O‘zbekiston xaritasi osig‘liq turibdi.',
+            },
+            {
+              term: 'at the bus stop',
+              meaning: 'avtobus bekatida (aniq nuqta)',
+              exampleSentence: 'I will wait for you at the central bus stop.',
+              exampleTranslation: 'Men sizni markaziy avtobus bekatida kutaman.',
+            },
+            {
+              term: 'in a box',
+              meaning: 'quti ichida',
+              exampleSentence: 'Keep the delicate glasses safely in a box.',
+              exampleTranslation: 'Nafis stakanlarni quti ichida xavfsiz saqlang.',
+            },
+            {
+              term: 'on page ten',
+              meaning: 'o‘ninchi sahifada',
+              exampleSentence: 'Please open your course books on page ten.',
+              exampleTranslation: 'Iltimos, darsliklaringizning o‘ninchi sahifasini oching.',
+            },
+            {
+              term: 'at the crossroads',
+              meaning: 'chorrahada',
+              exampleSentence: 'Turn left at the next crossroads to reach the bank.',
+              exampleTranslation: 'Bankka yetib borish uchun keyingi chorrahadan chapga buriling.',
+            },
+            {
+              term: 'in the garden',
+              meaning: 'bog‘ ichida',
+              exampleSentence: 'The children were playing hide-and-seek in the garden.',
+              exampleTranslation: 'Bolalar bog‘ ichida berkinmachoq o‘ynayotgan edilar.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'In ichkarini, on sirtni, at esa joyni nuqta sifatida bildirishi mumkin.',
@@ -8547,6 +14487,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'In, At and On in Common Places',
           explanation:
             'At work faoliyat joyini, in bed yotoqda ekanini, on the bus transport ichida ekanini bildiradi.',
+          vocabulary: [
+            {
+              term: 'at work',
+              meaning: 'ishda (faoliyat joyida)',
+              exampleSentence: 'My father is at work from eight until five every weekday.',
+              exampleTranslation: 'Otam har ish kuni soat sakkizdan beshgacha ishda bo‘ladi.',
+            },
+            {
+              term: 'in bed',
+              meaning: 'to‘shakda / yotoqda',
+              exampleSentence: 'He was feeling unwell and stayed in bed all day.',
+              exampleTranslation: 'U o‘zini noxush his qilib, kun bo‘yi to‘shakda yotdi.',
+            },
+            {
+              term: 'on the bus',
+              meaning: 'avtobusda (jamoat transportida on)',
+              exampleSentence: 'I was reading an English article while on the bus.',
+              exampleTranslation: 'Avtobusda ketayotganimda inglizcha maqola o‘qib bordim.',
+            },
+            {
+              term: 'at home',
+              meaning: 'uyda',
+              exampleSentence: 'We had a pleasant family dinner together at home.',
+              exampleTranslation: 'Biz uyda birga yoqimli oilaviy kechki ovqat qildik.',
+            },
+            {
+              term: 'in hospital',
+              meaning: 'shifoxonada (bemor sifatida)',
+              exampleSentence: 'His uncle is recovering well in hospital.',
+              exampleTranslation: 'Uning amakisi shifoxonada yaxshi sog‘ayib bormoqda.',
+            },
+            {
+              term: 'at university',
+              meaning: 'universitetda (talabalik joyi)',
+              exampleSentence: 'She attends lectures at university every morning.',
+              exampleTranslation: 'U har tong universitetda ma’ruzalarga qatnaydi.',
+            },
+            {
+              term: 'on a plane',
+              meaning: 'samolyotda',
+              exampleSentence: 'Passengers must turn off mobile devices while on a plane.',
+              exampleTranslation:
+                'Yo‘lovchilar samolyotda bo‘lgan vaqtda mobil qurilmalarini o‘chirib qo‘yishlari kerak.',
+            },
+            {
+              term: 'in a car',
+              meaning: 'yengil mashinada (in a car)',
+              exampleSentence: 'We traveled to the mountains in a comfortable car.',
+              exampleTranslation: 'Biz tog‘larga qulay yengil mashinada sayohat qildik.',
+            },
+            {
+              term: 'on a train',
+              meaning: 'poyezdda',
+              exampleSentence: 'Traveling on a train is very relaxing and safe.',
+              exampleTranslation: 'Poyezdda sayohat qilish juda xotirjam va xavfsiz.',
+            },
+            {
+              term: 'at a party',
+              meaning: 'ziyofatda / kechada',
+              exampleSentence: 'We met many interesting new friends at the party.',
+              exampleTranslation: 'Ziyofatda ko‘plab qiziqarli yangi do‘stlar bilan uchrashdik.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8626,6 +14629,68 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'To, In and At with Movement',
           explanation:
             'To yo‘nalishni bildiradi. Arrive dan keyin shahar bilan in, kichik joy bilan at ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'go to the bank',
+              meaning: 'bankka bormoq (yo‘nalish to bilan)',
+              exampleSentence: 'I need to go to the bank to open a new account.',
+              exampleTranslation: 'Yangi hisob raqami ochish uchun bankka borishim kerak.',
+            },
+            {
+              term: 'arrive in Tashkent',
+              meaning: 'Toshkentga yetib bormoq (shahar bilan in)',
+              exampleSentence: 'Our flight will arrive in Tashkent at seven tonight.',
+              exampleTranslation: 'Reysimiz bugun kechqurun soat yettida Toshkentga yetib keladi.',
+            },
+            {
+              term: 'arrive at the airport',
+              meaning: 'aeroportga yetib bormoq (kichik joy/bino bilan at)',
+              exampleSentence: 'We arrived at the international airport two hours early.',
+              exampleTranslation: 'Biz xalqaro aeroportga ikki soat barvaqt yetib keldik.',
+            },
+            {
+              term: 'go home',
+              meaning: 'uyga bormoq (artikl va to siz)',
+              exampleSentence: 'The lesson finished early, so we can go home now.',
+              exampleTranslation: 'Dars erta tugadi, shuning uchun hozir uyga ketsak bo‘ladi.',
+            },
+            {
+              term: 'get to the station',
+              meaning: 'vokzalga yetib bormoq',
+              exampleSentence: 'How long does it take to get to the station by metro?',
+              exampleTranslation: 'Metroda vokzalga yetib borishga qancha vaqt ketadi?',
+            },
+            {
+              term: 'travel to Samarkand',
+              meaning: 'Samarqandga sayohat qilmoq',
+              exampleSentence: 'Many tourists travel to Samarkand by the express train.',
+              exampleTranslation: 'Ko‘plab sayyohlar Samarqandga tezyurar poyezdda boradilar.',
+            },
+            {
+              term: 'arrive at the hotel',
+              meaning: 'mehmonxonaga yetib bormoq',
+              exampleSentence: 'We arrived at the hotel and immediately checked in.',
+              exampleTranslation: 'Biz mehmonxonaga yetib keldik va darhol ro‘yxatdan o‘tdik.',
+            },
+            {
+              term: 'arrive in Uzbekistan',
+              meaning: 'O‘zbekistonga yetib kelmoq (mamlakat bilan in)',
+              exampleSentence: 'The foreign delegation arrived in Uzbekistan yesterday.',
+              exampleTranslation: 'Xorijiy delegatsiya kecha O‘zbekistonga yetib keldi.',
+            },
+            {
+              term: 'walk to the park',
+              meaning: 'bog‘ga piyoda bormoq',
+              exampleSentence: 'Let us walk to the central park for fresh evening air.',
+              exampleTranslation: 'Kechki toza havo uchun markaziy bog‘ga piyoda boraylik.',
+            },
+            {
+              term: 'come to class',
+              meaning: 'darsga kelmoq',
+              exampleSentence: 'Please remember to come to class on time tomorrow.',
+              exampleTranslation: 'Iltimos, ertaga darsga o‘z vaqtida kelishni unutmang.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8708,6 +14773,69 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Position Prepositions',
           explanation:
             'Under ostida, behind orqasida, opposite ro‘parasida, next to yonida degani.',
+          vocabulary: [
+            {
+              term: 'under the table',
+              meaning: 'stol ostida',
+              exampleSentence: 'The cat is sleeping peacefully under the dining table.',
+              exampleTranslation: 'Mushuk oshxona stoli ostida xotirjam uxlayapti.',
+            },
+            {
+              term: 'behind the sofa',
+              meaning: 'divan orqasida',
+              exampleSentence: 'I found my lost notebook behind the living room sofa.',
+              exampleTranslation: 'Yo‘qolgan daftarimni mehmonxona divani orqasidan topdim.',
+            },
+            {
+              term: 'opposite the bank',
+              meaning: 'bank ro‘parasida',
+              exampleSentence: 'The new city library is situated opposite the bank.',
+              exampleTranslation: 'Yangi shahar kutubxonasi bankning to‘g‘risida joylashgan.',
+            },
+            {
+              term: 'next to the pharmacy',
+              meaning: 'dorixona yonida',
+              exampleSentence: 'There is a small grocery shop next to the pharmacy.',
+              exampleTranslation: 'Dorixona yonida kichik oziq-ovqat do‘koni bor.',
+            },
+            {
+              term: 'in front of the school',
+              meaning: 'maktab oldida',
+              exampleSentence: 'A large yellow bus stopped in front of the school.',
+              exampleTranslation: 'Maktab oldida katta sariq avtobus to‘xtadi.',
+            },
+            {
+              term: 'between two trees',
+              meaning: 'ikkita daraxt o‘rtasida',
+              exampleSentence: 'There is a comfortable wooden bench between two trees.',
+              exampleTranslation: 'Ikkita daraxt o‘rtasida qulay yog‘och o‘rindiq bor.',
+            },
+            {
+              term: 'above the door',
+              meaning: 'eshik tepasida',
+              exampleSentence: 'A small digital clock hangs right above the door.',
+              exampleTranslation: 'Eshikning qoq tepasida kichik elektron soat osig‘liq turibdi.',
+            },
+            {
+              term: 'near the metro',
+              meaning: 'metro yaqinida',
+              exampleSentence: 'We rented an apartment near the central metro station.',
+              exampleTranslation: 'Biz markaziy metro bekati yaqinidan xonadon ijaraga oldik.',
+            },
+            {
+              term: 'by the window',
+              meaning: 'deraza yonida',
+              exampleSentence: 'She likes to sit by the window and read in daylight.',
+              exampleTranslation: 'U deraza yonida o‘tirib, kunduzi mutolaa qilishni yoqtiradi.',
+            },
+            {
+              term: 'among the students',
+              meaning: 'talabalar orasida',
+              exampleSentence: 'The teacher walked among the students to answer questions.',
+              exampleTranslation:
+                'O‘qituvchi savollarga javob berish uchun talabalar orasida yurdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8789,6 +14917,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Movement Prepositions',
           explanation: 'Up yuqoriga, over ustidan, through ichidan o‘tishni bildiradi.',
+          vocabulary: [
+            {
+              term: 'walk through the tunnel',
+              meaning: 'tunnel ichidan o‘tmoq',
+              exampleSentence: 'Pedestrians can safely walk through the modern tunnel.',
+              exampleTranslation: 'Piyodalar zamonaviy tunnel ichidan xavfsiz o‘tishlari mumkin.',
+            },
+            {
+              term: 'go up the stairs',
+              meaning: 'zinadan yuqoriga chiqmoq',
+              exampleSentence: 'Take your heavy bags and go up the stairs to the second floor.',
+              exampleTranslation: 'Og‘ir sumkalaringizni olib, zinadan ikkinchi qavatga chiqing.',
+            },
+            {
+              term: 'walk down the street',
+              meaning: 'ko‘cha bo‘ylab pastga yurmoq',
+              exampleSentence: 'We enjoyed walking down the quiet tree-lined street.',
+              exampleTranslation:
+                'Biz sokin daraxtzor ko‘cha bo‘ylab pastga sayr qilishdan zavqlandik.',
+            },
+            {
+              term: 'jump over the fence',
+              meaning: 'devor ustidan sakrab o‘tmoq',
+              exampleSentence: 'The athletic boy can jump over the low garden fence.',
+              exampleTranslation: 'Chaqqon bola pastak bog‘ devori ustidan sakrab o‘ta oladi.',
+            },
+            {
+              term: 'drive along the river',
+              meaning: 'daryo bo‘ylab mashina haydamoq',
+              exampleSentence: 'We drove slowly along the river enjoying the evening view.',
+              exampleTranslation:
+                'Biz kechki manzaradan bahramand bo‘lib daryo bo‘ylab sekin yurdik.',
+            },
+            {
+              term: 'run across the road',
+              meaning: 'yo‘lni kesib yugurmoq',
+              exampleSentence: 'Never run across the busy road without checking traffic.',
+              exampleTranslation: 'Harakatni tekshirmasdan serqatnov yo‘lni kesib yugurmang.',
+            },
+            {
+              term: 'go into the building',
+              meaning: 'bino ichiga kirmoq',
+              exampleSentence: 'Please wipe your shoes before you go into the building.',
+              exampleTranslation:
+                'Iltimos, bino ichiga kirishdan oldin oyoq kiyimlaringizni arting.',
+            },
+            {
+              term: 'come out of the shop',
+              meaning: 'do‘kondan chiqmoq',
+              exampleSentence: 'She came out of the shop carrying two grocery bags.',
+              exampleTranslation: 'U ikkita oziq-ovqat sumkasini ko‘tarib do‘kondan chiqdi.',
+            },
+            {
+              term: 'walk past the post office',
+              meaning: 'pochta yonidan o‘tib ketmoq',
+              exampleSentence: 'Walk past the post office and the bank will be on your left.',
+              exampleTranslation: 'Pochta yonidan o‘tib keting, bank chap tomonda bo‘ladi.',
+            },
+            {
+              term: 'fly over the mountains',
+              meaning: 'tog‘lar ustidan uchib o‘tmoq',
+              exampleSentence: 'The airplane flew smoothly over the snow-covered mountains.',
+              exampleTranslation: 'Samolyot qor bilan qoplangan tog‘lar ustidan ravon uchib o‘tdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Up yuqoriga, over ustidan, through ichidan o‘tishni bildiradi.',
@@ -8869,6 +15062,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Common Prepositional Expressions',
           explanation:
             'By bus transport usulini, with vositani, about suhbat mavzusini bildirishi mumkin.',
+          vocabulary: [
+            {
+              term: 'by bus',
+              meaning: 'avtobusda (transport turi)',
+              exampleSentence: 'I commute to my university by bus every weekday.',
+              exampleTranslation: 'Men ish kunlarida universitetimga avtobusda boraman.',
+            },
+            {
+              term: 'on foot',
+              meaning: 'piyoda',
+              exampleSentence: 'The library is nearby, so I usually go there on foot.',
+              exampleTranslation: 'Kutubxona yaqin, shuning uchun u yerga odatda piyoda boraman.',
+            },
+            {
+              term: 'by car',
+              meaning: 'yengil mashinada',
+              exampleSentence: 'They traveled from Tashkent to Samarkand by car.',
+              exampleTranslation: 'Ular Toshkentdan Samarqandga mashinada sayohat qilishdi.',
+            },
+            {
+              term: 'cut with a knife',
+              meaning: 'pichoq bilan kesmoq',
+              exampleSentence: 'She cut the fresh crusty bread with a sharp knife.',
+              exampleTranslation: 'U yangi qarsildoq nonni o‘tkir pichoq bilan kesdi.',
+            },
+            {
+              term: 'talk about the trip',
+              meaning: 'safar haqida gaplashmoq',
+              exampleSentence: 'We sat in the cafe and talked about our holiday trip.',
+              exampleTranslation: 'Biz kafeda o‘tirib, ta’til safarimiz haqida suhbatlashdik.',
+            },
+            {
+              term: 'pay by card',
+              meaning: 'karta orqali to‘lamoq',
+              exampleSentence: 'Can I pay by card, or do you only accept cash?',
+              exampleTranslation:
+                'Karta orqali to‘lasam bo‘ladimi yoki faqat naqd pul qabul qilasizmi?',
+            },
+            {
+              term: 'pay in cash',
+              meaning: 'naqd pulda to‘lamoq',
+              exampleSentence: 'He preferred to pay in cash at the traditional market.',
+              exampleTranslation: 'U an’anaviy bozorda naqd pulda to‘lashni afzal ko‘rdi.',
+            },
+            {
+              term: 'write in pen',
+              meaning: 'ruchka bilan yozmoq',
+              exampleSentence: 'Please fill out this official registration form in blue pen.',
+              exampleTranslation:
+                'Iltimos, bu rasmiy ro‘yxatdan o‘tish blankasini ko‘k ruchka bilan to‘ldiring.',
+            },
+            {
+              term: 'a book by Navoiy',
+              meaning: 'Navoiy qalamiga mansub kitob',
+              exampleSentence: 'I am reading an inspiring poetry book by Alisher Navoiy.',
+              exampleTranslation:
+                'Men Alisher Navoiy qalamiga mansub ilhomlantiruvchi she’riyat kitobini o‘qiyapman.',
+            },
+            {
+              term: 'travel by train',
+              meaning: 'poyezdda sayohat qilmoq',
+              exampleSentence: 'Traveling by train is safe, relaxing, and very comfortable.',
+              exampleTranslation: 'Poyezdda sayohat qilish xavfsiz, sokin va juda qulay.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -8952,6 +15210,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Adjectives with Prepositions',
           explanation:
             'Good at va afraid of kabi birikmalarni birga o‘rganing. Predlogdan keyin fe’l kelsa -ing shakli ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'good at languages',
+              meaning: 'tillarga usta / qobiliyatli',
+              exampleSentence: 'She is exceptionally good at learning foreign languages.',
+              exampleTranslation: 'U chet tillarini o‘rganishga favqulodda usta.',
+            },
+            {
+              term: 'afraid of spiders',
+              meaning: 'o‘rgimchaklardan qo‘rqqan',
+              exampleSentence: 'My younger sister has always been afraid of spiders.',
+              exampleTranslation: 'Singlim bolaligidan beri o‘rgimchaklardan qo‘rqadi.',
+            },
+            {
+              term: 'interested in history',
+              meaning: 'tarixga qiziqqan',
+              exampleSentence: 'Many tourists are deeply interested in ancient Uzbek history.',
+              exampleTranslation: 'Ko‘plab sayyohlar qadimiy o‘zbek tarixiga chuqur qiziqadilar.',
+            },
+            {
+              term: 'famous for plov',
+              meaning: 'palovi bilan mashhur',
+              exampleSentence: 'Tashkent is world-famous for its delicious wedding plov.',
+              exampleTranslation: 'Toshkent o‘zining mazali to‘y palovi bilan dunyoga mashhur.',
+            },
+            {
+              term: 'proud of my brother',
+              meaning: 'akam bilan faxrlanadigan',
+              exampleSentence: 'We are all very proud of my brother for passing his exam.',
+              exampleTranslation:
+                'Akam imtihondan o‘tgani uchun barchamiz u bilan juda faxrlanamiz.',
+            },
+            {
+              term: 'different from that one',
+              meaning: 'anavisidan farqli',
+              exampleSentence: 'This educational system is quite different from that one.',
+              exampleTranslation: 'Ushbu ta’lim tizimi anavisidan ancha farq qiladi.',
+            },
+            {
+              term: 'tired of waiting',
+              meaning: 'kutishdan charchagan',
+              exampleSentence: 'Passengers were tired of waiting for the delayed departure.',
+              exampleTranslation: 'Yo‘lovchilar kechikkan reysni kutishdan charchagan edilar.',
+            },
+            {
+              term: 'angry with him',
+              meaning: 'undan jahli chiqqan',
+              exampleSentence: 'The manager was angry with him for being careless.',
+              exampleTranslation: 'Boshqaruvchining e’tiborsizligi uchun undan jahli chiqdi.',
+            },
+            {
+              term: 'pleased with the result',
+              meaning: 'natijadan mamnun',
+              exampleSentence: 'The student was extremely pleased with her IELTS result.',
+              exampleTranslation: 'Talaba o‘zining IELTS natijasidan favqulodda mamnun bo‘ldi.',
+            },
+            {
+              term: 'excited about the holiday',
+              meaning: 'ta’tildan hayajonda',
+              exampleSentence: 'All the children are excited about the upcoming school holiday.',
+              exampleTranslation:
+                'Barcha bolalar yaqinlashib kelayotgan maktab ta’tilidan hayajonda.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9034,6 +15356,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Verbs with Prepositions',
           explanation:
             'Listen to, look at va wait for kabi fe’llar o‘z predlogi bilan ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'listen to music',
+              meaning: 'musiqa tinglamoq',
+              exampleSentence: 'I always listen to relaxing music while studying at night.',
+              exampleTranslation: 'Kechasi dars qilayotganimda doimo sokin musiqa tinglayman.',
+            },
+            {
+              term: 'look at the board',
+              meaning: 'doskaga qaramoq',
+              exampleSentence: 'Students, please look at the board and read the example sentence.',
+              exampleTranslation: 'Talabalar, iltimos, doskaga qarang va misol gapni o‘qing.',
+            },
+            {
+              term: 'wait for the bus',
+              meaning: 'avtobusni kutmoq',
+              exampleSentence: 'We had to wait for the bus in the cold for twenty minutes.',
+              exampleTranslation: 'Sovuqda avtobusni yigirma daqiqa kutishimizga to‘g‘ri keldi.',
+            },
+            {
+              term: 'ask for help',
+              meaning: 'yordam so‘ramoq',
+              exampleSentence: 'Do not hesitate to ask for help if you have questions.',
+              exampleTranslation: 'Savollaringiz bo‘lsa, yordam so‘rashdan tortinmang.',
+            },
+            {
+              term: 'talk to the teacher',
+              meaning: 'o‘qituvchi bilan gaplashmoq',
+              exampleSentence: 'I need to talk to the teacher about my homework score.',
+              exampleTranslation:
+                'Uy vazifasi bahosi bo‘yicha o‘qituvchi bilan gaplashishim kerak.',
+            },
+            {
+              term: 'depend on the weather',
+              meaning: 'ob-havoga bog‘liq bo‘lmoq',
+              exampleSentence: 'Our weekend picnic will depend on the sunny weather.',
+              exampleTranslation:
+                'Dam olish kungi piknigimiz ob-havoning quyoshli bo‘lishiga bog‘liq.',
+            },
+            {
+              term: 'think of an idea',
+              meaning: 'bir fikr haqida o‘ylamoq',
+              exampleSentence: 'Can you think of a better title for our essay?',
+              exampleTranslation: 'Inshoimiz uchun yaxshiroq sarlavha o‘ylab topa olasizmi?',
+            },
+            {
+              term: 'pay for the meal',
+              meaning: 'taom uchun haq to‘lamoq',
+              exampleSentence: 'He generously insisted to pay for the meal at the cafe.',
+              exampleTranslation:
+                'U kafeda taom uchun o‘zi haq to‘lashini saxiylik bilan ta’kidladi.',
+            },
+            {
+              term: 'speak about the exam',
+              meaning: 'imtihon haqida gapirmoq',
+              exampleSentence: 'The professor will speak about the exam format tomorrow.',
+              exampleTranslation: 'Professor ertaga imtihon formati haqida gapirib beradi.',
+            },
+            {
+              term: 'write to my parents',
+              meaning: 'ota-onamga xat yozmoq',
+              exampleSentence: 'I write to my parents every Sunday evening without fail.',
+              exampleTranslation: 'Har yakshanba oqshomida kanda qilmay ota-onamga xat yozaman.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9117,6 +15504,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Phrasal Verbs of Movement',
           explanation:
             'Fe’lga in, out, off yoki away qo‘shilganda harakatning yo‘nalishi yoki ma’nosi o‘zgaradi.',
+          vocabulary: [
+            {
+              term: 'run away',
+              meaning: 'qochib ketmoq',
+              exampleSentence: 'The frightened cat ran away when the big dog barked.',
+              exampleTranslation: 'Katta it hurganida qo‘rqqan mushuk qochib ketdi.',
+            },
+            {
+              term: 'come back',
+              meaning: 'qaytib kelmoq',
+              exampleSentence: 'What time will you come back from the university today?',
+              exampleTranslation: 'Bugun universitetdan soat nechada qaytib kelasiz?',
+            },
+            {
+              term: 'get in the car',
+              meaning: 'mashinaga o‘tirmoq / minmoq',
+              exampleSentence: 'Hurry up and get in the car; we need to leave.',
+              exampleTranslation: 'Tezroq bo‘ling va mashinaga o‘tiring; jo‘nashimiz kerak.',
+            },
+            {
+              term: 'get out of the taxi',
+              meaning: 'taksidan tushmoq',
+              exampleSentence: 'Check your belongings before you get out of the taxi.',
+              exampleTranslation: 'Taksidan tushishdan oldin buyumlaringizni tekshirib oling.',
+            },
+            {
+              term: 'get on the bus',
+              meaning: 'avtobusga chiqmoq',
+              exampleSentence: 'Have your electronic ticket ready before you get on the bus.',
+              exampleTranslation:
+                'Avtobusga chiqishdan oldin elektron chiptangizni tayyorlab oling.',
+            },
+            {
+              term: 'get off the train',
+              meaning: 'poyezddan tushmoq',
+              exampleSentence: 'We will get off the train at the next central station.',
+              exampleTranslation: 'Keyingi markaziy bekatda poyezddan tushamiz.',
+            },
+            {
+              term: 'go away for the weekend',
+              meaning: 'dam olish kunlariga jo‘nab ketmoq',
+              exampleSentence: 'They plan to go away for the weekend to the countryside.',
+              exampleTranslation:
+                'Ular dam olish kunlariga qishloqqa jo‘nab ketishni rejalashtirmoqdalar.',
+            },
+            {
+              term: 'fall off the bike',
+              meaning: 'velosipeddan yiqilib tushmoq',
+              exampleSentence: 'The boy did not hurt himself when he fell off the bike.',
+              exampleTranslation: 'Bola velosipeddan yiqilib tushganida jarohatlanmadi.',
+            },
+            {
+              term: 'walk away',
+              meaning: 'uzoqlashmoq / ketib qolmoq',
+              exampleSentence: 'He said goodbye politely and began to walk away.',
+              exampleTranslation: 'U xushmuomalalik bilan xayrlashdi va uzoqlasha boshladi.',
+            },
+            {
+              term: 'climb down the ladder',
+              meaning: 'narvondan pastga tushmoq',
+              exampleSentence: 'Be very careful as you climb down the wooden ladder.',
+              exampleTranslation: 'Yog‘och narvondan pastga tushayotganda juda ehtiyot bo‘ling.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9198,6 +15649,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
         learnData: {
           title: 'Separable Phrasal Verbs',
           explanation: 'Put on kabi ajraladigan birikmada it yoki them o‘rtaga keladi.',
+          vocabulary: [
+            {
+              term: 'put on a warm jacket',
+              meaning: 'issiq kurtka kiyib olmoq',
+              exampleSentence: 'It is freezing outside, so put on a warm jacket.',
+              exampleTranslation:
+                'Tashqarida qahraton sovuq, shuning uchun issiq kurtka kiyib oling.',
+            },
+            {
+              term: 'take off your shoes',
+              meaning: 'oyoq kiyimingizni yechmoq',
+              exampleSentence: 'Please take off your shoes before entering the carpeted room.',
+              exampleTranslation:
+                'Gilam to‘shalgan xonaga kirishdan oldin poyabzalingizni yeching.',
+            },
+            {
+              term: 'turn on the light',
+              meaning: 'chiroqni yoqmoq',
+              exampleSentence: 'It is too dark in here; please turn on the light.',
+              exampleTranslation: 'Bu yer juda qorong‘i; iltimos, chiroqni yoqing.',
+            },
+            {
+              term: 'turn off the computer',
+              meaning: 'kompyuterni o‘chirmoq',
+              exampleSentence: 'Remember to turn off the computer when you finish work.',
+              exampleTranslation: 'Ishni tugatganingizda kompyuterni o‘chirishni unutmang.',
+            },
+            {
+              term: 'pick up the pen',
+              meaning: 'ruchkani yerdan ko‘tarib olmoq',
+              exampleSentence: 'He bent down to pick up the pen from the floor.',
+              exampleTranslation: 'U poldagi ruchkani ko‘tarib olish uchun pastga egildi.',
+            },
+            {
+              term: 'put it down',
+              meaning: 'buni pastga qo‘ymoq',
+              exampleSentence: 'That heavy metal box is dangerous; please put it down.',
+              exampleTranslation: 'U og‘ir temir quti xavfli; iltimos, buni pastga qo‘ying.',
+            },
+            {
+              term: 'throw it away',
+              meaning: 'buni axlatga tashlab yubormoq',
+              exampleSentence: 'This old broken battery is useless; throw it away.',
+              exampleTranslation:
+                'Bu eski ishdan chiqqan batareya foydasiz; buni tashlab yuboring.',
+            },
+            {
+              term: 'give it back',
+              meaning: 'buni qaytarib bermoq',
+              exampleSentence: 'This dictionary is mine; please give it back to me.',
+              exampleTranslation: 'Bu lug‘at meniki; iltimos, buni menga qaytarib bering.',
+            },
+            {
+              term: 'turn up the radio',
+              meaning: 'radio ovozini balandlatmoq',
+              exampleSentence: 'I love this national song; please turn up the radio.',
+              exampleTranslation:
+                'Bu milliy qo‘shiqni yaxshi ko‘raman; iltimos, radio ovozini balandlating.',
+            },
+            {
+              term: 'write it down',
+              meaning: 'buni qog‘ozga yozib qo‘ymoq',
+              exampleSentence: 'Here is my phone number; write it down in your notebook.',
+              exampleTranslation: 'Mana mening telefon raqamim; buni daftaringizga yozib qo‘ying.',
+            },
+          ],
           grammarRules: [
             {
               pattern: 'Put on kabi ajraladigan birikmada it yoki them o‘rtaga keladi.',
@@ -9278,6 +15795,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'And, But, Or, So and Because',
           explanation:
             'And qo‘shadi, but qarama-qarshilik, or tanlov, so natija va because sabab bildiradi.',
+          vocabulary: [
+            {
+              term: 'and',
+              meaning: 'va (fikrlarni bog‘lash)',
+              exampleSentence: 'She studies English literature and speaks Spanish fluently.',
+              exampleTranslation: 'U ingliz adabiyotini o‘rganadi va ispanchada ravon gapiradi.',
+            },
+            {
+              term: 'but',
+              meaning: 'lekin / ammo (qarama-qarshilik)',
+              exampleSentence: 'He bought the course book, but he hasn’t read it yet.',
+              exampleTranslation: 'U darslikni sotib oldi, lekin hali o‘qigani yo‘q.',
+            },
+            {
+              term: 'or',
+              meaning: 'yoki (tanlov)',
+              exampleSentence: 'Would you like to drink hot tea or fresh orange juice?',
+              exampleTranslation: 'Issiq choy ichasizmi yoki yangi apelsin sharbatimi?',
+            },
+            {
+              term: 'so',
+              meaning: 'shuning uchun (natija)',
+              exampleSentence: 'It was raining heavily, so we decided to stay at home.',
+              exampleTranslation:
+                'Qattiq yomg‘ir yog‘ayotgan edi, shuning uchun uyda qolishga qaror qildik.',
+            },
+            {
+              term: 'because',
+              meaning: 'chunki / sababli (sabab)',
+              exampleSentence: 'I went to bed early because I was thoroughly exhausted.',
+              exampleTranslation: 'Men barvaqt uyquga yotdim, chunki butunlay toliqqan edim.',
+            },
+            {
+              term: 'tired but happy',
+              meaning: 'charchagan, ammo xursand',
+              exampleSentence: 'After hiking up the mountain, we were tired but happy.',
+              exampleTranslation: 'Tog‘ga ko‘tarilgach, biz charchagan edik, ammo xursand edik.',
+            },
+            {
+              term: 'tea or coffee',
+              meaning: 'choy yoki qahva',
+              exampleSentence: 'Which do you prefer with your breakfast: tea or coffee?',
+              exampleTranslation: 'Nonushta bilan qaysi birini afzal ko‘rasiz: choymi yoki qahva?',
+            },
+            {
+              term: 'rained, so we stayed home',
+              meaning: 'yomg‘ir yog‘di, shuning uchun uyda qoldik',
+              exampleSentence: 'It rained all morning, so we stayed home reading books.',
+              exampleTranslation:
+                'Ertalab bo‘yi yomg‘ir yog‘di, shuning uchun uyda kitob o‘qib o‘tirdik.',
+            },
+            {
+              term: 'late because of traffic',
+              meaning: 'tirbandlik tufayli kechikkan',
+              exampleSentence: 'The bus was late because of heavy traffic on the road.',
+              exampleTranslation: 'Yo‘ldagi kuchli tirbandlik tufayli avtobus kechikdi.',
+            },
+            {
+              term: 'studied hard and passed',
+              meaning: 'qattiq o‘qidi va imtihondan o‘tdi',
+              exampleSentence: 'Aziza studied hard all year and passed the final exam.',
+              exampleTranslation: 'Aziza butun yil qattiq o‘qidi va yakuniy imtihondan o‘tdi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9360,6 +15941,73 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'When Clauses',
           explanation:
             'Kelajak haqida when bilan boshlangan qismda odatda Present Simple ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'when I arrive',
+              meaning: 'yetib borganimda (Present Simple kelasi zamon o‘rnida)',
+              exampleSentence: 'I will send you a text message when I arrive at the hotel.',
+              exampleTranslation: 'Mehmonxonaga yetib borganimda sizga SMS xabar yuboraman.',
+            },
+            {
+              term: 'when the rain stops',
+              meaning: 'yomg‘ir to‘xtaganida',
+              exampleSentence: 'We will go for a walk in the garden when the rain stops.',
+              exampleTranslation: 'Yomg‘ir to‘xtaganida bog‘ga sayrga chiqamiz.',
+            },
+            {
+              term: 'when you are ready',
+              meaning: 'tayyor bo‘lganingizda',
+              exampleSentence: 'Please let me know when you are ready to start the practice.',
+              exampleTranslation:
+                'Mashqni boshlashga tayyor bo‘lganingizda, iltimos, menga bildiring.',
+            },
+            {
+              term: 'before we leave',
+              meaning: 'jo‘nab ketishimizdan oldin',
+              exampleSentence: 'Turn off all the office lights before we leave the building.',
+              exampleTranslation:
+                'Binoni tark etishimizdan oldin barcha ofis chiroqlarini o‘chiring.',
+            },
+            {
+              term: 'after I finish work',
+              meaning: 'ishni tugatganimdan keyin',
+              exampleSentence: 'I will call you on the phone after I finish my work.',
+              exampleTranslation:
+                'Ishimni tugatganimdan keyin sizga telefon orqali qo‘ng‘iroq qilaman.',
+            },
+            {
+              term: 'as soon as you can',
+              meaning: 'imkon qadar tezroq',
+              exampleSentence: 'Please reply to the director’s email as soon as you can.',
+              exampleTranslation:
+                'Iltimos, direktorning xatiga imkon qadar tezroq javob qaytaring.',
+            },
+            {
+              term: 'until you come',
+              meaning: 'siz kelguningizcha',
+              exampleSentence: 'I will wait in the reading hall until you come.',
+              exampleTranslation: 'Siz kelguningizcha qiroat zalida kutib turaman.',
+            },
+            {
+              term: 'when I grow up',
+              meaning: 'katta bo‘lganimda',
+              exampleSentence: 'The child said: "I want to be an airplane pilot when I grow up."',
+              exampleTranslation:
+                'Bola dedi: "Katta bo‘lganimda samolyot uchuvchisi bo‘lmoqchiman."',
+            },
+            {
+              term: 'call me when you get home',
+              meaning: 'uyga yetib borganingizda menga qo‘ng‘iroq qiling',
+              exampleSentence: 'Safe journey, and please call me when you get home.',
+              exampleTranslation: 'Oq yo‘l, uyga yetib borganingizda menga qo‘ng‘iroq qiling.',
+            },
+            {
+              term: 'when the train arrives',
+              meaning: 'poyezd yetib kelganda',
+              exampleSentence: 'We will meet our visiting relatives when the train arrives.',
+              exampleTranslation: 'Poyezd yetib kelganda mehmon qarindoshlarimizni kutib olamiz.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9443,6 +16091,71 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Real Conditions',
           explanation:
             'Haqiqiy kelajak ehtimolida if qismida Present Simple, natija qismida ko‘pincha will ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'if it rains',
+              meaning: 'agar yomg‘ir yog‘sa (if + Present Simple)',
+              exampleSentence: 'If it rains tomorrow, we will carry our umbrellas.',
+              exampleTranslation: 'Agar ertaga yomg‘ir yog‘sa, soyabonlarimizni olib yuramiz.',
+            },
+            {
+              term: 'we will stay at home',
+              meaning: 'uyda qolamiz (natijada will)',
+              exampleSentence: 'If the weather gets stormy, we will stay at home.',
+              exampleTranslation: 'Agar havo bo‘ronli bo‘lib qolsa, uyda qolamiz.',
+            },
+            {
+              term: 'if you study hard',
+              meaning: 'agar qattiq o‘qisangiz',
+              exampleSentence: 'If you study hard every day, your English will improve rapidly.',
+              exampleTranslation:
+                'Agar har kuni qattiq o‘qisangiz, ingliz tilingiz tezda yaxshilanadi.',
+            },
+            {
+              term: 'you will pass the exam',
+              meaning: 'imtihondan o‘tasiz',
+              exampleSentence: 'If you prepare well, you will pass the exam with high scores.',
+              exampleTranslation: 'Yaxshi tayyorlansangiz, imtihondan yuqori ball bilan o‘tasiz.',
+            },
+            {
+              term: 'if I have free time',
+              meaning: 'agar bo‘sh vaqtim bo‘lsa',
+              exampleSentence: 'If I have free time this evening, I will read a novel.',
+              exampleTranslation: 'Agar bugun kechqurun bo‘sh vaqtim bo‘lsa, roman o‘qiyman.',
+            },
+            {
+              term: 'I will visit you',
+              meaning: 'sizni ko‘rgani boraman',
+              exampleSentence: 'If I finish work early, I will visit you at the hostel.',
+              exampleTranslation: 'Ishimni erta tugatsam, sizni yotoqxonada ko‘rgani boraman.',
+            },
+            {
+              term: 'if the weather is nice',
+              meaning: 'agar ob-havo yaxshi bo‘lsa',
+              exampleSentence: 'If the weather is nice on Sunday, we will go cycling.',
+              exampleTranslation:
+                'Agar yakshanba kuni ob-havo yaxshi bo‘lsa, velosipedda sayr qilamiz.',
+            },
+            {
+              term: 'we will go to the park',
+              meaning: 'bog‘ga boramiz',
+              exampleSentence: 'If the sun shines, we will go to the national park.',
+              exampleTranslation: 'Agar quyosh charaqlasa, milliy bog‘ga boramiz.',
+            },
+            {
+              term: 'if you wake up early',
+              meaning: 'agar barvaqt uyg‘onsangiz',
+              exampleSentence: 'If you wake up early, you will catch the first express bus.',
+              exampleTranslation:
+                'Agar barvaqt uyg‘onsangiz, birinchi ekspress avtobusga yetib olasiz.',
+            },
+            {
+              term: "you won't be late",
+              meaning: 'kechikmaysiz',
+              exampleSentence: 'If you leave now, you won’t be late for your interview.',
+              exampleTranslation: 'Hozir yo‘lga chiqsangiz, suhbatingizga kechikmaysiz.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9526,6 +16239,73 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Imaginary Conditions',
           explanation:
             'Tasavvurdagi hozirgi yoki kelajak holatida if + Past Simple, natijada would + fe’l ishlatiladi.',
+          vocabulary: [
+            {
+              term: 'if I had more time',
+              meaning: 'agar vaqtim ko‘proq bo‘lganida (if + Past Simple)',
+              exampleSentence: 'If I had more time, I would learn how to play the guitar.',
+              exampleTranslation: 'Agar vaqtim ko‘proq bo‘lganida, gitara chalishni o‘rganar edim.',
+            },
+            {
+              term: 'I would travel the world',
+              meaning: 'dunyo bo‘ylab sayohat qilardim (would + fe’l)',
+              exampleSentence: 'If I won a major prize, I would travel the world.',
+              exampleTranslation:
+                'Agar katta sovrin yutganimda, butun dunyo bo‘ylab sayohat qilardim.',
+            },
+            {
+              term: 'if I were you',
+              meaning: 'sizning o‘rningizda bo‘lganimda',
+              exampleSentence: 'If I were you, I would take that great job offer immediately.',
+              exampleTranslation:
+                'Sizning o‘rningizda bo‘lganimda, o‘sha ajoyib ish taklifini darhol qabul qilardim.',
+            },
+            {
+              term: 'I would accept the offer',
+              meaning: 'taklifni qabul qilgan bo‘lardim',
+              exampleSentence: 'If they offered me a scholarship, I would accept the offer.',
+              exampleTranslation:
+                'Agar menga grant taklif qilishsa, taklifni qabul qilgan bo‘lardim.',
+            },
+            {
+              term: 'if he lived closer',
+              meaning: 'agar u yaqinroq yashaganida',
+              exampleSentence: 'If he lived closer to our house, we would meet every day.',
+              exampleTranslation: 'Agar u uyimizga yaqinroq yashaganida, har kuni ko‘rishardik.',
+            },
+            {
+              term: 'we would meet every day',
+              meaning: 'har kuni uchrashardik',
+              exampleSentence: 'If we were in the same group, we would meet every day.',
+              exampleTranslation: 'Bir xil guruhda bo‘lganimizda, har kuni uchrashardik.',
+            },
+            {
+              term: 'if I knew the answer',
+              meaning: 'agar javobni bilganimda',
+              exampleSentence: 'If I knew the answer to that problem, I would tell you.',
+              exampleTranslation: 'U masalaning javobini bilganimda edi, sizga aytgan bo‘lardim.',
+            },
+            {
+              term: 'I would tell you',
+              meaning: 'sizga aytgan bo‘lardim',
+              exampleSentence: 'If I had the correct information, I would tell you.',
+              exampleTranslation: 'To‘g‘ri ma’lumot menda bo‘lganida, sizga aytgan bo‘lardim.',
+            },
+            {
+              term: 'if she had a car',
+              meaning: 'agar uning mashinasi bo‘lganida',
+              exampleSentence: 'If she had a car, she would drive to her countryside office.',
+              exampleTranslation:
+                'Agar uning mashinasi bo‘lganida, shahar tashqarisidagi ofisiga mashinada borardi.',
+            },
+            {
+              term: 'she would drive to work',
+              meaning: 'ishga mashinada borgan bo‘lardi',
+              exampleSentence: 'If she lived far away, she would drive to work every morning.',
+              exampleTranslation:
+                'Agar u uzoqda yashaganida, har kuni ishga mashinada borgan bo‘lardi.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9608,6 +16388,72 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Relative Clauses with Who and Which',
           explanation:
             'Odam haqida who, narsa haqida which yoki that izoh beruvchi gapni bog‘laydi.',
+          vocabulary: [
+            {
+              term: 'a woman who teaches English',
+              meaning: 'ingliz tilidan dars beradigan ayol (odam uchun who)',
+              exampleSentence: 'I know a kind woman who teaches English at the academy.',
+              exampleTranslation:
+                'Akademiyada ingliz tilidan dars beradigan mehribon bir ayolni taniyman.',
+            },
+            {
+              term: 'a book which explains grammar',
+              meaning: 'grammatikani tushuntiradigan kitob (narsa uchun which)',
+              exampleSentence: 'I bought a book which explains English grammar clearly.',
+              exampleTranslation:
+                'Ingliz tili grammatikasini aniq tushuntiradigan bir kitob sotib oldim.',
+            },
+            {
+              term: 'a doctor who helped my brother',
+              meaning: 'akamga yordam bergan shifokor',
+              exampleSentence: 'He is the skilled doctor who helped my brother recover.',
+              exampleTranslation: 'U akamning sog‘ayib ketishiga yordam bergan mohir shifokordir.',
+            },
+            {
+              term: 'a train which goes to Samarkand',
+              meaning: 'Samarqandga boradigan poyezd',
+              exampleSentence: 'Is this the fast train which goes to Samarkand?',
+              exampleTranslation: 'Samarqandga boradigan tezyurar poyezd shu-mi?',
+            },
+            {
+              term: 'the student who won the contest',
+              meaning: 'tanlovda g‘olib chiqqan talaba',
+              exampleSentence: 'Aziz is the talented student who won the national contest.',
+              exampleTranslation: 'Aziz — milliy tanlovda g‘olib chiqqan iqtidorli talabadir.',
+            },
+            {
+              term: 'a hotel which has a swimming pool',
+              meaning: 'suzish havzasi bor bo‘lgan mehmonxona',
+              exampleSentence: 'We booked a modern hotel which has a clean swimming pool.',
+              exampleTranslation:
+                'Toza suzish havzasi bor bo‘lgan zamonaviy mehmonxona band qildik.',
+            },
+            {
+              term: 'people who live in this building',
+              meaning: 'bu binoda yashovchi odamlar',
+              exampleSentence: 'All the people who live in this building are quiet neighbors.',
+              exampleTranslation: 'Bu binoda yashovchi barcha insonlar sokin qo‘shnilardir.',
+            },
+            {
+              term: 'a phone which takes great photos',
+              meaning: 'ajoyib suratga oladigan telefon',
+              exampleSentence: 'She bought a smartphone which takes great high-quality photos.',
+              exampleTranslation: 'U ajoyib sifatli suratga oladigan smartfon sotib oldi.',
+            },
+            {
+              term: 'a friend who speaks three languages',
+              meaning: 'uchta tilda gapiradigan do‘stim',
+              exampleSentence: 'Rustam is a close friend who speaks three foreign languages.',
+              exampleTranslation: 'Rustam — uchta xorijiy tilda gapiradigan yaqin do‘stim.',
+            },
+            {
+              term: 'a car which uses less fuel',
+              meaning: 'kamroq yoqilg‘i sarflaydigan mashina',
+              exampleSentence: 'They want to buy an electric car which uses less fuel.',
+              exampleTranslation:
+                'Ular kamroq yoqilg‘i sarflaydigan elektroavtomobil sotib olmoqchilar.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -9691,6 +16537,70 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
           title: 'Relative Clauses with Omitted Pronouns',
           explanation:
             'Bog‘lovchi olmosh ergash gapda to‘ldiruvchi bo‘lsa, uni ko‘pincha tushirish mumkin.',
+          vocabulary: [
+            {
+              term: 'the book I bought',
+              meaning: 'men sotib olgan kitob (olmosh tushirilgan)',
+              exampleSentence: 'The grammar book I bought yesterday is very helpful.',
+              exampleTranslation: 'Men kecha sotib olgan grammatika kitobi juda foydali.',
+            },
+            {
+              term: 'the person I met',
+              meaning: 'men uchratgan inson',
+              exampleSentence: 'The person I met at the conference was a famous professor.',
+              exampleTranslation: 'Konferensiyada men uchratgan inson mashhur professor edi.',
+            },
+            {
+              term: 'the food she cooked',
+              meaning: 'u tayyorlagan ovqat',
+              exampleSentence: 'The traditional food she cooked tasted absolutely amazing.',
+              exampleTranslation: 'U tayyorlagan an’anaviy taom juda mazali edi.',
+            },
+            {
+              term: 'the film we watched',
+              meaning: 'biz tomosha qilgan film',
+              exampleSentence: 'The historical film we watched last night was impressive.',
+              exampleTranslation: 'Kecha tunda biz tomosha qilgan tarixiy film taassurotli edi.',
+            },
+            {
+              term: 'the hotel we stayed at',
+              meaning: 'biz turgan mehmonxona',
+              exampleSentence: 'The small hotel we stayed at in Bukhara had a peaceful courtyard.',
+              exampleTranslation:
+                'Buxoroda biz turgan kichik mehmonxonaning sokin hovlisi bor edi.',
+            },
+            {
+              term: 'the music you are listening to',
+              meaning: 'siz tinglayotgan musiqa',
+              exampleSentence: 'The classical music you are listening to sounds very relaxing.',
+              exampleTranslation: 'Siz tinglayotgan mumtoz musiqa juda orombaxsh eshitilyapti.',
+            },
+            {
+              term: 'the advice you gave me',
+              meaning: 'menga bergan maslahatingiz',
+              exampleSentence: 'I strictly followed the useful advice you gave me yesterday.',
+              exampleTranslation: 'Kecha menga bergan foydali maslahatingizga qat’iy amal qildim.',
+            },
+            {
+              term: 'the shoes I am wearing',
+              meaning: 'men kiyib olgan poyabzal',
+              exampleSentence: 'The black leather shoes I am wearing are very comfortable.',
+              exampleTranslation: 'Men kiyib olgan qora charm poyabzal juda qulay.',
+            },
+            {
+              term: 'the questions he asked',
+              meaning: 'u bergan savollar',
+              exampleSentence: 'The challenging questions he asked made everyone think deeply.',
+              exampleTranslation: 'U bergan murakkab savollar barchani chuqur o‘ylantirib qo‘ydi.',
+            },
+            {
+              term: 'the car my father drives',
+              meaning: 'otam haydaydigan mashina',
+              exampleSentence: 'The reliable car my father drives has never broken down.',
+              exampleTranslation:
+                'Otam haydaydigan ishonchli mashina hech qachon buzilib qolmagan.',
+            },
+          ],
           grammarRules: [
             {
               pattern:
@@ -14246,3 +21156,5 @@ export const ENGLISH_A1_LESSONS: Lesson[] = [
     ],
   },
 ];
+
+export const ENGLISH_A1_LESSONS = A1_LESSONS.map(applyFirstFiveSpeaking);
