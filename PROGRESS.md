@@ -162,3 +162,28 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
   bog'liq emasligi).
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   170 fayl / 1498 test pass, 4 skip, exit 0.
+
+### T10 — [x] Grammatika qamrovi hisoboti (76 mavzu)
+
+- `GRAMMAR_COVERAGE.md` yaratildi. Raqamlar qo'lda yozilmadi: `IELTS_GRAMMAR_DATABASE`
+  runtime'da o'qildi (`npx tsx` bilan dump qilinib, hisobot shundan generatsiya qilindi).
+- **76 mavzu** — hammasi jadvalda: `id`, `Unit (id)`, `Unit (title)`, daraja, quiz soni, sarlavha.
+  Har mavzuda **10** quiz savoli, jami **760**.
+- Daraja bo'yicha: A1 35, A2 9, B1 10, B2 10, C1 12.
+- Yetishmayotgan unit raqamlari: id'larda **39 xil** raqam bor (1–109 oralig'ida),
+  **70 tasi yo'q** — ro'yxati faylda.
+- **Ikki muhim topilma (hisobotda hujjatlashtirilgan):**
+  1. `33, 34, 35, 36, 38, 40` unit raqamlari **ikki xil mavzuda** ishlatilgan (C1 to'plami
+     A1–B2 raqamlarini qayta ishlatgan) — unit raqami o'zi mavzuni aniqlamaydi.
+  2. **46 tadan 35 tasida** `id` dagi unit raqami bilan `title` dagi "Unit N" **mos kelmaydi**
+     (sarlavha raqamlari 1…70 ketma-ket, id raqamlari haqiqiy Murphy unitlari). Ya'ni T6 dagi
+     kunlik reja id bo'yicha tartiblaganda foydalanuvchi ekranda ko'radigan unit raqamiga
+     to'g'ri kelmaydi. Bu — alohida tuzatish talab qiladigan ma'lumot nomuvofiqligi.
+- Kitob matni ko'chirilmagan: faqat id, unit raqami, daraja, quiz soni va ilovada allaqachon
+  ko'rinadigan sarlavhalar. Test buni `explanation`/`uzbekMeaning`/`ieltsRelevance`/misol
+  gaplar hisobotda **yo'qligi** bilan tekshiradi.
+- Test: `src/data/ielts/__tests__/grammarCoverageReport.test.ts` — 9 test (76 mavzu to'liqligi,
+  har biriga daraja va quiz soni, jami quiz soni, yetishmayotgan unitlar, takrorlangan unitlar,
+  id/title nomuvofiqligi, daraja bo'yicha yig'indi, kitob matni yo'qligi).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  171 fayl / 1507 test pass, 4 skip, exit 0.

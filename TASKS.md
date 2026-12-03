@@ -33,19 +33,19 @@
 
 ## 2-bosqich: kunlik o'rganish
 
-- [ ] T6. Mavjud reja servislarini ishlatib (yangisini yozmasdan) 60 daqiqalik kunlik reja:
+- [x] T6. Mavjud reja servislarini ishlatib (yangisini yozmasdan) 60 daqiqalik kunlik reja:
       10 takrorlash, 20 grammatika (1 mavzu), 15 mashq, 10 so'z va tinglash, 5 AI suhbat.
       Mavzular murphy unit tartibida. AI ishlamasa ham reja chiqsin.
       Tayyor: reja tarkibi va jami 60 daqiqa test bilan tekshirilgan.
-- [ ] T7. Takrorlash: xato qilingan grammatika mavzusi 1, 3, 7 kundan keyin rejaga qaytsin.
+- [x] T7. Takrorlash: xato qilingan grammatika mavzusi 1, 3, 7 kundan keyin rejaga qaytsin.
       Tayyor: sanalar bo'yicha testlar o'tadi.
-- [ ] T8. Suhbat tarixi sahifa yangilanganda yo'qolmasin (localStorage, foydalanuvchi bo'yicha
+- [x] T8. Suhbat tarixi sahifa yangilanganda yo'qolmasin (localStorage, foydalanuvchi bo'yicha
       alohida, oxirgi 50 xabar).
       Tayyor: saqlash va tiklash testi o'tadi.
-- [ ] T9. speaking_sessions uchun anonim SELECT/INSERT siyosatini yopadigan migratsiya FAYLI yoz.
+- [x] T9. speaking_sessions uchun anonim SELECT/INSERT siyosatini yopadigan migratsiya FAYLI yoz.
       Avval kodda anonim yozish ishlatiladimi, tekshir va PROGRESS.md ga yoz. Bazaga qo'llama.
       Tayyor: migratsiya fayli va tushuntirish bor.
-- [ ] T10. Grammatika qamrovi hisoboti: GRAMMAR_COVERAGE.md ga 76 mavzuni unit raqami,
+- [x] T10. Grammatika qamrovi hisoboti: GRAMMAR_COVERAGE.md ga 76 mavzuni unit raqami,
       daraja va quiz soni bilan yoz. Yetishmayotgan unit raqamlarini ko'rsat.
       Kitob matnini ko'chirma.
       Tayyor: fayl bor, 76 mavzu ham unda.
