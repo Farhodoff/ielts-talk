@@ -98,3 +98,20 @@ Production bazaga tegilmagan. `.env` o'qilmagan va commit qilinmagan.
 - `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
   167 fayl / 1461 test pass, 4 skip, exit 0.
 - Commit: `0efde16 feat(plan): 60-minute daily block on the existing plan services`.
+
+### T7 — [x] Grammatika xatosi 1, 3, 7 kundan keyin qaytadi
+
+- `GRAMMAR_REVIEW_OFFSETS_DAYS = [1, 3, 7]` (`AdaptivePlanService.ts`).
+- `buildGrammarReviewSchedule(topicId, failedOn)` → `{ topicId, failedOn, reviewDates }`.
+  Sana hisobi mavjud `addCalendarDays()` (`src/utils/srs.ts`) orqali — kalendar kuni
+  semantikasi, DST/vaqt mintaqasi siljishisiz.
+- `getDueGrammarReviews(entries, today)` — bugungi sanaga to'g'ri keladigan mavzular.
+- `generateDailyBlockPlan(state, { dueGrammarReviews, today })`: muddati kelgan mavzu
+  navbatdagi yangi Murphy unitdan **ustun** turadi va `metadata.isReview = true`,
+  `metadata.reviewFailedOn` bilan belgilanadi. Reja baribir 60 daqiqa.
+- Test: `src/services/__tests__/GrammarReviewSchedule.test.ts` — 14 test (1/3/7 offsetlari,
+  oy va yil chegarasi, xato kunida va 2-kunda qaytmasligi, 1/3/7-kunda qaytishi, 7 kundan
+  keyin qaytmasligi, reja ichida qaytishi va 60 daqiqada qolishi).
+- `npm run build` → 0, `npx eslint . --max-warnings 0` → 0, `npx vitest run` →
+  168 fayl / 1475 test pass, 4 skip, exit 0.
+- Commit: `1f735ad feat(plan): bring failed grammar topics back on day 1, 3 and 7`.

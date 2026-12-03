@@ -4,6 +4,7 @@ import { ShieldAlert, X } from 'lucide-react';
 import { extractSpeechAudioText } from '../utils/ai';
 import { normalizeCoachLevel } from '../utils/ai/aiCoach';
 import { LearningProgressionService } from '../services/LearningProgressionService';
+import { CoachHistoryStorage } from '../utils/storage/coachHistoryStorage';
 import { useStudyData } from '../context/IeltsTalkContext';
 import { isAdminEmail, isSuperAdmin } from '../utils/admin';
 import { useSEO } from '../hooks/useSEO';
@@ -172,6 +173,11 @@ const SpeakingCoachPage: React.FC = () => {
   });
 
   const [chatHistory, setChatHistory] = useState<CoachChatMessage[]>(() => {
+    // T8: restore the conversation after a page refresh, per user and language.
+    const restored = CoachHistoryStorage.load(user?.id, 'en');
+    if (restored.length > 0) {
+      return restored as CoachChatMessage[];
+    }
     if (scenarioIdParam) {
       const normalizedParam = scenarioIdParam.trim().replace(/\s+/g, '_');
       const immediate = ScenarioService.getImmediateScenarios();
@@ -203,6 +209,12 @@ const SpeakingCoachPage: React.FC = () => {
   useEffect(() => {
     chatHistoryRef.current = chatHistory;
   }, [chatHistory]);
+
+  // T8: keep the last 50 messages on disk so a refresh does not lose the chat.
+  useEffect(() => {
+    if (chatHistory.length === 0) return;
+    CoachHistoryStorage.save(chatHistory, user?.id, 'en');
+  }, [chatHistory, user?.id]);
 
   useEffect(() => {
     languageRef.current = language;
