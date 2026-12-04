@@ -1,4 +1,5 @@
 import { applyFirstFiveSpeaking } from './firstFiveSpeaking';
+import { applyFirstFiveLessons } from './firstFiveLessons';
 import { Lesson } from '../../types/lesson';
 
 const A1_LESSONS: Lesson[] = [
@@ -21157,4 +21158,7 @@ const A1_LESSONS: Lesson[] = [
   },
 ];
 
-export const ENGLISH_A1_LESSONS = A1_LESSONS.map(applyFirstFiveSpeaking);
+// N3: the speaking extension adds listen/speak steps, then the first five lessons get
+// their rewritten explanation, five examples and ten exercises. Order matters — the
+// lesson rewrite must land after the speaking extension so it wins.
+export const ENGLISH_A1_LESSONS = A1_LESSONS.map(applyFirstFiveSpeaking).map(applyFirstFiveLessons);

@@ -55,15 +55,15 @@ describe('T10 — GRAMMAR_COVERAGE.md covers the whole database', () => {
     expect(report).toContain(missing.join(', '));
   });
 
-  it('flags unit numbers reused by more than one topic', () => {
-    expect(report).toMatch(
-      /Unit numbers used by more than one topic: \*\*33, 34, 35, 36, 38, 40\*\*/,
-    );
+  it('records that no unit number is reused after the N1 fix', () => {
+    // T10 reported 33/34/35/36/38/40 as reused. N1 relabelled the advanced and IELTS
+    // topics that were claiming those numbers, so the reuse is gone.
+    expect(report).toMatch(/Unit numbers used by more than one topic: \*\*none\*\*/);
   });
 
-  it('flags the id-vs-title unit number mismatch', () => {
+  it('records that the id-vs-title mismatch is resolved', () => {
     expect(report).toMatch(/## Unit number mismatch \(id vs title\)/);
-    expect(report).toMatch(/\*\*35 of 46\*\*/);
+    expect(report).toMatch(/\*\*0 of 46\*\*/);
   });
 
   it('breaks coverage down by level and the numbers add up', () => {

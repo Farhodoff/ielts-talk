@@ -33,8 +33,24 @@ export const getMurphyUnitNumber = (topicId: string): number | null => {
 };
 
 /**
- * Grammar topics ordered by Murphy unit number, restricted to the learner's CEFR tier.
- * Topics without a parsable unit number are dropped so the order is always meaningful.
+ * The Murphy unit a topic actually teaches, read from its visible title (`Unit 5: ...`).
+ * A topic whose title carries no unit number is not a book unit, whatever its id says
+ * (`murphy_u38_first_second_conditionals` is an advanced topic, not Murphy unit 38).
+ */
+export const getVisibleMurphyUnit = (topic: IeltsGrammarTopic): number | null => {
+  const match = /^Unit\s+(\d+)\s*:/.exec(topic.title);
+  if (!match) return null;
+  const unit = Number(match[1]);
+  return Number.isFinite(unit) ? unit : null;
+};
+
+/**
+ * Grammar topics ordered by the Murphy unit number the learner sees on screen,
+ * restricted to the learner's CEFR tier (TASKS_NEXT.md N2).
+ *
+ * Ordering by the visible number — not by a number parsed out of the id — is what keeps
+ * the daily plan in the same order as the book. Topics that are not book units have no
+ * visible unit and are dropped, so the plan never labels one of them "Murphy unit N".
  */
 export const getMurphyOrderedTopics = (
   level: string,
@@ -43,14 +59,13 @@ export const getMurphyOrderedTopics = (
   const cefr = mapIeltsBandToCefr(level);
   return database
     .filter((topic) => {
-      const unit = getMurphyUnitNumber(topic.id);
-      if (unit === null) return false;
+      if (getVisibleMurphyUnit(topic) === null) return false;
       const topicLevels = String(topic.level).split('-');
       return topicLevels.includes(cefr);
     })
     .sort((a, b) => {
-      const unitA = getMurphyUnitNumber(a.id) ?? Number.MAX_SAFE_INTEGER;
-      const unitB = getMurphyUnitNumber(b.id) ?? Number.MAX_SAFE_INTEGER;
+      const unitA = getVisibleMurphyUnit(a) ?? Number.MAX_SAFE_INTEGER;
+      const unitB = getVisibleMurphyUnit(b) ?? Number.MAX_SAFE_INTEGER;
       return unitA - unitB;
     });
 };
@@ -68,6 +83,24 @@ export const pickNextMurphyTopic = (
   if (ordered.length === 0) return null;
   const done = new Set(completedTopicIds);
   return ordered.find((topic) => !done.has(topic.id)) || ordered[0];
+};
+
+/**
+ * The grammar topic for today's 20-minute block. A due review wins; otherwise the next
+ * unfinished book unit. When the learner's tier has no book unit left, fall back to a
+ * topic from that tier so the block is never empty — flagged as not a book unit.
+ */
+export const pickGrammarTopicForPlan = (
+  level: string,
+  completedTopicIds: string[] = [],
+  database: IeltsGrammarTopic[] = IELTS_GRAMMAR_DATABASE,
+): { topic: IeltsGrammarTopic | null; murphyUnit: number | null } => {
+  const next = pickNextMurphyTopic(level, completedTopicIds, database);
+  if (next) return { topic: next, murphyUnit: getVisibleMurphyUnit(next) };
+
+  const cefr = mapIeltsBandToCefr(level);
+  const fallback = database.find((topic) => String(topic.level).split('-').includes(cefr)) ?? null;
+  return { topic: fallback, murphyUnit: null };
 };
 
 /**
@@ -426,16 +459,21 @@ export const AdaptivePlanService = {
         ? database.find((topic) => topic.id === dueReviews[0].topicId) || null
         : null;
 
-    const grammarTopic =
-      dueReviewTopic ||
-      pickNextMurphyTopic(level, options?.completedGrammarTopicIds || [], database);
+    const nextGrammar = pickGrammarTopicForPlan(
+      level,
+      options?.completedGrammarTopicIds || [],
+      database,
+    );
+    const grammarTopic = dueReviewTopic || nextGrammar.topic;
+    // A due review keeps its own unit; otherwise the unit is the one printed in the title.
+    const grammarUnit = dueReviewTopic
+      ? getVisibleMurphyUnit(dueReviewTopic)
+      : nextGrammar.murphyUnit;
     items.push({
       id: 'block-grammar',
       type: 'lesson',
       title: grammarTopic
-        ? isJa
-          ? grammarTopic.title
-          : grammarTopic.title
+        ? grammarTopic.title
         : isJa
           ? 'Grammatika: navbatdagi Murphy unit'
           : 'Grammar: next Murphy unit',
@@ -443,13 +481,13 @@ export const AdaptivePlanService = {
         ? isJa
           ? "Takrorlash: bu mavzuda xato qilgansiz — 1/3/7 kunlik jadval bo'yicha qaytdi."
           : 'Review: you got this topic wrong, so it is back on the 1/3/7-day schedule.'
-        : grammarTopic
+        : grammarUnit !== null
           ? isJa
-            ? `Murphy ${getMurphyUnitNumber(grammarTopic.id)}-unit — ${level} darajangiz uchun navbatdagi mavzu.`
-            : `Murphy unit ${getMurphyUnitNumber(grammarTopic.id)} — the next topic for your ${level} level.`
+            ? `Murphy ${grammarUnit}-unit — ${level} darajangiz uchun navbatdagi mavzu.`
+            : `Murphy unit ${grammarUnit} — the next topic for your ${level} level.`
           : isJa
-            ? 'Murphy unit tartibida navbatdagi grammatika mavzusi.'
-            : 'The next grammar topic in Murphy unit order.',
+            ? `${level} darajangiz uchun navbatdagi grammatika mavzusi (Murphy unit emas).`
+            : `The next grammar topic for your ${level} level (not a Murphy unit).`,
       estimatedMinutes: DAILY_BLOCK_MINUTES.grammar,
       priority: 95,
       route: grammarTopic ? `/ielts?tab=grammar&topic=${grammarTopic.id}` : '/ielts?tab=grammar',
@@ -458,7 +496,7 @@ export const AdaptivePlanService = {
       metadata: {
         block: 'grammar',
         grammarTopicId: grammarTopic?.id ?? null,
-        murphyUnit: grammarTopic ? getMurphyUnitNumber(grammarTopic.id) : null,
+        murphyUnit: grammarUnit,
         quizCount: grammarTopic?.quizQuestions?.length ?? 0,
         isReview: Boolean(dueReviewTopic),
         reviewFailedOn: dueReviewTopic ? dueReviews[0].failedOn : null,

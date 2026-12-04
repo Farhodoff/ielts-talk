@@ -255,3 +255,96 @@ butun `src` bo'ylab faqat test fayllarida uchraydi. Ya'ni testlar o'tardi, lekin
   `performance_scalability_audit`, `LessonPlayerPage`). Har biri yakka holda o'tadi
   (`LessonService` + `LearningOrchestrator` → 21 passed); keyingi to'liq run'da hammasi o'tdi.
   Bu parallel yuklamadagi mavjud flaky, bu o'zgarishlar bilan aloqasi yo'q.
+
+---
+
+# TASKS_NEXT.md — N1…N5 (2026-12-04)
+
+Branch `work/beginner-mode`. Hammasi bajarildi, `[!]` yo'q. PDFdan matn ko'chirilmadi,
+PDF commit qilinmadi (`.gitignore:83` da `*.pdf`).
+
+## N1 — unit raqamlari va GRAMMAR_MAP.md
+
+- `Essential-Grammar-in-Use.pdf` (299 bet) mundarijasi o'qildi: **114 unit**, faqat raqam va nom.
+- Baza 76 mavzu: 46 `murphy_uNN_*`, 30 `ielts_*`. **35 ta id/title nomuvofiqligi** topildi;
+  naqsh bir xil edi: **id to'g'ri, sarlavhadagi raqam xato**.
+- `src/data/ielts/ielts_grammar_data.ts`: 33 ta A1/A2 sarlavha raqami id'ga moslandi;
+  10 ta ilg'or (`murphy_u33..u40_*`) `Unit N:` → `Advanced:`; 30 ta `ielts_*` `Unit N:` →
+  `IELTS Unit N:` (58/59/64 to'qnashuvi yo'qoldi). **ID'lar o'zgarmadi** — saqlangan progress
+  buzilmadi.
+- Natija: nomuvofiqlik **0**, takrorlangan unit raqami **0**.
+- `GRAMMAR_MAP.md` (165 qator): **bor 36 / qisman 18 / yo'q 60 = 114**.
+- `scripts/generate-grammar-coverage.ts` yozildi (generator yo'q edi), `GRAMMAR_COVERAGE.md`
+  qayta generatsiya qilindi: "reused: **none**", "**0 of 46** mismatch".
+- Testlar: `grammarMap.test.ts` **11 pass**, `grammarCoverageReport.test.ts` yangilandi
+  (eski 35/46 va reused assertion'lari) — coverage + map **20 pass**.
+
+## N2 — kunlik reja tuzatilgan tartibda
+
+- `src/services/AdaptivePlanService.ts`: `getVisibleMurphyUnit(topic)` (sarlavhadan `Unit N`),
+  `getMurphyOrderedTopics` endi ko'rinadigan unit bo'yicha saralaydi, `pickGrammarTopicForPlan`
+  qo'shildi va reja bloki unga ulandi. "Murphy unit N" izohi faqat haqiqiy unit bo'lsa yoziladi
+  (B1/B2/C1 da Murphy uniti yo'q — ular endi da'vo qilmaydi).
+- `src/services/__tests__/DailyPlanUnitOrder.test.ts` — **8 pass** (due review 1/3/7
+  `buildGrammarReviewSchedule` bilan). `DailyBlockPlan.test.ts` — **15 pass**.
+
+## N3 — dastlabki 5 dars
+
+- Muammo: `firstFiveSpeaking.ts` `applyFirstFiveSpeaking` practice'ni 3 ta, testni 5 ta savolga
+  qisqartirardi; 1 misol, 8 mashq bor edi.
+- Yangi `src/data/curriculum/firstFiveLessons.ts` (16 036 bayt): 5 dars (`en-a1-u1-l1`,
+  `en-a1-u1-be-questions`, `en-a1-u1-present-continuous`,
+  `en-a1-u1-present-continuous-questions`, `en-a1-u2-l3`) uchun o'zbekcha sodda tushuntirish,
+  **5 misol**, **10 mashq** javob+izoh bilan, 5 test savoli. Yangidan yozilgan.
+- `englishA1.ts` ga `applyFirstFiveLessons` ulandi: `ENGLISH_A1_LESSONS = A1_LESSONS
+.map(applyFirstFiveSpeaking).map(applyFirstFiveLessons)`.
+- `LESSON_REVIEW.md` — **274 qator**, 5 darsning to'liq matni, har misol uchun "nega shunday"
+  izohi bilan.
+- `src/data/curriculum/__tests__/firstFiveLessons.test.ts` — **12 pass**. Test yozilganda
+  haqiqiy xato topdi: 3 ta darsda ikkita mashq savoli bir xil edi (9 unikal / 10). Savollar
+  aniqlashtirildi, keyin o'tdi.
+
+## N4 — xato javob → TAKRORLASH (Playwright)
+
+- `e2e/grammar-review-reminder.spec.ts` — **2 test pass** (`--workers=1`).
+  1. Xato javob beriladi → `GrammarReviewStorage` 1/3/7 jadvalini yozadi
+     (`failedOn: 2026-03-01`, `reviewDates: ['2026-03-02','2026-03-04','2026-03-08']`),
+     soat `page.clock.setFixedTime` bilan 1 kun oldinga suriladi, `/personal-plan` da
+     **TAKRORLASH** belgisi ko'rinadi va blok xato qilingan mavzuga bog'lanadi.
+  2. Xato qilingan kuni reja ochilsa belgi **yo'q** (jadval hali yetib kelmagan).
+- Mock sessiya: `?preview=true` (`MOCK_PREVIEW_USER`), baza ishlatilmaydi.
+- `npx playwright install chromium` bajarildi (brauzer o'rnatilmagan edi).
+- Test yozishda haqiqiy selektor xatosi topildi: `/Testlar/` "Mock Testlar" navigatsiyasiga
+  tegardi; `/^Testlar \(/` ga o'zgartirildi.
+
+## N5 — Oxford 3000 vs A1/A2 decklar
+
+- `scripts/vocab-coverage.ts` yozildi; `American_Oxford_3000.pdf` (11 bet) matn qatlamidan
+  o'qiladi, daraja teglari bilan. Decklar **faqat o'qildi**.
+- `VOCAB_REPORT.md` (61 qator). Natija:
+
+  | Level | Book | Deck (distinct) | Covered     | Missing | Extra |
+  | ----- | ---- | --------------- | ----------- | ------- | ----- |
+  | A1    | 898  | 895             | 895 (99.7%) | 3       | 0     |
+  | A2    | 864  | 860             | 859 (99.4%) | 5       | 1     |
+
+- Yetishmayotgan A1: `lie`, `live`, `t-shirt`. A2: `can`, `outside`, `refuse`, `ring`, `wind`.
+  Kitobda umuman yo'q kartochka: `candle` (A2 deck).
+- Takrorlangan so'z: **0** (A1 deckda 897 karta / 895 unikal — ikki karta bir so'zni beradi).
+- Parse uch marta tuzatildi: POS qo'shimchasi headword bilan ketardi (A2 0% ko'rsatdi),
+  `can1`/`wind2` kabi yopishgan sezgi raqamlari, va PDF'da o'ralgan qatorlar.
+- `src/data/decks/__tests__/vocabCoverageReport.test.ts` — **10 pass**.
+
+## Darvozalar (oxirgi holat, 2026-12-04)
+
+- `npm run build` → exit 0 (`PWA v1.3.0`, 105 precache entry)
+- `npm run lint` → exit 0, chiqish 0 qator
+- `npx vitest run` → exit 0, **177 fayl / 1568 test pass, 4 skip**
+- `npx playwright test e2e/grammar-review-reminder.spec.ts` → **2 pass**
+
+### Eski testlar yangilandi (o'chirilmadi)
+
+- `firstFiveSpeaking.test.ts`: practice 3 ta emas, birinchi 5 darsda 10 ta (N3), qolganlarida 3 ta.
+- `lessonFlashcards.test.ts`: bitta aniq gap matnini (`'Hello! I am Malika.'`) qulflagandi;
+  endi grammatik misol kartochkalari shaklini tekshiradi. Kod to'g'ri ishlayotgan edi —
+  test faqat eskirgan matnni ushlab turardi.

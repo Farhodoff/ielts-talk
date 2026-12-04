@@ -95,3 +95,6 @@ node_modules
 
 # Perch local workspace config
 .perch/
+
+# Scratch workspace for one-off analysis scripts
+.tmp/

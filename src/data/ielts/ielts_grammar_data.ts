@@ -160,7 +160,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u36_there_is_there_are',
     level: 'A1',
-    title: 'Unit 3: there is / there are (Mavjudlik va Borlik)',
+    title: 'Unit 36: there is / there are (Mavjudlik va Borlik)',
     category: 'Essential Sentences (A1)',
     structure:
       "Birlik: There is a/an + Noun | Ko'plik: There are + Nouns | Inkor: There isn't / There aren't",
@@ -207,7 +207,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u38_it_pronoun',
     level: 'A1',
-    title: 'Unit 4: It ... (Vaqt, Ob-havo, Masofa va Holat)',
+    title: 'Unit 38: It ... (Vaqt, Ob-havo, Masofa va Holat)',
     category: 'Essential Sentences (A1)',
     structure:
       "It is + Time (It's 10:30) | It is + Weather (It's raining / It's cold) | It is + Distance (It's 5 km to...)",
@@ -246,7 +246,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u03_present_continuous',
     level: 'A1',
-    title: 'Unit 5: I am doing (Present Continuous — Hozirgi Davomli Zamon)',
+    title: 'Unit 3: I am doing (Present Continuous — Hozirgi Davomli Zamon)',
     category: 'Present Tenses (A1)',
     structure: 'S + am/is/are + V-ing | S + am/is/are + not + V-ing | Am/Is/Are + S + V-ing?',
     uzbekMeaning:
@@ -287,7 +287,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u04_present_continuous_questions',
     level: 'A1',
-    title: 'Unit 6: Are you doing? (Present Continuous Savollari)',
+    title: 'Unit 4: Are you doing? (Present Continuous Savollari)',
     category: 'Present Tenses (A1)',
     structure:
       'Am/Is/Are + Subject + V-ing? | Question Word (What/Where/Why) + am/is/are + Subject + V-ing?',
@@ -323,7 +323,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u05_present_simple',
     level: 'A1',
-    title: 'Unit 7: I do / work / like etc. (Present Simple — Hozirgi Oddiy Zamon)',
+    title: 'Unit 5: I do / work / like etc. (Present Simple — Hozirgi Oddiy Zamon)',
     category: 'Present Tenses (A1)',
     structure: 'I / We / You / They + V1 | He / She / It + V1(s/es)',
     uzbekMeaning: 'Doimiy takrorlanuvchi ish-harakatlar, odatlar va umumiy haqiqatlar',
@@ -365,7 +365,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u06_present_simple_negative',
     level: 'A1',
-    title: "Unit 8: I don't ... (Present Simple Inkor Shakli)",
+    title: "Unit 6: I don't ... (Present Simple Inkor Shakli)",
     category: 'Present Tenses (A1)',
     structure:
       "I / We / You / They + don't (do not) + V1 | He / She / It + doesn't (does not) + V1",
@@ -405,7 +405,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u07_present_simple_questions',
     level: 'A1',
-    title: 'Unit 9: Do you ... ? (Present Simple Savollari)',
+    title: 'Unit 7: Do you ... ? (Present Simple Savollari)',
     category: 'Present Tenses (A1)',
     structure:
       "Do + I/we/you/they + V1? | Does + he/she/it + V1? | Qisqa javob: Yes, I do. / No, he doesn't.",
@@ -440,7 +440,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u08_present_continuous_vs_simple',
     level: 'A1',
-    title: "Unit 10: I am doing and I do (Continuous va Simple Taqqoslash & Statik Fe'llar)",
+    title: "Unit 8: I am doing and I do (Continuous va Simple Taqqoslash & Statik Fe'llar)",
     category: 'Present Tenses (A1)',
     structure:
       'Continuous (am/is/are + V-ing) = Hozir/Vaqtinchalik vs. Simple (V/Vs) = Doimiy/Odat',
@@ -488,7 +488,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u09_have_have_got',
     level: 'A1',
-    title: "Unit 11: I have ... / I've got ... (Egalik Ifodalash)",
+    title: "Unit 9: I have ... / I've got ... (Egalik Ifodalash)",
     category: 'Essential Verbs (A1)',
     structure:
       "I/We/You/They have got (have) | He/She/It has got (has) | Inkor: haven't got / hasn't got",
@@ -533,7 +533,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u10_was_were',
     level: 'A1',
-    title: "Unit 12: was / were (To Be ning O'tgan Zamoni)",
+    title: "Unit 10: was / were (To Be ning O'tgan Zamoni)",
     category: 'Past Tenses (A1)',
     structure:
       "I / He / She / It was | We / You / They were | Inkor: wasn't / weren't | Savol: Was/Were + S + ...?",
@@ -569,7 +569,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u11_past_simple_regular_irregular',
     level: 'A1',
-    title: "Unit 13: worked / got / went etc. (Past Simple — O'tgan Oddiy Zamon)",
+    title: "Unit 11: worked / got / went etc. (Past Simple — O'tgan Oddiy Zamon)",
     category: 'Past Tenses (A1)',
     structure:
       "To'g'ri fe'llar: V + -ed (worked, cleaned) | Noto'g'ri fe'llar: V2 (went, saw, bought)",
@@ -606,7 +606,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u12_past_simple_negative_questions',
     level: 'A1',
-    title: "Unit 14: I didn't ... Did you ... ? (Past Simple Inkor va Savol)",
+    title: "Unit 12: I didn't ... Did you ... ? (Past Simple Inkor va Savol)",
     category: 'Past Tenses (A1)',
     structure:
       "Inkor: S + didn't (did not) + V1 | Savol: Did + Subject + V1? | Qisqa javob: Yes, I did. / No, I didn't.",
@@ -642,7 +642,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u13_past_continuous',
     level: 'A1',
-    title: "Unit 15: I was doing (Past Continuous — O'tgan Davomli Zamon)",
+    title: "Unit 13: I was doing (Past Continuous — O'tgan Davomli Zamon)",
     category: 'Past Tenses (A1)',
     structure: 'S + was/were + V-ing | S + was/were + not + V-ing | Was/Were + S + V-ing?',
     uzbekMeaning: "O'tmishda ma'lum bir vaqt oralig'ida davom etayotgan jarayon",
@@ -676,7 +676,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u14_past_continuous_and_simple',
     level: 'A1',
-    title: 'Unit 16: I was doing and I did (Past Continuous va Past Simple Kesishuvi)',
+    title: 'Unit 14: I was doing and I did (Past Continuous va Past Simple Kesishuvi)',
     category: 'Past Tenses (A1)',
     structure: 'Davomli jarayon (was/were + V-ing) + WHEN/WHILE + Qisqa harakat (Past Simple V2)',
     uzbekMeaning: "Bir harakat davom etayotganda ikkinchi to'satdan harakatning ro'y berishi",
@@ -715,7 +715,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u15_present_perfect_1',
     level: 'A1',
-    title: 'Unit 17: I have done (Present Perfect 1 — Hozirgi Tugallangan Zamon)',
+    title: 'Unit 15: I have done (Present Perfect 1 — Hozirgi Tugallangan Zamon)',
     category: 'Present Perfect (A1)',
     structure:
       "I / We / You / They + have + V3/ed | He / She / It + has + V3/ed | Inkor: haven't / hasn't + V3",
@@ -752,7 +752,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u16_present_perfect_just_already_yet',
     level: 'A1',
-    title: "Unit 18: I've just ... I've already ... I haven't ... yet (Present Perfect 2)",
+    title: "Unit 16: I've just ... I've already ... I haven't ... yet (Present Perfect 2)",
     category: 'Present Perfect (A1)',
     structure:
       "Just = hozirgina | Already = allaqachon (have/has va V3 o'rtasida) | Yet = hali (gap oxirida inkor va so'roqda)",
@@ -788,7 +788,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u17_present_perfect_have_you_ever',
     level: 'A1',
-    title: 'Unit 19: Have you ever ... ? (Present Perfect 3 — Hayotiy Tajriba)',
+    title: 'Unit 17: Have you ever ... ? (Present Perfect 3 — Hayotiy Tajriba)',
     category: 'Present Perfect (A1)',
     structure:
       'Have you ever + V3? | I have never + V3 | Ever = umringizda / biror marta | Never = hech qachon',
@@ -826,7 +826,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u18_present_perfect_how_long',
     level: 'A1',
-    title: 'Unit 20: How long have you ... ? (Present Perfect 4 — Davomiylik)',
+    title: 'Unit 18: How long have you ... ? (Present Perfect 4 — Davomiylik)',
     category: 'Present Perfect (A1)',
     structure:
       'How long + have/has + Subject + V3/been? | S + have/has lived/worked/been + for/since ...',
@@ -863,7 +863,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u19_for_since_ago',
     level: 'A1',
-    title: "Unit 21: for / since / ago (Vaqt Ko'rsatkichlari Farqi)",
+    title: "Unit 19: for / since / ago (Vaqt Ko'rsatkichlari Farqi)",
     category: 'Time Expressions (A1)',
     structure:
       "FOR + Vaqt oralig'i (for 3 days, for 5 years) | SINCE + Boshlangan aniq nuqta (since Monday, since 2015) | AGO = oldin (Past Simple bilan)",
@@ -902,7 +902,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u20_present_perfect_vs_past_simple',
     level: 'A1',
-    title: 'Unit 22: I have done and I did (Present Perfect va Past Simple Taqqoslash)',
+    title: 'Unit 20: I have done and I did (Present Perfect va Past Simple Taqqoslash)',
     category: 'Tense Contrast (A1)',
     structure:
       "Past Simple: Aniq o'tgan vaqt (yesterday, in 2018, last week) vs. Present Perfect: Noma'lum vaqt / Bugungacha bo'lgan davr (today, recently, this week)",
@@ -949,7 +949,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u31_can_could',
     level: 'A1',
-    title: 'Unit 23: can / could (Qobiliyat va Iltimoslar)',
+    title: 'Unit 31: can / could (Qobiliyat va Iltimoslar)',
     category: 'Modal Verbs (A1)',
     structure:
       "S + can + V1 (Hozirgi qobiliyat) | S + could + V1 (O'tgan qobiliyat) | Can/Could you + V1? (Iltimos)",
@@ -988,7 +988,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u33_should',
     level: 'A1',
-    title: 'Unit 24: should (Maslahat va Tavsiya)',
+    title: 'Unit 33: should (Maslahat va Tavsiya)',
     category: 'Modal Verbs (A1)',
     structure: "S + should + V1 (Qilish tavsiya etiladi) | S + shouldn't + V1 (Qilmaslik kerak)",
     uzbekMeaning: '...qilishingiz kerak, maslahat beraman (Siz dam olishingiz kerak)',
@@ -1023,7 +1023,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u34_have_to',
     level: 'A1',
-    title: 'Unit 25: I have to ... (Majburiyat va Shartlik)',
+    title: 'Unit 34: I have to ... (Majburiyat va Shartlik)',
     category: 'Modal Verbs (A1)',
     structure:
       "I/We/You/They have to + V1 | He/She/It has to + V1 | Inkor: don't/doesn't have to + V1",
@@ -1059,7 +1059,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u35_would_like',
     level: 'A1',
-    title: "Unit 26: Would you like ... ? / I'd like ... (Xushmuomala Taklif va Istak)",
+    title: "Unit 35: Would you like ... ? / I'd like ... (Xushmuomala Taklif va Istak)",
     category: 'Polite Expressions (A1)',
     structure: "Would you like + Noun / to + V1? | I would like (I'd like) + Noun / to + V1",
     uzbekMeaning: "Xohlarmidingiz? / Istagan bo'lardim (Restoranda, mehmonda va rasmiy muloqotda)",
@@ -1097,7 +1097,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u58_pronouns',
     level: 'A1',
-    title: "Unit 27: I/me, he/him, they/them etc. (Kishilik va To'ldiruvchi Olmoshlar)",
+    title: "Unit 58: I/me, he/him, they/them etc. (Kishilik va To'ldiruvchi Olmoshlar)",
     category: 'Pronouns & Nouns (A1)',
     structure:
       "Ega: I / He / She / It / We / You / They ➔ To'ldiruvchi: me / him / her / it / us / you / them",
@@ -1132,7 +1132,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u59_possessives',
     level: 'A1',
-    title: 'Unit 28: my/his/their & mine/yours (Egalik Sifatlari va Olmoshlari)',
+    title: 'Unit 59: my/his/their & mine/yours (Egalik Sifatlari va Olmoshlari)',
     category: 'Pronouns & Nouns (A1)',
     structure:
       'Egalik sifati (+ Ot): my car / his book | Mustaqil egalik olmoshi: mine / yours / his / hers / ours / theirs',
@@ -1167,7 +1167,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u64_a_an_the',
     level: 'A1',
-    title: 'Unit 29: a / an va the (Artikllar Asoslari)',
+    title: 'Unit 64: a / an va the (Artikllar Asoslari)',
     category: 'Articles & Nouns (A1)',
     structure:
       'A + Undosh tovush (a car, a university) | AN + Unli tovush (an apple, an hour) | THE + Aniq/Yagona narsa (the sun, the world)',
@@ -1205,7 +1205,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u73_this_that_these_those',
     level: 'A1',
-    title: "Unit 30: this / that / these / those (Ko'rsatish Olmoshlari)",
+    title: "Unit 73: this / that / these / those (Ko'rsatish Olmoshlari)",
     category: 'Articles & Nouns (A1)',
     structure: "Yaqin: This (birlik) / These (ko'plik) | Uzoq: That (birlik) / Those (ko'plik)",
     uzbekMeaning: 'Bu / Bular (This/These) va Anavi / Anavilar (That/Those)',
@@ -1243,7 +1243,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u86_comparatives',
     level: 'A1',
-    title: 'Unit 31: old/older, expensive / more expensive (Sifat Darajalari — Qiyosiy)',
+    title: 'Unit 86: old/older, expensive / more expensive (Sifat Darajalari — Qiyosiy)',
     category: 'Adjectives & Adverbs (A1)',
     structure:
       'Qisqa sifat: Adj + -er + THAN (faster than, cheaper than) | Uzun sifat: MORE + Adj + THAN (more expensive than)',
@@ -1287,7 +1287,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u89_superlatives',
     level: 'A1',
-    title: 'Unit 32: the oldest / the most expensive (Sifat Darajalari — Orttirma)',
+    title: 'Unit 89: the oldest / the most expensive (Sifat Darajalari — Orttirma)',
     category: 'Adjectives & Adverbs (A1)',
     structure:
       'THE + Adj + -est (the fastest, the cheapest) | THE MOST + Adj (the most expensive, the most popular)',
@@ -1323,7 +1323,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u96_prepositions_time',
     level: 'A1',
-    title: "Unit 33: at 8 o'clock, on Monday, in April (Vaqt Predloglari: at, on, in)",
+    title: "Unit 96: at 8 o'clock, on Monday, in April (Vaqt Predloglari: at, on, in)",
     category: 'Prepositions (A1)',
     structure:
       'AT + Aniq soat/bayram (at 5 PM, at midnight, at weekend) | ON + Kunlar/Sanalar (on Monday, on 15th May) | IN + Oylar/Yillar/Fasllar (in 2020, in summer, in April)',
@@ -1359,7 +1359,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u99_prepositions_place',
     level: 'A1',
-    title: 'Unit 34: in / at / on (Joy Predloglari)',
+    title: 'Unit 99: in / at / on (Joy Predloglari)',
     category: 'Prepositions (A1)',
     structure:
       "IN + Ichida/Shahar/Mamlakat (in a room, in London, in Uzbekistan) | AT + Aniq nuqta/Bino (at the bus stop, at home, at work) | ON + Sirtida/Ko'chada (on the table, on the wall, on Oxford Street)",
@@ -1396,7 +1396,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u109_conjunctions',
     level: 'A1',
-    title: "Unit 35: and, but, or, so, because (Asosiy Bog'lovchilar)",
+    title: "Unit 109: and, but, or, so, because (Asosiy Bog'lovchilar)",
     category: 'Sentence Builders (A1)',
     structure:
       "AND (qo'shimcha) | BUT (qarama-qarshilik) | OR (tanlov) | SO (natija) | BECAUSE (sabab)",
@@ -1475,7 +1475,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u38_first_second_conditionals',
     level: 'B1',
-    title: 'Unit 25: Conditionals 1 & 2 (If I study..., If I had...)',
+    title: 'Advanced: Conditionals 1 & 2 (If I study..., If I had...)',
     category: 'Conditionals (B1 Intermediate)',
     structure: '1st: If + Present Simple, S + will + V1 | 2nd: If + Past Simple, S + would + V1',
     uzbekMeaning: 'Haqiqiy kelajak sharti (1-shart) va Tasavvuriy noaniq shart (2-shart)',
@@ -1512,7 +1512,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u40_relative_clauses',
     level: 'B2',
-    title: 'Unit 30: Relative Clauses (who, which, that, whose)',
+    title: 'Advanced: Relative Clauses (who, which, that, whose)',
     category: 'Complex Clauses (B2 Upper-Intermediate)',
     structure: 'Defining: Noun + who/which/that + Clause | Non-defining: Noun, which/who + Clause,',
     uzbekMeaning:
@@ -1551,7 +1551,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u33_inversion_emphasis',
     level: 'C1',
-    title: 'Unit 33: Inversion for Emphasis (Not only did..., Seldom have...)',
+    title: 'Advanced: Inversion for Emphasis (Not only did..., Seldom have...)',
     category: 'Advanced Inversion (C1 Academy)',
     structure:
       'Negative Adverbial (Not only / Seldom / Rarely / Under no circumstances) + Auxiliary + Subject + Main Verb',
@@ -1595,7 +1595,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u34_participle_clauses',
     level: 'C1',
-    title: 'Unit 34: Participle Clauses (Active & Passive Reduction)',
+    title: 'Advanced: Participle Clauses (Active & Passive Reduction)',
     category: 'Complex Sentence Synthesis (C1 Academy)',
     structure:
       'Active: Having + V3, Subject + Verb | Passive: Driven by / Convinced of + Noun, Subject + Verb',
@@ -1635,7 +1635,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u35_cleft_sentences',
     level: 'C1',
-    title: 'Unit 35: Cleft Sentences (What concerns scholars is..., It is X that...)',
+    title: 'Advanced: Cleft Sentences (What concerns scholars is..., It is X that...)',
     category: 'Focus & Cohesion (C1 Academy)',
     structure: 'What + Clause + is/was + Noun/Clause | It is/was + Focus + that + Clause',
     uzbekMeaning:
@@ -1673,7 +1673,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u36_academic_nominalisation',
     level: 'C1',
-    title: 'Unit 36: Academic Nominalisation (Transforming Verbs into Nouns)',
+    title: 'Advanced: Academic Nominalisation (Transforming Verbs into Nouns)',
     category: 'Academic Register (C1 Academy)',
     structure: 'Verb/Adjective Clause -> Formal Noun Phrase',
     uzbekMeaning:
@@ -1712,7 +1712,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u37_inverted_conditionals',
     level: 'C1',
-    title: 'Unit 37: Inverted Conditionals (Had we acted..., Were governments to...)',
+    title: 'Advanced: Inverted Conditionals (Had we acted..., Were governments to...)',
     category: 'Advanced Conditionals (C1 Academy)',
     structure: 'Had + S + V3, S + would have + V3 | Were + S + to + V1, S + would + V1',
     uzbekMeaning: "Inversiyalashgan shart gaplar ('If' siz yuqori akademik shart tuzilmalari)",
@@ -1750,7 +1750,8 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u38_impersonal_reporting_passives',
     level: 'C1',
-    title: 'Unit 38: Impersonal Reporting Passives (It is contended that..., X is estimated to...)',
+    title:
+      'Advanced: Impersonal Reporting Passives (It is contended that..., X is estimated to...)',
     category: 'Academic Hedging (C1 Academy)',
     structure:
       'It is + V3 (argued / maintained / contended / estimated) + that + Clause | Subject + is/are + V3 + to + V1',
@@ -1792,7 +1793,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u39_advanced_concession',
     level: 'C1',
-    title: 'Unit 39: Advanced Concession & Contrast (Notwithstanding..., Albeit...)',
+    title: 'Advanced: Advanced Concession & Contrast (Notwithstanding..., Albeit...)',
     category: 'Complex Argumentation (C1 Academy)',
     structure:
       'Notwithstanding + Noun Phrase, Clause | Adj + though/as + Subject + is, Clause | Albeit + Adjective',
@@ -1833,7 +1834,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'murphy_u40_subjunctive_mood',
     level: 'C1',
-    title: 'Unit 40: Subjunctive Mood & Formal Mandates (It is imperative that... be done)',
+    title: 'Advanced: Subjunctive Mood & Formal Mandates (It is imperative that... be done)',
     category: 'Formal Proposals (C1 Academy)',
     structure:
       'It is essential / imperative / crucial / vital + that + Subject + [Base Verb / be + V3]',
@@ -1873,7 +1874,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_01_past_continuous_vs_simple',
     level: 'A2',
-    title: "Unit 41: Past Continuous vs Past Simple (O'tmishdagi Hikoyalar & Kesishuvlar)",
+    title: "IELTS Unit 41: Past Continuous vs Past Simple (O'tmishdagi Hikoyalar & Kesishuvlar)",
     category: 'Past Tenses & Narrative (A2)',
     structure:
       'While / As + S + was/were + V-ing, S + V2 (Past Simple) | S + was/were + V-ing when + S + V2',
@@ -1942,7 +1943,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_02_present_perfect_experience',
     level: 'A2',
-    title: 'Unit 42: Present Perfect (just, already, yet, ever, never)',
+    title: 'IELTS Unit 42: Present Perfect (just, already, yet, ever, never)',
     category: 'Present Perfect (A2)',
     structure:
       'S + have/has + (just/already) + V3 | S + have/has not + V3 + yet | Have/Has + S + ever + V3?',
@@ -2007,7 +2008,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_03_future_forms',
     level: 'A2',
-    title: 'Unit 43: Future Intentions & Predictions (will vs be going to vs V-ing)',
+    title: 'IELTS Unit 43: Future Intentions & Predictions (will vs be going to vs V-ing)',
     category: 'Future Expressions (A2)',
     structure:
       'will + V (spontaneous/prediction) | be going to + V (prior plan/evidence) | am/is/are + V-ing (arrangement)',
@@ -2071,7 +2072,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_04_modals_ability_advice',
     level: 'A2',
-    title: 'Unit 44: Modals of Ability & Advice (can, could, should, may)',
+    title: 'IELTS Unit 44: Modals of Ability & Advice (can, could, should, may)',
     category: 'Modal Verbs (A2)',
     structure:
       "S + can / could / should / may + Base Verb (Inkor: cannot / couldn't / shouldn't / may not)",
@@ -2135,7 +2136,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_05_comparatives_superlatives',
     level: 'A2',
-    title: 'Unit 45: Comparatives & Superlatives in Data Comparison',
+    title: 'IELTS Unit 45: Comparatives & Superlatives in Data Comparison',
     category: 'Adjectives & Adverbs (A2)',
     structure:
       'Qiyosiy: adj + -er than / more + adj + than | Orttirma: the + adj + -est / the most + adj',
@@ -2198,7 +2199,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_06_quantifiers_countability',
     level: 'A2',
-    title: 'Unit 46: Countable vs Uncountable Nouns & Quantifiers',
+    title: 'IELTS Unit 46: Countable vs Uncountable Nouns & Quantifiers',
     category: 'Nouns & Quantifiers (A2)',
     structure:
       'Sanaladigan: many / few / a few / a number of + Plural | Sanalmaydigan: much / little / a little / an amount of',
@@ -2261,7 +2262,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_07_defining_relative_clauses',
     level: 'A2',
-    title: 'Unit 47: Defining Relative Clauses (who, which, that, where)',
+    title: 'IELTS Unit 47: Defining Relative Clauses (who, which, that, where)',
     category: 'Relative Clauses (A2)',
     structure:
       'Person + who/that + Verb | Thing + which/that + Verb | Place + where + Subject + Verb',
@@ -2324,7 +2325,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_a2_08_first_conditional',
     level: 'A2',
-    title: 'Unit 48: First Conditional & Future Reality (If + present, will + V)',
+    title: 'IELTS Unit 48: First Conditional & Future Reality (If + present, will + V)',
     category: 'Conditionals (A2)',
     structure:
       'If + Present Simple, Subject + will / can / may + Base Verb (Yoki aksincha: S + will + V if + Present Simple)',
@@ -2390,7 +2391,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_01_second_conditional',
     level: 'B1',
-    title: 'Unit 49: Second Conditional (Hypothetical Situations)',
+    title: 'IELTS Unit 49: Second Conditional (Hypothetical Situations)',
     category: 'Conditionals (B1)',
     structure:
       'If + Past Simple (were for all subjects), Subject + would / could / might + Base Verb',
@@ -2458,7 +2459,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_02_third_conditional',
     level: 'B1',
-    title: 'Unit 50: Third Conditional (Past Regrets & Unreal Past)',
+    title: 'IELTS Unit 50: Third Conditional (Past Regrets & Unreal Past)',
     category: 'Conditionals (B1)',
     structure: 'If + Past Perfect (had + V3), Subject + would / could / might have + V3',
     uzbekMeaning: "Uchinchi tur shart mayli (O'tib ketgan voqealar uchun noreal shart va afsus)",
@@ -2528,7 +2529,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_03_mixed_conditionals',
     level: 'B1',
-    title: 'Unit 51: Mixed Conditionals (Past Cause, Present Effect)',
+    title: 'IELTS Unit 51: Mixed Conditionals (Past Cause, Present Effect)',
     category: 'Conditionals (B1)',
     structure: 'If + had + V3 (Past Condition), Subject + would + Base Verb (Present Result)',
     uzbekMeaning: "Aralash shart mayli (O'tmishdagi harakatning hozirgi paytdagi natijasi)",
@@ -2595,7 +2596,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_04_used_to_be_used_to',
     level: 'B1',
-    title: 'Unit 52: Used to, Would vs Be/Get used to',
+    title: 'IELTS Unit 52: Used to, Would vs Be/Get used to',
     category: 'Habits & Adaptation (B1)',
     structure:
       'used to + V (past habit/state) | would + V (past repeated action) | be/get used to + V-ing/Noun (accustomed to)',
@@ -2660,7 +2661,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_05_modals_deduction_present_past',
     level: 'B1',
-    title: "Unit 53: Modals of Deduction (must, can't, might, must have done)",
+    title: "IELTS Unit 53: Modals of Deduction (must, can't, might, must have done)",
     category: 'Modal Verbs (B1)',
     structure:
       "Hozirgi: must / can't / might + Base Verb | O'tgan: must / can't / might + have + V3",
@@ -2733,7 +2734,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_06_passive_modals_perfect',
     level: 'B1',
-    title: 'Unit 54: Passive Voice with Modals & Perfect Tenses',
+    title: 'IELTS Unit 54: Passive Voice with Modals & Perfect Tenses',
     category: 'Passive Voice (B1)',
     structure:
       'Modal Passive: Modal + be + V3 | Perfect Passive: have/has been + V3 | Past Perfect: had been + V3',
@@ -2798,7 +2799,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_07_reported_speech_indirect',
     level: 'B1',
-    title: 'Unit 55: Reported Speech & Academic Sourcing',
+    title: 'IELTS Unit 55: Reported Speech & Academic Sourcing',
     category: 'Reported Speech (B1)',
     structure:
       'S + asserted / maintained / concluded + that + [zamon siljishi: Present -> Past | Past -> Past Perfect]',
@@ -2864,7 +2865,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_08_gerunds_vs_infinitives',
     level: 'B1',
-    title: 'Unit 56: Gerunds vs Infinitives in Complex Sentences',
+    title: 'IELTS Unit 56: Gerunds vs Infinitives in Complex Sentences',
     category: 'Verb Complementation (B1)',
     structure:
       'Gerund (V-ing): enjoy, suggest, avoid, risk, consider | Infinitive (to-V): decide, manage, attempt, tend, aim',
@@ -2929,7 +2930,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b1_09_cohesion_concession',
     level: 'B1',
-    title: 'Unit 57: Cohesive Devices & Concession (Although, Despite, In spite of)',
+    title: 'IELTS Unit 57: Cohesive Devices & Concession (Although, Despite, In spite of)',
     category: 'Cohesion & Contrast (B1)',
     structure:
       'Although / Even though / Whereas + Clause | Despite / In spite of + Noun Phrase / V-ing',
@@ -2998,7 +2999,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_01_adverbial_clauses',
     level: 'B2',
-    title: 'Unit 58: Complex Adverbial Clauses (Reason, Purpose, Result, Concession)',
+    title: 'IELTS Unit 58: Complex Adverbial Clauses (Reason, Purpose, Result, Concession)',
     category: 'Complex Syntax (B2 Academy)',
     structure:
       'Maqsad: so that / in order that + clause | Sabab: inasmuch as / given that | Natija: so + adj + that',
@@ -3059,7 +3060,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_02_advanced_relatives_prep',
     level: 'B2',
-    title: 'Unit 59: Non-defining Relative Clauses with Prepositions (in which, to whom)',
+    title: 'IELTS Unit 59: Non-defining Relative Clauses with Prepositions (in which, to whom)',
     category: 'Complex Syntax (B2 Academy)',
     structure: 'Noun, Preposition + which / whom / whose + Clause, Main Clause',
     uzbekMeaning: 'Predlogli ajratilgan aniqlovchi ergash gaplar (Undaki, unda esa, qaysikim)',
@@ -3119,7 +3120,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_03_future_continuous_perfect',
     level: 'B2',
-    title: 'Unit 60: Future Continuous & Future Perfect in Data Forecasting',
+    title: 'IELTS Unit 60: Future Continuous & Future Perfect in Data Forecasting',
     category: 'Future Tenses (B2 Academy)',
     structure:
       'Future Continuous: will be + V-ing | Future Perfect: will have + V3 (by a specific milestone)',
@@ -3182,7 +3183,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_04_unreal_past_wishes',
     level: 'B2',
-    title: "Unit 61: Unreal Past & Hypothetical Desires (I wish, If only, It's time)",
+    title: "IELTS Unit 61: Unreal Past & Hypothetical Desires (I wish, If only, It's time)",
     category: 'Hypothetical Syntax (B2 Academy)',
     structure:
       'I wish / If only + Past Simple (present wish) | I wish + Past Perfect (past regret) | It is high time + S + V2',
@@ -3244,7 +3245,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
     id: 'ielts_b2_05_passive_reporting_verbs',
     level: 'B2',
     title:
-      'Unit 62: Passive Reporting Structures (It is widely argued that..., Subject is said to...)',
+      'IELTS Unit 62: Passive Reporting Structures (It is widely argued that..., Subject is said to...)',
     category: 'Objective Hedging (B2 Academy)',
     structure:
       'It is + V3 (believed / claimed / recognized) + that + Clause | Subject + is/are + V3 + to + Base Verb / have V3',
@@ -3304,7 +3305,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_06_participle_clauses_economy',
     level: 'B2',
-    title: 'Unit 63: Participle Clauses for Sentence Economy & Variety',
+    title: 'IELTS Unit 63: Participle Clauses for Sentence Economy & Variety',
     category: 'Sentence Reduction (B2 Academy)',
     structure:
       'Present Participle: V-ing (Active time/reason) | Past Participle: V3 (Passive reason) | Perfect: Having + V3',
@@ -3366,7 +3367,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_07_double_comparatives',
     level: 'B2',
-    title: 'Unit 64: Double Comparatives for Correlative Trends',
+    title: 'IELTS Unit 64: Double Comparatives for Correlative Trends',
     category: 'Comparative Syntax (B2 Academy)',
     structure: 'The + comparative adjective/adverb ..., the + comparative adjective/adverb ...',
     uzbekMeaning: "Proporsional qiyoslash (Qanchalik ko'p bo'lsa, shunchalik kuchayadi)",
@@ -3424,7 +3425,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_08_academic_quantifiers_data',
     level: 'B2',
-    title: 'Unit 65: Advanced Quantifiers & Data Approximation in Task 1',
+    title: 'IELTS Unit 65: Advanced Quantifiers & Data Approximation in Task 1',
     category: 'Data Representation (B2 Academy)',
     structure:
       'An overwhelming majority of / A negligible fraction of / Roughly threefold / In excess of / A minority of',
@@ -3486,7 +3487,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_b2_09_causative_structures',
     level: 'B2',
-    title: 'Unit 66: Causative Structures (Have/Get something done & Make/Let)',
+    title: 'IELTS Unit 66: Causative Structures (Have/Get something done & Make/Let)',
     category: 'Causative Verbs (B2 Academy)',
     structure:
       'have / get + Object + V3 (past participle) | make / have + Person + Base Verb | let + Person + Base Verb',
@@ -3545,7 +3546,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_c1_01_ellipsis_substitution',
     level: 'C1',
-    title: 'Unit 67: Ellipsis and Substitution in Cohesive Discourse',
+    title: 'IELTS Unit 67: Ellipsis and Substitution in Cohesive Discourse',
     category: 'Advanced Discourse (C1 Academy)',
     structure:
       'Substitution: that / those of + Noun | do so / such | Ellipsis: Auxiliary omission in coordinated clauses',
@@ -3605,7 +3606,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_c1_02_fronting_topicalisation',
     level: 'C1',
-    title: 'Unit 68: Fronting & Topicalisation for Academic Salience',
+    title: 'IELTS Unit 68: Fronting & Topicalisation for Academic Salience',
     category: 'Stylistic Inversion (C1 Academy)',
     structure:
       'Adverbial / Prepositional phrase + Verb + Subject | Adjective Phrase + be + Subject',
@@ -3668,7 +3669,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_c1_03_prepositional_collocations',
     level: 'C1',
-    title: 'Unit 69: Advanced Prepositional Collocations in Academic Writing',
+    title: 'IELTS Unit 69: Advanced Prepositional Collocations in Academic Writing',
     category: 'Academic Collocations (C1 Academy)',
     structure:
       'in terms of / by virtue of / in light of / with respect to / at the expense of / on the grounds that',
@@ -3729,7 +3730,7 @@ const BASE_IELTS_GRAMMAR_DATABASE: IeltsGrammarTopic[] = [
   {
     id: 'ielts_c1_04_complex_participle_reduction',
     level: 'C1',
-    title: 'Unit 70: Complex Gerundial & Participle Reductions',
+    title: 'IELTS Unit 70: Complex Gerundial & Participle Reductions',
     category: 'Syntactic Complexity (C1 Academy)',
     structure:
       'Preposition + having been + V3 | Far from doing X, S + does Y | Without prejudice to + Noun',
