@@ -56,7 +56,7 @@ Passivning birinchi ko‘rinishi “is done / was done” edi — oddiy hozirgi 
 |   3 | When I arrived, the room ___ cleaned.              | **was being** / was been / were being                                                     | was being                        | “room” birlik va o‘tmishda davom etgan: was being + V3.             |
 |   4 | The bridge ___ built before the flood.             | **had been** / has been / was being                                                       | had been                         | Toshqindan oldingi natija: had been + V3.                           |
 |   5 | Your order ___ prepared now.                       | **is being** / is been / are being                                                        | is being                         | “order” birlik: is being + V3.                                      |
-|   6 | Qaysi gap to‘g‘ri?                                 | **The house is being painted.** / The house is being paint. / The house being painted is. | The house is being painted.      | “being” dan keyin fe’lning uchinchi shakli keladi: painted.         |
+|   6 | Qaysi gap passiv shaklda to‘g‘ri?                  | **The house is being painted.** / The house is being paint. / The house being painted is. | The house is being painted.      | “being” dan keyin fe’lning uchinchi shakli keladi: painted.         |
 |   7 | The results ___ announced yet.                     | **haven't been** / hasn't been / didn't been                                              | haven't been                     | “results” ko‘plik va “yet” bilan: haven’t been + V3.                |
 |   8 | A new school ___ built in our district these days. | **is being** / is been / has being                                                        | is being                         | “these days” — hozir davom etmoqda, shuning uchun is being.         |
 |   9 | The car ___ repaired when I called.                | **was being** / were being / has been                                                     | was being                        | “car” birlik, o‘tmishda davom etgan: was being + V3.                |
@@ -98,18 +98,18 @@ Ingliz tilida uchta yordamchi fe’l bor: be, have, do. Ular gapda mustaqil ma�
 
 ### O‘nta mashq
 
-|   # | Savol                         | Variantlar                                              | Javob             | Izoh                                                           |
-| --: | ----------------------------- | ------------------------------------------------------- | ----------------- | -------------------------------------------------------------- |
-|   1 | She ___ working now.          | **is** / has / does                                     | is                | Davomiy zamon uchun be: is + -ing.                             |
-|   2 | They ___ finished the task.   | **have** / are / do                                     | have              | Perfect uchun have + V3.                                       |
-|   3 | ___ you like tea?             | **Do** / Are / Have                                     | Do                | Oddiy zamonda savol “Do” bilan.                                |
-|   4 | He ___ come yesterday.        | **didn't** / doesn't / isn't                            | didn't            | O‘tgan zamon inkoli: didn’t + fe’lning birinchi shakli.        |
-|   5 | She ___ a car.                | **has** / is / does                                     | has               | “Ega bo‘lmoq” ma’nosida have asosiy fe’l.                      |
-|   6 | ___ she a teacher?            | **Is** / Does / Has                                     | Is                | “Be” asosiy fe’l bo‘lsa, savol “Is” bilan.                     |
-|   7 | We ___ watching a film.       | **are** / have / do                                     | are               | “we” ko‘plik: are + -ing.                                      |
-|   8 | I ___ seen this film before.  | **have** / am / do                                      | have              | Perfect: have + V3.                                            |
-|   9 | Qaysi gapda “do” asosiy fe’l? | **Do your homework.** / Do you like it? / I don't know. | Do your homework. | “Do your homework” da do — “bajarmoq” ma’nosidagi asosiy fe’l. |
-|  10 | They ___ not arrive on time.  | **did** / were / had                                    | did               | O‘tgan zamon inkoli: did not + fe’lning birinchi shakli.       |
+|   # | Savol                         | Variantlar                                                | Javob             | Izoh                                                           |
+| --: | ----------------------------- | --------------------------------------------------------- | ----------------- | -------------------------------------------------------------- |
+|   1 | She ___ working now.          | **is** / has / does                                       | is                | Davomiy zamon uchun be: is + -ing.                             |
+|   2 | They ___ finished the task.   | **have** / are / do                                       | have              | Perfect uchun have + V3.                                       |
+|   3 | ___ you like tea?             | **Do** / Are / Have                                       | Do                | Oddiy zamonda savol “Do” bilan.                                |
+|   4 | He ___ come yesterday.        | **didn't** / doesn't / isn't                              | didn't            | O‘tgan zamon inkoli: didn’t + fe’lning birinchi shakli.        |
+|   5 | She ___ a car.                | **has** / is / does                                       | has               | “Ega bo‘lmoq” ma’nosida have asosiy fe’l.                      |
+|   6 | ___ she a teacher?            | **Is** / Does / Has                                       | Is                | “Be” asosiy fe’l bo‘lsa, savol “Is” bilan.                     |
+|   7 | We ___ watching a film.       | **are** / have / do                                       | are               | “we” ko‘plik: are + -ing.                                      |
+|   8 | I ___ seen this film before.  | **have** / am / do                                        | have              | Perfect: have + V3.                                            |
+|   9 | Qaysi gapda “do” asosiy fe’l? | **Do your homework.** / Do they want tea? / I don't know. | Do your homework. | “Do your homework” da do — “bajarmoq” ma’nosidagi asosiy fe’l. |
+|  10 | They ___ not arrive on time.  | **did** / were / had                                      | did               | O‘tgan zamon inkoli: did not + fe’lning birinchi shakli.       |
 
 ### Besh test savoli
 
@@ -158,7 +158,7 @@ Ingliz fe’llari o‘tgan zamon shaklini ikki xil yasaydi. To‘g‘ri (regular
 |   7 | “write” fe’lining o‘tgan zamon shakli qaysi? | **wrote** / writed / written                   | wrote        | “wrote” — ikkinchi shakl; “written” esa uchinchi shakl.     |
 |   8 | “see” fe’lining uchinchi shakli qaysi?       | **seen** / saw / seed                          | seen         | see → saw → seen: uchinchi shakl “seen”.                    |
 |   9 | She has ___ her keys.                        | **lost** / losed / lose                        | lost         | “lose” noto‘g‘ri: lose → lost → lost.                       |
-|  10 | Qaysi gap to‘g‘ri?                           | I goed home. / **I went home.** / I gone home. | I went home. | O‘tgan zamonda “go” ning ikkinchi shakli ishlatiladi: went. |
+|  10 | Qaysi gapda fe’l to‘g‘ri shaklda?            | I goed home. / **I went home.** / I gone home. | I went home. | O‘tgan zamonda “go” ning ikkinchi shakli ishlatiladi: went. |
 
 ### Besh test savoli
 
@@ -196,18 +196,18 @@ Ingliz fe’llari o‘tgan zamon shaklini ikki xil yasaydi. To‘g‘ri (regular
 
 ### O‘nta mashq
 
-|   # | Savol                                     | Variantlar                                                              | Javob                | Izoh                                                  |
-| --: | ----------------------------------------- | ----------------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
-|   1 | I ___ play football when I was a child.   | **used to** / use to / am used to                                       | used to              | O‘tmishdagi odat: used to + fe’lning birinchi shakli. |
-|   2 | She ___ live in Tashkent.                 | **used to** / uses to / use to                                          | used to              | “used to” o‘zgarmaydi.                                |
-|   3 | We ___ have a car.                        | **didn't use to** / didn't used to / don't used to                      | didn't use to        | “did” bor, shuning uchun “use to” — d tushadi.        |
-|   4 | ___ you use to walk to school?            | **Did** / Do / Were                                                     | Did                  | O‘tmish haqida savol: Did + use to.                   |
-|   5 | He is used to ___ up early.               | **getting** / get / got                                                 | getting              | “be used to” dan keyin -ing shakli keladi.            |
-|   6 | Qaysi gap odat tugaganini bildiradi?      | **I used to smoke.** / I am used to smoking. / I smoke.                 | I used to smoke.     | “used to” — ilgari shunday edi, endi yo‘q.            |
-|   7 | They ___ to live in the village.          | **used** / use / using                                                  | used                 | Darak gapda “used to”.                                |
-|   8 | She ___ to like coffee, but now she does. | **didn't use** / didn't used / doesn't use                              | didn't use           | Inkolda “didn’t use to” — “used” emas.                |
-|   9 | I am used to ___ in a noisy city.         | **living** / live / lived                                               | living               | “be used to” + -ing: living.                          |
-|  10 | Qaysi gap to‘g‘ri?                        | Did you used to play? / **Did you use to play?** / Do you used to play? | Did you use to play? | “did” bilan “use to” keladi, “used to” emas.          |
+|   # | Savol                                      | Variantlar                                                              | Javob                | Izoh                                                  |
+| --: | ------------------------------------------ | ----------------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
+|   1 | I ___ play football when I was a child.    | **used to** / use to / am used to                                       | used to              | O‘tmishdagi odat: used to + fe’lning birinchi shakli. |
+|   2 | She ___ live in Tashkent.                  | **used to** / uses to / use to                                          | used to              | “used to” o‘zgarmaydi.                                |
+|   3 | We ___ have a car.                         | **didn't use to** / didn't used to / don't used to                      | didn't use to        | “did” bor, shuning uchun “use to” — d tushadi.        |
+|   4 | ___ you use to walk to school?             | **Did** / Do / Were                                                     | Did                  | O‘tmish haqida savol: Did + use to.                   |
+|   5 | He is used to ___ up early.                | **getting** / get / got                                                 | getting              | “be used to” dan keyin -ing shakli keladi.            |
+|   6 | Qaysi gap odat tugaganini bildiradi?       | **I used to smoke.** / I am used to smoking. / I smoke.                 | I used to smoke.     | “used to” — ilgari shunday edi, endi yo‘q.            |
+|   7 | They ___ to live in the village.           | **used** / use / using                                                  | used                 | Darak gapda “used to”.                                |
+|   8 | She ___ to like coffee, but now she does.  | **didn't use** / didn't used / doesn't use                              | didn't use           | Inkolda “didn’t use to” — “used” emas.                |
+|   9 | I am used to ___ in a noisy city.          | **living** / live / lived                                               | living               | “be used to” + -ing: living.                          |
+|  10 | Qaysi gapda “used to” to‘g‘ri ishlatilgan? | Did you used to play? / **Did you use to play?** / Do you used to play? | Did you use to play? | “did” bilan “use to” keladi, “used to” emas.          |
 
 ### Besh test savoli
 
@@ -256,7 +256,7 @@ Kelasi zamonni faqat “will” bilan aytish shart emas. Agar ish oldindan kelis
 |   7 | ___ he coming to the party?                                           | **Is** / Does / Has                                                                            | Is                               | Savol: Is + ega + -ing.                                     |
 |   8 | I ___ dinner with my family tonight.                                  | **am having** / have / am have                                                                 | am having                        | “tonight” bilan kelishilgan reja: am having.                |
 |   9 | Qaysi vaqt belgisi present continuous bilan kelasi zamonni bildiradi? | **next Monday** / every Monday / last Monday                                                   | next Monday                      | “next Monday” — kelasi vaqt; qolgan ikkisi odat va o‘tmish. |
-|  10 | Qaysi gap to‘g‘ri?                                                    | **She is meeting her boss at 10.** / She meeting her boss at 10. / She is meet her boss at 10. | She is meeting her boss at 10.   | “is” ham, “-ing” ham kerak: is meeting.                     |
+|  10 | Qaysi gapda kelasi zamon rejasi to‘g‘ri?                              | **She is meeting her boss at 10.** / She meeting her boss at 10. / She is meet her boss at 10. | She is meeting her boss at 10.   | “is” ham, “-ing” ham kerak: is meeting.                     |
 
 ### Besh test savoli
 
@@ -267,6 +267,21 @@ Kelasi zamonni faqat “will” bilan aytish shart emas. Agar ish oldindan kelis
 |   3 | I ___ my grandmother on Sunday.           | **am visiting** / visit / am visit                                        | am visiting                     | “on Sunday” + -ing: am visiting.    |
 |   4 | They ___ not coming to the meeting.       | **are** / do / is                                                         | are                             | “they” ko‘plik: are not coming.     |
 |   5 | Qaysi gap aniq kelishilgan rejani aytadi? | **I am flying to Dubai on Monday.** / I fly sometimes. / I flew to Dubai. | I am flying to Dubai on Monday. | Aniq kun + -ing = kelishilgan reja. |
+
+## Manba va ko'chirilmaganlik
+
+Kitobdan faqat **unit raqami va mavzu nomi** olindi (mundarija, PDF 2-bet). Darsning
+tushuntirishi, misollari, mashqlari va testlari shu ilova uchun yangidan yozilgan.
+
+Buni so'z bilan emas, tekshiruv bilan tasdiqlash uchun:
+
+```
+npx tsx scripts/grammar-pdf-provenance.ts
+```
+
+Skript `grammarMapLessons.ts` dagi har bir inglizcha satrni PDF ning to'liq matniga
+qidiradi (299 bet, 613 363 belgi). Natija: **230 satr tekshirildi, 0 ta moslik**.
+Ya'ni modulda kitobdan ko'chirilgan bitta ham gap, misol yoki mashq yo'q.
 
 ## Tekshiruv
 

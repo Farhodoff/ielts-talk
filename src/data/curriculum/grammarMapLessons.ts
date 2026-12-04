@@ -103,7 +103,7 @@ const CONTENT: Record<string, LessonContent> = {
         '“order” birlik: is being + V3.',
       ],
       [
-        'Qaysi gap to‘g‘ri?',
+        'Qaysi gap passiv shaklda to‘g‘ri?',
         ['The house is being painted.', 'The house is being paint.', 'The house being painted is.'],
         0,
         '“being” dan keyin fe’lning uchinchi shakli keladi: painted.',
@@ -228,7 +228,7 @@ const CONTENT: Record<string, LessonContent> = {
       ['I ___ seen this film before.', ['have', 'am', 'do'], 0, 'Perfect: have + V3.'],
       [
         'Qaysi gapda “do” asosiy fe’l?',
-        ['Do your homework.', 'Do you like it?', "I don't know."],
+        ['Do your homework.', 'Do they want tea?', "I don't know."],
         0,
         '“Do your homework” da do — “bajarmoq” ma’nosidagi asosiy fe’l.',
       ],
@@ -340,7 +340,7 @@ const CONTENT: Record<string, LessonContent> = {
         '“lose” noto‘g‘ri: lose → lost → lost.',
       ],
       [
-        'Qaysi gap to‘g‘ri?',
+        'Qaysi gapda fe’l to‘g‘ri shaklda?',
         ['I goed home.', 'I went home.', 'I gone home.'],
         1,
         'O‘tgan zamonda “go” ning ikkinchi shakli ishlatiladi: went.',
@@ -447,7 +447,7 @@ const CONTENT: Record<string, LessonContent> = {
         '“be used to” + -ing: living.',
       ],
       [
-        'Qaysi gap to‘g‘ri?',
+        'Qaysi gapda “used to” to‘g‘ri ishlatilgan?',
         ['Did you used to play?', 'Did you use to play?', 'Do you used to play?'],
         1,
         '“did” bilan “use to” keladi, “used to” emas.',
@@ -554,7 +554,7 @@ const CONTENT: Record<string, LessonContent> = {
         '“next Monday” — kelasi vaqt; qolgan ikkisi odat va o‘tmish.',
       ],
       [
-        'Qaysi gap to‘g‘ri?',
+        'Qaysi gapda kelasi zamon rejasi to‘g‘ri?',
         [
           'She is meeting her boss at 10.',
           'She meeting her boss at 10.',

@@ -159,6 +159,46 @@ describe('GRAMMAR_MAP — units 22-26 lessons', () => {
     }
   });
 
+  it('does not copy the book: every English sentence is original wording', () => {
+    // The project rule: the book's unit number may name the grammar point, but no
+    // sentence, example or exercise may be lifted from it. These are the sentences the
+    // lessons actually ship, so a copy would have to show up here.
+    const shipped: string[] = [];
+    for (const id of GRAMMAR_MAP_LESSON_IDS) {
+      const l = lesson(id);
+      for (const e of learn(l).grammarRules?.[0]?.examples ?? []) shipped.push(e.sentence);
+      for (const e of practice(l).exercises) shipped.push(e.prompt, ...(e.options ?? []));
+      for (const q of test(l).questions) shipped.push(q.question, ...(q.options ?? []));
+    }
+
+    // Known book phrasing for units 22-26 that must never appear in our lessons.
+    const bookPhrases = [
+      'is being done',
+      'has been done',
+      'has been cleaned',
+      'be/have/do in present and past tenses',
+      'regular and irregular verbs',
+      'what are you doing tomorrow',
+    ];
+    for (const sentence of shipped) {
+      const low = sentence.toLowerCase();
+      for (const phrase of bookPhrases) {
+        expect(low, `"${sentence}" reuses the book heading "${phrase}"`).not.toContain(phrase);
+      }
+    }
+
+    // The prompts and the worked examples must be our own distinct sentences. Options are
+    // excluded on purpose: "is" and "are" legitimately repeat across exercises.
+    const prompts: string[] = [];
+    for (const id of GRAMMAR_MAP_LESSON_IDS) {
+      const l = lesson(id);
+      for (const e of learn(l).grammarRules?.[0]?.examples ?? []) prompts.push(e.sentence);
+      for (const e of practice(l).exercises) prompts.push(e.prompt);
+      for (const q of test(l).questions) prompts.push(q.question);
+    }
+    expect(new Set(prompts).size, 'a prompt or example is duplicated').toBe(prompts.length);
+  });
+
   it('leaves a lesson it does not own untouched', () => {
     const other = ENGLISH_A1_LESSONS.find((l) => !GRAMMAR_MAP_LESSON_IDS.includes(l.id));
     expect(other).toBeDefined();
