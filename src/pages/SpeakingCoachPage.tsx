@@ -627,17 +627,6 @@ const SpeakingCoachPage: React.FC = () => {
               onCommitNow={commitSpeechNow}
               onSpeakText={speakText}
             />
-            <BeginnerVocabPanel
-              words={vocabPanel.words}
-              grammarNotes={vocabPanel.grammarNotes}
-              uzbekHelp={vocabPanel.uzbekHelp}
-              suggestedReply={vocabPanel.suggestedReply}
-              speakText={speakText}
-              copyText={(text) => copyToClipboard(text, -1)}
-              onClear={vocabPanel.clear}
-              collapsed={vocabPanel.collapsed}
-              onToggleCollapsed={vocabPanel.toggleCollapsed}
-            />
             <CoachChatArea
               chatHistory={chatHistory}
               isLiveSession={isLiveSession}
@@ -654,6 +643,18 @@ const SpeakingCoachPage: React.FC = () => {
               onAddVocabulary={handleAddVocabToFlashcards}
               activeScenario={activeScenario}
               onSelectHint={handleSendUserText}
+            />
+            {/* The goal puts this panel under the chat, so it sits after CoachChatArea. */}
+            <BeginnerVocabPanel
+              words={vocabPanel.words}
+              grammarNotes={vocabPanel.grammarNotes}
+              uzbekHelp={vocabPanel.uzbekHelp}
+              suggestedReply={vocabPanel.suggestedReply}
+              speakText={speakText}
+              copyText={(text) => copyToClipboard(text, -1)}
+              onClear={vocabPanel.clear}
+              collapsed={vocabPanel.collapsed}
+              onToggleCollapsed={vocabPanel.toggleCollapsed}
             />
           </div>
         )}
