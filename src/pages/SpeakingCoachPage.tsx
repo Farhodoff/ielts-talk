@@ -36,6 +36,8 @@ import { useSpeakingHotkeys } from '../hooks/speaking/useSpeakingHotkeys';
 import { useSpeakingVocabExport } from '../hooks/speaking/useSpeakingVocabExport';
 import { useCoachDialogue } from '../hooks/speaking/useCoachDialogue';
 import { useCoachSession, getCoachInitialGreeting } from '../hooks/speaking/useCoachSession';
+import { useVocabPanel } from '../hooks/speaking/useVocabPanel';
+import { BeginnerVocabPanel } from '../components/speaking/BeginnerVocabPanel';
 
 export { getCoachInitialGreeting };
 
@@ -330,6 +332,27 @@ const SpeakingCoachPage: React.FC = () => {
     userLevel,
   });
 
+  // "Yangi so'zlar" panel: deduplicated, persisted per user + language.
+  const vocabPanel = useVocabPanel({ userId: user?.id, language });
+
+  // Feed the panel from the conversation. `ingestHistory` covers a page refresh, and
+  // the effect below covers the newest assistant message as it arrives.
+  const lastAssistantMessage = React.useMemo(() => {
+    for (let i = chatHistory.length - 1; i >= 0; i -= 1) {
+      if (chatHistory[i]?.role === 'assistant') return chatHistory[i];
+    }
+    return null;
+  }, [chatHistory]);
+
+  const lastIngestedRef = React.useRef<string>('');
+  React.useEffect(() => {
+    if (!lastAssistantMessage) return;
+    const fingerprint = `${lastAssistantMessage.timestamp ?? ''}|${lastAssistantMessage.content ?? ''}`;
+    if (fingerprint === lastIngestedRef.current) return;
+    lastIngestedRef.current = fingerprint;
+    vocabPanel.ingestMessage(lastAssistantMessage);
+  }, [lastAssistantMessage, vocabPanel]);
+
   // Session Manager Hook
   const {
     isLiveSession,
@@ -603,6 +626,17 @@ const SpeakingCoachPage: React.FC = () => {
               onToggleRecording={toggleMic}
               onCommitNow={commitSpeechNow}
               onSpeakText={speakText}
+            />
+            <BeginnerVocabPanel
+              words={vocabPanel.words}
+              grammarNotes={vocabPanel.grammarNotes}
+              uzbekHelp={vocabPanel.uzbekHelp}
+              suggestedReply={vocabPanel.suggestedReply}
+              speakText={speakText}
+              copyText={(text) => copyToClipboard(text, -1)}
+              onClear={vocabPanel.clear}
+              collapsed={vocabPanel.collapsed}
+              onToggleCollapsed={vocabPanel.toggleCollapsed}
             />
             <CoachChatArea
               chatHistory={chatHistory}

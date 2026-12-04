@@ -4,6 +4,11 @@ import { callSelectedAIProvider } from './aiCore';
 import { ErrorVaultService } from '../../services/ErrorVaultService';
 import { LearningSignalService } from '../../services/LearningSignalService';
 import { ConversationScenario } from '../../components/speaking/scenarioTypes';
+import {
+  buildBeginnerScaffold,
+  resolveBeginnerContext,
+  type BeginnerContext,
+} from './beginnerTutor';
 
 export interface SpeechAnalysisResult {
   grammar_corrections: {
@@ -76,6 +81,19 @@ export interface CoachVocabularyItem {
   example?: string;
 }
 
+/**
+ * One grammar point the tutor is teaching inside the conversation. Kept separate from
+ * `correction`: a correction is about a mistake, a grammar note is about the lesson.
+ */
+export interface CoachGrammarNote {
+  /** Short name of the point, e.g. "am / is / are". */
+  name: string;
+  /** Uzbek explanation, one or two sentences. */
+  explanation: string;
+  /** One English example sentence. */
+  example: string;
+}
+
 export interface CoachStructuredResponse {
   language: 'ja' | 'en';
   reply: string;
@@ -83,6 +101,12 @@ export interface CoachStructuredResponse {
   romaji?: string;
   correction?: CoachCorrection | null;
   vocabulary?: CoachVocabularyItem[];
+  /** Uzbek help line for a beginner turn. Never spoken, never part of `reply`. */
+  uzbekHelp?: string;
+  /** A ready English sentence the beginner can copy and say. */
+  suggestedReply?: string;
+  /** At most one grammar point per reply. */
+  grammarNote?: CoachGrammarNote | null;
   rawText?: string;
 }
 
@@ -140,6 +164,10 @@ export const parseCoachResponse = (
       romaji: fallbackLang === 'ja' ? 'Hai, yoku wakarimashita! Tsudukete ohanashi shimashou.' : '',
       correction: { hasError: false },
       vocabulary: [],
+      // Keep the response shape stable: callers can read these without a guard.
+      uzbekHelp: '',
+      suggestedReply: '',
+      grammarNote: null,
       rawText: raw || '',
     };
   }
@@ -314,6 +342,46 @@ export const parseCoachResponse = (
             .filter((v: CoachVocabularyItem) => v.word.trim().length > 0)
         : [];
 
+      // Beginner extras. Everything is optional and everything is sanitized: a model
+      // that omits them, or sends a string where an object belongs, must not break the
+      // chat. Uzbek help and the ready sentence are never part of `reply`.
+      const uzbekHelp =
+        typeof parsed.uzbekHelp === 'string' ? parsed.uzbekHelp.trim().slice(0, 400) : '';
+      const suggestedReply =
+        typeof parsed.suggestedReply === 'string' ? parsed.suggestedReply.trim().slice(0, 400) : '';
+
+      let grammarNote: CoachGrammarNote | null = null;
+      const rawNote = parsed.grammarNote;
+      if (rawNote && typeof rawNote === 'object' && !Array.isArray(rawNote)) {
+        const name = typeof rawNote.name === 'string' ? rawNote.name.trim() : '';
+        const explanation =
+          typeof rawNote.explanation === 'string' ? rawNote.explanation.trim() : '';
+        const example = typeof rawNote.example === 'string' ? rawNote.example.trim() : '';
+        if (name || explanation || example) {
+          grammarNote = {
+            name: name.slice(0, 120),
+            explanation: explanation.slice(0, 500),
+            example: example.slice(0, 300),
+          };
+        }
+      } else if (Array.isArray(rawNote) && rawNote.length > 0) {
+        // Some models wrap the note in an array. Keep the first entry only: the goal is
+        // one grammar point per reply.
+        const first = rawNote[0];
+        if (first && typeof first === 'object') {
+          const name = typeof first.name === 'string' ? first.name.trim() : '';
+          const explanation = typeof first.explanation === 'string' ? first.explanation.trim() : '';
+          const example = typeof first.example === 'string' ? first.example.trim() : '';
+          if (name || explanation || example) {
+            grammarNote = {
+              name: name.slice(0, 120),
+              explanation: explanation.slice(0, 500),
+              example: example.slice(0, 300),
+            };
+          }
+        }
+      }
+
       return {
         language: lang,
         reply,
@@ -321,6 +389,9 @@ export const parseCoachResponse = (
         romaji,
         correction,
         vocabulary,
+        uzbekHelp,
+        suggestedReply,
+        grammarNote,
         rawText: raw,
       };
     }
@@ -438,6 +509,36 @@ export const parseCoachResponse = (
     }
   }
 
+  // Same beginner extras, recovered from a broken JSON string. A half-written object
+  // still yields the Uzbek help and the ready sentence, so the panel keeps working.
+  const grabString = (key: string): string => {
+    const m = raw.match(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'i'));
+    return m ? m[1].replace(/\\\\"/g, '"').replace(/\\\\n/g, '\n').trim() : '';
+  };
+
+  const fallbackUzbekHelp = grabString('uzbekHelp').slice(0, 400);
+  const fallbackSuggestedReply = grabString('suggestedReply').slice(0, 400);
+
+  let fallbackGrammarNote: CoachGrammarNote | null = null;
+  const noteBlock = raw.match(/"grammarNote"\s*:\s*\{([\s\S]*?)\}/);
+  if (noteBlock) {
+    const inner = noteBlock[1];
+    const field = (key: string): string => {
+      const m = inner.match(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'i'));
+      return m ? m[1].replace(/\\\\"/g, '"').trim() : '';
+    };
+    const name = field('name');
+    const explanation = field('explanation');
+    const example = field('example');
+    if (name || explanation || example) {
+      fallbackGrammarNote = {
+        name: name.slice(0, 120),
+        explanation: explanation.slice(0, 500),
+        example: example.slice(0, 300),
+      };
+    }
+  }
+
   return {
     language: lang,
     reply: finalReply,
@@ -445,6 +546,9 @@ export const parseCoachResponse = (
     romaji: extractedRomaji,
     correction: fallbackCorrection,
     vocabulary: fallbackVocab,
+    uzbekHelp: fallbackUzbekHelp,
+    suggestedReply: fallbackSuggestedReply,
+    grammarNote: fallbackGrammarNote,
     rawText: raw,
   };
 };
@@ -498,6 +602,14 @@ export const buildCoachPrompts = (
   scenario?: ConversationScenario | null,
   userLevel: string = 'A1',
   userId?: string | null,
+  beginnerOptions?: {
+    /** Murphy units the learner already controls. */
+    masteredUnits?: number[];
+    /** Correct uses of the current grammar point so far. */
+    correctUses?: number;
+    /** Force the beginner scaffold on, e.g. when the caller already detected a cue. */
+    forceBeginner?: boolean;
+  },
 ): { systemPrompt: string; userPrompt: string } => {
   // Keep last 6 messages to optimize token usage & ensure fast responses
   const recentHistory = history.slice(-6);
@@ -510,6 +622,29 @@ export const buildCoachPrompts = (
   // Beginners never get the roast persona: the harsh drill-master style
   // destroys confidence at A1/A2, so the gentle tutor is the default there.
   const effectivePersona = beginner && persona === 'roast' ? 'gentle' : persona;
+
+  // Free conversation with a beginner gets its own scaffold: one grammar point at a
+  // time in Murphy order, plus an Uzbek help line. A scenario keeps its own behaviour,
+  // and Japanese is never touched by this block.
+  const beginnerContext: BeginnerContext = resolveBeginnerContext({
+    message,
+    level: cefrLevel,
+    isFreeConversation: !scenario,
+    language,
+    masteredUnits: beginnerOptions?.masteredUnits ?? [],
+    correctUses: beginnerOptions?.correctUses ?? 0,
+  });
+  const beginnerScaffold = beginnerOptions?.forceBeginner
+    ? buildBeginnerScaffold(
+        {
+          ...beginnerContext,
+          active: true,
+          reason: beginnerContext.reason,
+          focus: beginnerContext.focus ?? null,
+        },
+        cefrLevel,
+      )
+    : buildBeginnerScaffold(beginnerContext, cefrLevel);
 
   let personaPrompt = '';
 
@@ -651,10 +786,21 @@ You MUST respond with a VALID JSON object matching this schema exactly:
     {
       "word": "Useful word or collocation",
       "reading": "",
-      "meaning": "Meaning or definition",
+      "meaning": "${beginner ? 'O‘zbekcha ma’no (lotin alifbosida)' : 'Meaning or definition'}",
       "example": "Contextual example sentence"
     }
-  ]
+  ],${
+    beginner
+      ? `
+  "uzbekHelp": "Qisqa o‘zbekcha yordam (1 gap). Faqat o‘quvchi o‘zbekcha yozsa yoki tushunmasa to‘ldiriladi, aks holda bo‘sh satr.",
+  "suggestedReply": "O‘quvchi aytib ko‘rishi uchun tayyor inglizcha gap (1 gap). Aks holda bo‘sh satr.",
+  "grammarNote": {
+    "name": "Joriy grammatika mavzusi nomi (inglizcha, qisqa)",
+    "explanation": "O‘zbekcha izoh (1-2 gap)",
+    "example": "Bitta inglizcha misol gap"
+  }`
+      : ''
+  }
 }`;
 
   const levelInstruction =
@@ -673,6 +819,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
       Target Language: ${language === 'ja' ? 'Japanese (日本語)' : 'English'}
       ${levelInstruction}
       ${beginnerInstruction}
+      ${beginnerScaffold}
       ${weakItemsSnippet}
 
       ${jsonContract}
@@ -693,6 +840,11 @@ You MUST respond with a VALID JSON object matching this schema exactly:
              : `Correct ONLY meaningful mistakes (incorrect particles, wrong verb forms, incorrect tenses). Do NOT nitpick minor stylistic variations. If the student made no mistake, set "hasError": false. Keep explanations concise (1 short sentence).`
          }
       7. Vocabulary Engine: Provide 1 to 3 truly useful, contextual words or collocations. For Japanese, prioritize Uzbek explanation.
+         ${
+           beginner
+             ? 'In beginner free conversation give AT MOST 2 vocabulary items and AT MOST 1 grammarNote per reply. A repeated word must not be offered again.'
+             : ''
+         }
       8. Scenario & Topic Adherence: Stay in character and context throughout the dialogue.
     `;
 
@@ -715,6 +867,11 @@ export const converseWithCoachStructured = async (
   userKey?: string,
   scenario?: ConversationScenario | null,
   userLevel: string = 'A1',
+  beginnerOptions?: {
+    masteredUnits?: number[];
+    correctUses?: number;
+    forceBeginner?: boolean;
+  },
 ): Promise<CoachStructuredResponse> => {
   const { systemPrompt, userPrompt } = buildCoachPrompts(
     message,
@@ -724,6 +881,7 @@ export const converseWithCoachStructured = async (
     scenario,
     userLevel,
     userKey,
+    beginnerOptions,
   );
 
   const dsResult = await callSelectedAIProvider(userPrompt, systemPrompt, true);

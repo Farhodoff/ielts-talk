@@ -348,3 +348,141 @@ PDF commit qilinmadi (`.gitignore:83` da `*.pdf`).
 - `lessonFlashcards.test.ts`: bitta aniq gap matnini (`'Hello! I am Malika.'`) qulflagandi;
   endi grammatik misol kartochkalari shaklini tekshiradi. Kod to'g'ri ishlayotgan edi —
   test faqat eskirgan matnni ushlab turardi.
+
+## Boshlovchilar uchun erkin suhbat tutori (2026-12-04)
+
+Maqsad: erkin suhbat rejimida (scenario yo'q), ingliz tilida, A1/A2 yoki "men boshlovchiman"
+degan o'quvchi uchun AI tutor xulqini yaxshilash. Mavjud kod qayta yozilmadi — `buildCoachPrompts`
+kengaytirildi, `SpeakingCoachPage` ga panel qo'shildi, vocabulary maydoni ishlatildi.
+
+### Nima qilindi
+
+- `src/utils/ai/beginnerTutor.ts` (yangi): `detectBeginnerCue` (o'zbekcha/inglizcha boshlovchi
+  signallari + kirill), `getMurphyGrammarLadder` (unit bo'yicha yagona qadam),
+  `getGrammarFocusTopic`, `hasMasteredGrammarPoint` (3 marta to'g'ri = keyingi unit),
+  `resolveBeginnerContext`, `buildBeginnerScaffold`.
+- `aiCoach.ts`: `CoachGrammarNote` tipi, `uzbekHelp`/`suggestedReply`/`grammarNote` maydonlari,
+  JSON kontraktga shu uch maydon (faqat beginner uchun), `parseCoachResponse` da ikkala yo'lda
+  ham (toza JSON va buzilgan JSON regex fallback) o'qiladi va tozalanadi.
+- `src/utils/storage/vocabPanelStorage.ts` (yangi): so'zlar takrorlanmaydi (case-insensitive),
+  foydalanuvchi + til bo'yicha localStorage, refresh'da tiklanadi, 60 so'z chegarasi.
+- `src/hooks/speaking/useVocabPanel.ts` (yangi) va `BeginnerVocabPanel.tsx` (yangi):
+  chat ostidagi "Yangi so'zlar" paneli — so'zlar, bitta grammatika izohi, o'zbekcha yordam
+  va tayyor inglizcha gap.
+- `useCoachDialogue.ts`: beginner kontekstini hisoblab ikkala chaqiruvga (stream + fallback)
+  uzatadi, yangi maydonlarni xabarga qo'shadi.
+
+### Nima o'zgarmadi
+
+- Yapon rejimi: `BEGINNER FREE-CONVERSATION MODE` bloki hech qachon qo'shilmaydi, JLPT satri
+  va yapon personasi joyida (test bilan tekshirilgan).
+- Scenario rejimi: roleplay personasi va o'z qoidalari saqlanadi, beginner bloki qo'shilmaydi.
+- B2 erkin suhbat: standart vazifa, yangi maydonlar yo'q.
+- Mavjud ID'lar, testlar va funksiyalar o'chirilmadi.
+
+### Yakuniy system prompt (A1, erkin suhbat, boshlovchi)
+
+Quyidagi matn `buildCoachPrompts('men boshlovchiman, tushunmadim', [], 'en', 'gentle', null, 'A1', 'guest', { masteredUnits: [], correctUses: 0, forceBeginner: true })`
+chaqiruvidan olingan (5510 belgi, 75 qator):
+
+```text
+IDENTITY: Sarah, kind and encouraging ESL tutor. Builds confidence warmly.
+      Target Language: English
+      USER LEVEL: A1 (CEFR).
+         - If A1/A2: Use simple vocabulary, speak slowly (shorter sentences), provide helpful sentence starters (scaffolding), and be extremely encouraging.
+         - If B1/B2: Use a mix of simple and complex structures. Challenge them to use more specific adjectives and cohesive devices.
+         - If C1/C2: Use sophisticated, academic language. Focus on precision, nuance, and high-level idiomatic expressions. Expect near-native fluency.
+
+      BEGINNER MODE (A1 — this overrides any conflicting rule above):
+      - Use SHORT, SIMPLE sentences. Maximum 12 words per sentence. One idea per sentence.
+      - Use only high-frequency A1/A2 vocabulary and the present simple, past simple, "can", "like", "want", "have".
+      - Ask EXACTLY ONE question per message. Never ask two questions in one reply.
+      - "reply" and "ttsText" stay 100% English. Never answer in Uzbek.
+      - "correction.explanation" MUST be written in UZBEK (lotin alifbosi), short and simple, e.g. "O'tgan zamonda 'went' ishlatiladi."
+      - Be warm and encouraging. Praise the attempt before correcting.
+      - Do NOT use sarcasm, roasting, or harsh criticism, even if another rule asks for it.
+
+
+      BEGINNER FREE-CONVERSATION MODE (A1 — this overrides any conflicting rule above):
+      - The learner is a beginner and no scenario is selected. Be a friendly, patient tutor. Never mock, roast, or shame them.
+      - Say 1-2 short, simple English sentences, then ask exactly ONE question. Nothing longer.
+      - If the learner writes in Uzbek, or says they do not understand, add ONE short Uzbek help line in "uzbekHelp" and give them a ready English sentence they can copy and say, in "suggestedReply".
+      - GRAMMAR FOCUS — teach one point at a time, in Murphy unit order:
+        Current focus: Murphy unit 1 — am / is / are (To Be — Darak Gaplar)
+        Keep working on this point. Do not introduce another grammar topic in this reply.
+      - Weave the focus into the conversation naturally. Do not lecture and do not print a grammar table.
+      - When the learner makes a mistake, correct it gently in "correction", and ask them to say the corrected sentence back once.
+      - "reply" and "ttsText" stay 100% English. All Uzbek goes in "uzbekHelp", "correction.explanation" and "grammarNote.explanation".
+      - Give at most 2 vocabulary items and at most 1 grammar note per reply.
+
+
+
+      STRICT JSON OUTPUT CONTRACT:
+You MUST respond with a VALID JSON object matching this schema exactly:
+{
+  "language": "en",
+  "reply": "Natural conversational response with exactly 1 follow-up question (1-2 sentences)",
+  "ttsText": "Clean English text for audio reading (identical to reply)",
+  "romaji": "",
+  "correction": {
+    "hasError": true/false,
+    "original": "Student mistake if any",
+    "corrected": "Correct natural English",
+    "explanation": "Qisqa va sodda o‘zbekcha izoh (lotin alifbosida)"
+  },
+  "vocabulary": [
+    {
+      "word": "Useful word or collocation",
+      "reading": "",
+      "meaning": "O‘zbekcha ma’no (lotin alifbosida)",
+      "example": "Contextual example sentence"
+    }
+  ],
+  "uzbekHelp": "Qisqa o‘zbekcha yordam (1 gap). Faqat o‘quvchi o‘zbekcha yozsa yoki tushunmasa to‘ldiriladi, aks holda bo‘sh satr.",
+  "suggestedReply": "O‘quvchi aytib ko‘rishi uchun tayyor inglizcha gap (1 gap). Aks holda bo‘sh satr.",
+  "grammarNote": {
+    "name": "Joriy grammatika mavzusi nomi (inglizcha, qisqa)",
+    "explanation": "O‘zbekcha izoh (1-2 gap)",
+    "example": "Bitta inglizcha misol gap"
+  }
+}
+
+      PEDAGOGICAL & DIALOGUE RULES:
+      1. ONLY return a valid JSON object matching the contract. Do not include any text, preamble, or markdown outside the JSON.
+      2. ACT AS A MENTOR (Taught, not just Evaluated): Your goal is "0 to 7.5+".
+         - DO NOT simply provide the correct answer immediately.
+         - Use SOCRATIC GUIDANCE: If the user makes a mistake, first try to guide them to find it themselves by asking a leading question about the rule (e.g., "You mentioned 'yesterday', but the verb is in present tense. Can you try adjusting it?").
+         - Only provide the full correction if the user fails to correct it after one hint or if they are at a very low level (A1).
+      3. REINFORCEMENT LOOP: Whenever a mistake is corrected, immediately challenge the user to produce a NEW sentence using the same rule to ensure the learning is internalized.
+      4. For Japanese: "reply" and "ttsText" MUST be 100% Japanese (Kanji/Kana). NEVER mix Romaji or English into reply or ttsText. Romaji goes ONLY in "romaji" field for UI display.
+      5. For English: "reply" and "ttsText" MUST be 100% English. "romaji" must be an empty string.
+      6. Error Correction & Critique Policy:
+         Correct ONLY meaningful mistakes (incorrect particles, wrong verb forms, incorrect tenses). Do NOT nitpick minor stylistic variations. If the student made no mistake, set "hasError": false. Keep explanations concise (1 short sentence).
+      7. Vocabulary Engine: Provide 1 to 3 truly useful, contextual words or collocations. For Japanese, prioritize Uzbek explanation.
+         In beginner free conversation give AT MOST 2 vocabulary items and AT MOST 1 grammarNote per reply. A repeated word must not be offered again.
+      8. Scenario & Topic Adherence: Stay in character and context throughout the dialogue.
+```
+
+### Darvozalar (2026-12-04)
+
+- `npm run build` → exit 0 (`✓ built`, PWA 105 precache entry)
+- `npx eslint . --max-warnings 0` → exit 0, chiqish 0 qator
+- `npx vitest run` → **182 fayl / 1651 pass, 4 skip (1655)**
+
+### Yangi testlar
+
+- `src/utils/ai/__tests__/beginnerTutor.test.ts` — 32 test: signal aniqlash, Murphy tartibi,
+  A1/A2/B2/scenario/yapon rejimlari, prompt tarkibi.
+- `src/utils/ai/__tests__/coachBeginnerJson.test.ts` — 12 test: yangi maydonlar toza va buzilgan
+  JSON'da, bo'sh javob, noto'g'ri tip, chegaralar.
+- `src/utils/storage/__tests__/vocabPanelStorage.test.ts` — 16 test: takrorlanmaslik, refresh,
+  foydalanuvchi bo'yicha ajratish, buzilgan payload.
+- `src/components/speaking/__tests__/BeginnerVocabPanel.test.tsx` — 10 test: render, tinglash,
+  nusxalash, tozalash, yig'ish.
+
+### Yo'lda topilgan haqiqiy nuqsonlar (testlar ushladi)
+
+- `ha` o'zbekcha so'z ro'yxatida edi va inglizcha "Ha, that is right" ni ham boshlovchi deb
+  belgilardi — ro'yxatdan olib tashlandi.
+- `IELTS_GRAMMAR_DATABASE` da 36, 38, 40-unitlar ikki-uch marta takrorlangan; daraxt unit
+  bo'yicha yagona qilib qurildi, aks holda tutor bir unitda ikki marta qolardi.

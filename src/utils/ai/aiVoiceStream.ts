@@ -129,6 +129,11 @@ export const streamCoachDialogue = async (
   signal?: AbortSignal,
   userLevel: string = 'A1',
   userId?: string | null,
+  beginnerOptions?: {
+    masteredUnits?: number[];
+    correctUses?: number;
+    forceBeginner?: boolean;
+  },
 ): Promise<CoachStructuredResponse> => {
   const { systemPrompt, userPrompt } = buildCoachPrompts(
     message,
@@ -138,6 +143,7 @@ export const streamCoachDialogue = async (
     scenario,
     userLevel,
     userId,
+    beginnerOptions,
   );
 
   const messages = [

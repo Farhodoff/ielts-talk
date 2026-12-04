@@ -49,3 +49,21 @@
       daraja va quiz soni bilan yoz. Yetishmayotgan unit raqamlarini ko'rsat.
       Kitob matnini ko'chirma.
       Tayyor: fayl bor, 76 mavzu ham unda.
+
+## 3-bosqich: boshlovchilar uchun erkin suhbat tutori
+
+- [x] T11. Erkin suhbat (scenario yo'q) + ingliz tili + A1/A2 yoki "men boshlovchiman" /
+      "ingliz tilini bilmayman" / "tushunmadim" bo'lganda beginner tutor rejimi ishlasin.
+      Do'stona, kamsitmaydi, "roast" yo'q; 1-2 qisqa inglizcha gap va bitta savol.
+      O'zbekcha yozsa yoki tushunmasa: qisqa o'zbekcha yordam + tayyor inglizcha gap.
+      Grammatika murphy unit tartibida, bir vaqtda bitta mavzu, 3-4 marta to'g'ri ishlatsa
+      keyingisiga o'tadi. Xato yumshoq tuzatiladi va qaytarib aytish so'raladi.
+      Tayyor: A1 erkin suhbat, B2, scenario va yapon rejimi uchun prompt testlari o'tadi.
+- [x] T12. JSON ga yangi so'z (word, o'zbekcha meaning, example) va grammarNote
+      (nomi, o'zbekcha izoh, misol) qaytsin; reply va ttsText inglizcha qolsin, o'zbekcha
+      izohlar alohida maydonda. Har javobda ko'pi bilan 2 so'z va 1 grammatika izohi.
+      Noto'g'ri yoki bo'sh JSON kelsa chat buzilmasin.
+      Tayyor: JSON chidamliligi testlari o'tadi.
+- [x] T13. Chat ostidagi "Yangi so'zlar" paneli: so'zlar ko'rinsin, takrorlanmasin,
+      sahifa yangilanganda yo'qolmasin.
+      Tayyor: panel va storage testlari o'tadi.

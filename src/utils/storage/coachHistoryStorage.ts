@@ -21,6 +21,9 @@ export interface PersistedCoachMessage {
   ttsText?: string;
   correction?: unknown;
   vocabulary?: unknown;
+  uzbekHelp?: string;
+  suggestedReply?: string;
+  grammarNote?: unknown;
 }
 
 /** Stable storage key: one bucket per user per language. */

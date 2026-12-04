@@ -15,6 +15,7 @@ import { isAcousticEcho } from '../../utils/echoFilter';
 import { ErrorVaultService } from '../../services/ErrorVaultService';
 import { MasteryEngine } from '../../services/MasteryEngine';
 import { toast } from '../use-toast';
+import { resolveBeginnerContext } from '../../utils/ai/beginnerTutor';
 
 interface UseCoachDialogueOptions {
   chatHistory: CoachChatMessage[];
@@ -40,6 +41,10 @@ interface UseCoachDialogueOptions {
   user: { id: string } | null;
   /** Resolved CEFR level of the learner; drives the tutor's difficulty. */
   userLevel?: string;
+  /** Murphy units the learner already controls, in order. */
+  beginnerMasteredUnits?: number[];
+  /** Correct uses of the current grammar point so far. */
+  beginnerCorrectUses?: number;
 }
 
 export const useCoachDialogue = ({
@@ -65,6 +70,8 @@ export const useCoachDialogue = ({
   setError,
   user,
   userLevel = 'A1',
+  beginnerMasteredUnits = [],
+  beginnerCorrectUses = 0,
 }: UseCoachDialogueOptions) => {
   const [isThinking, setIsThinking] = useState(false);
   const [liveErrors, setLiveErrors] = useState<ErrorTag[]>([]);
@@ -149,6 +156,24 @@ export const useCoachDialogue = ({
       let streamedSentences = 0;
       let accumulatedSpeech = '';
 
+      // Free conversation + beginner: the tutor works one Murphy point at a time and
+      // adds an Uzbek help line. A scenario or Japanese session resolves to inactive.
+      const beginnerContext = resolveBeginnerContext({
+        message: cleanText,
+        level: userLevel,
+        isFreeConversation: !activeScenarioRef.current,
+        language: languageRef.current,
+        masteredUnits: beginnerMasteredUnits,
+        correctUses: beginnerCorrectUses,
+      });
+      const beginnerOptions = beginnerContext.active
+        ? {
+            masteredUnits: beginnerMasteredUnits,
+            correctUses: beginnerCorrectUses,
+            forceBeginner: true,
+          }
+        : undefined;
+
       try {
         structured = await streamCoachDialogue(
           cleanText,
@@ -192,6 +217,7 @@ export const useCoachDialogue = ({
           abortController.signal,
           userLevel,
           user?.id,
+          beginnerOptions,
         );
         endStreamPlayback();
       } catch (streamErr: any) {
@@ -211,6 +237,7 @@ export const useCoachDialogue = ({
           user?.id,
           activeScenarioRef.current,
           userLevel,
+          beginnerOptions,
         );
       }
 
@@ -248,7 +275,12 @@ export const useCoachDialogue = ({
         romaji: structured.romaji,
         ttsText: structured.ttsText,
         correction: structured.correction,
+        // The beginner extras ride along on the message so the panel and the storage
+        // layer can read them without another model call.
         vocabulary: structured.vocabulary,
+        uzbekHelp: structured.uzbekHelp,
+        suggestedReply: structured.suggestedReply,
+        grammarNote: structured.grammarNote ?? null,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       const finalHistory = [...updatedHistory, aiMsg];
