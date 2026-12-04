@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ENGLISH_A1_LESSONS } from '../englishA1';
 import { FIRST_FIVE_LESSON_IDS } from '../firstFiveLessons';
+import { GRAMMAR_MAP_LESSON_IDS } from '../grammarMapLessons';
 import { applyFirstFiveSpeaking } from '../firstFiveSpeaking';
 import { CURRICULUM_MANIFEST } from '../curriculumManifest';
 
@@ -34,8 +35,11 @@ describe('First sixty integrated lessons', () => {
       for (const exercise of lesson.steps[1].listenData!.exercises) {
         expect(exercise.options?.[exercise.correctAnswer as number]).toBeTruthy();
       }
-      // N3 raised the first five lessons from 3 exercises to 10; the rest still carry 3.
-      const expectedExercises = FIRST_FIVE_LESSON_IDS.includes(lesson.id) ? 10 : 3;
+      // N3 raised the first five lessons from 3 exercises to 10, and the GRAMMAR_MAP pass
+      // did the same for units 22-26; the rest still carry 3.
+      const raised =
+        FIRST_FIVE_LESSON_IDS.includes(lesson.id) || GRAMMAR_MAP_LESSON_IDS.includes(lesson.id);
+      const expectedExercises = raised ? 10 : 3;
       expect(lesson.steps[2].practiceData!.exercises).toHaveLength(expectedExercises);
       expect(lesson.steps[4].testData!.questions).toHaveLength(5);
       expect(CURRICULUM_MANIFEST.find((meta) => meta.id === lesson.id)?.stepCount).toBe(
