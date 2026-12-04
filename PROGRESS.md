@@ -516,6 +516,10 @@ You MUST respond with a VALID JSON object matching this schema exactly:
   berilmasa kesmaydi: `normalizeCoachLevel` bo'sh qiymatni A1 deb qabul qiladi, va
   B2 o'quvchining so'zlarini jimgina qirqish xatodan yomonroq (test ushladi).
 
+- **Panel chat ustida turgan edi.** Maqsad "chat ostidagi panel" deydi, lekin komponent
+  `CoachChatArea` dan oldin render bo'lardi. Endi u chat maydonidan keyin turadi; brauzerda
+  `compareDocumentPosition` bilan tasdiqlandi (`panelAfterChat: true`).
+
 ### Brauzerda tekshirildi (dev server, port 5199)
 
 `/speaking` ochildi, konsolda **0 xato**. localStorage'ga so'zlar + grammatika izohi + o'zbekcha
