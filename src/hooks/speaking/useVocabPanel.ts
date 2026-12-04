@@ -4,6 +4,13 @@
  * The panel is fed from two places: the structured coach reply (vocabulary + grammar
  * note) and the beginner extras (Uzbek help + ready sentence). This hook keeps one
  * deduplicated list per user and language, persists it, and restores it on reload.
+ *
+ * The storage wiring is deliberately careful. State is seeded from storage in the
+ * `useState` initialiser, and the save effect only writes when the data in state
+ * actually belongs to the current storage key. A naive "load in one effect, save in
+ * another" pair loses the panel: the save effect runs in the same commit as the load,
+ * before the loaded value has reached state, so it writes an empty panel and deletes
+ * the bucket. That is exactly the refresh bug this module has to avoid.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CoachChatMessage, CoachGrammarNote } from '../../components/speaking/speakingTypes';
@@ -19,20 +26,29 @@ interface UseVocabPanelOptions {
   language: 'en' | 'ja';
 }
 
+const storageKeyFor = (userId: string | null | undefined, language: 'en' | 'ja'): string =>
+  `${userId || 'guest'}_${language}`;
+
 export const useVocabPanel = ({ userId, language }: UseVocabPanelOptions) => {
-  const [words, setWords] = useState<VocabPanelEntry[]>([]);
-  const [grammarNotes, setGrammarNotes] = useState<CoachGrammarNote[]>([]);
+  const initialKey = storageKeyFor(userId, language);
+  const initial = VocabPanelStorage.load(userId, language);
+
+  const [words, setWords] = useState<VocabPanelEntry[]>(initial.words);
+  const [grammarNotes, setGrammarNotes] = useState<CoachGrammarNote[]>(initial.grammarNotes);
   const [uzbekHelp, setUzbekHelp] = useState('');
   const [suggestedReply, setSuggestedReply] = useState('');
   const [collapsed, setCollapsed] = useState(false);
 
-  // The storage key changes when the user or language changes; reload from that bucket.
-  const keyRef = useRef(`${userId || 'guest'}_${language}`);
+  // Which storage bucket the data currently in state came from. The save effect refuses
+  // to write when this does not match the active key, so a user or language switch can
+  // never copy one learner's words into another learner's bucket.
+  const loadedKeyRef = useRef(initialKey);
 
   useEffect(() => {
-    const nextKey = `${userId || 'guest'}_${language}`;
-    keyRef.current = nextKey;
+    const nextKey = storageKeyFor(userId, language);
+    if (nextKey === loadedKeyRef.current) return;
     const stored = VocabPanelStorage.load(userId, language);
+    loadedKeyRef.current = nextKey;
     setWords(stored.words);
     setGrammarNotes(stored.grammarNotes);
     setUzbekHelp('');
@@ -41,6 +57,7 @@ export const useVocabPanel = ({ userId, language }: UseVocabPanelOptions) => {
 
   // Persist on every change. Storage is best-effort: a full quota must not break the chat.
   useEffect(() => {
+    if (loadedKeyRef.current !== storageKeyFor(userId, language)) return;
     VocabPanelStorage.save({ words, grammarNotes }, userId, language);
   }, [words, grammarNotes, userId, language]);
 
@@ -94,11 +111,7 @@ export const useVocabPanel = ({ userId, language }: UseVocabPanelOptions) => {
       }
     }
 
-    setWords((prev) => {
-      // Stored panel wins on ordering; history only fills gaps.
-      const merged = mergeVocabEntries(prev, nextWords, new Date().toISOString()).words;
-      return merged;
-    });
+    setWords((prev) => mergeVocabEntries(prev, nextWords, new Date().toISOString()).words);
     setGrammarNotes((prev) => nextNotes.reduce((acc, note) => mergeGrammarNotes(acc, note), prev));
     if (lastHelp) setUzbekHelp(lastHelp);
     if (lastSuggestion) setSuggestedReply(lastSuggestion);

@@ -467,7 +467,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
 
 - `npm run build` → exit 0 (`✓ built`, PWA 105 precache entry)
 - `npx eslint . --max-warnings 0` → exit 0, chiqish 0 qator
-- `npx vitest run` → **182 fayl / 1651 pass, 4 skip (1655)**
+- `npx vitest run` → **183 fayl / 1658 pass, 4 skip (1662)**
 
 ### Yangi testlar
 
@@ -479,10 +479,25 @@ You MUST respond with a VALID JSON object matching this schema exactly:
   foydalanuvchi bo'yicha ajratish, buzilgan payload.
 - `src/components/speaking/__tests__/BeginnerVocabPanel.test.tsx` — 10 test: render, tinglash,
   nusxalash, tozalash, yig'ish.
+- `src/hooks/speaking/__tests__/useVocabPanel.test.tsx` — 7 test: refresh regressiyasi, remount,
+  takrorlanmaslik, foydalanuvchi ajratish, tozalash.
 
-### Yo'lda topilgan haqiqiy nuqsonlar (testlar ushladi)
+### Yo'lda topilgan haqiqiy nuqsonlar
 
 - `ha` o'zbekcha so'z ro'yxatida edi va inglizcha "Ha, that is right" ni ham boshlovchi deb
-  belgilardi — ro'yxatdan olib tashlandi.
+  belgilardi — ro'yxatdan olib tashlandi (test ushladi).
 - `IELTS_GRAMMAR_DATABASE` da 36, 38, 40-unitlar ikki-uch marta takrorlangan; daraxt unit
-  bo'yicha yagona qilib qurildi, aks holda tutor bir unitda ikki marta qolardi.
+  bo'yicha yagona qilib qurildi, aks holda tutor bir unitda ikki marta qolardi (test ushladi).
+- **Panel refresh'da o'chib ketardi.** Hook'da "yuklash" va "saqlash" effektlari bir commitda
+  ishlaydi; saqlash yuklangan qiymat state'ga tushishidan oldin bajarilib, bo'sh panelni yozib,
+  kalitni o'chirardi. Brauzerda haqiqiy refresh bilan topildi (kalit yo'q bo'lgan edi), keyin
+  `useState` boshlang'ich qiymati storage'dan olinadigan va saqlash faqat joriy kalitga tegishli
+  bo'lganda ishlaydigan qilib tuzatildi. `useVocabPanel.test.tsx` dagi "restores a stored panel
+  on mount and leaves it on disk" testi aynan shu regressiyani ushlaydi.
+
+### Brauzerda tekshirildi (dev server, port 5199)
+
+`/speaking` ochildi, konsolda **0 xato**. localStorage'ga so'zlar + grammatika izohi + o'zbekcha
+yordam yozilib, sahifa **reload** qilindi: panel joyida qoldi — "YANGI SO'ZLAR 2", `fine • yaxshi`,
+`tired • charchagan`, "GRAMMATIKA am / is / are", o'zbekcha yordam va "My name is Ali." tayyor gap.
+Skrinshot bilan tasdiqlandi.
