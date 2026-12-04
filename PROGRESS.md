@@ -467,7 +467,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
 
 - `npm run build` → exit 0 (`✓ built`, PWA 105 precache entry)
 - `npx eslint . --max-warnings 0` → exit 0, chiqish 0 qator
-- `npx vitest run` → **183 fayl / 1658 pass, 4 skip (1662)**
+- `npx vitest run` → **183 fayl / 1673 pass, 4 skip (1677)**
 
 ### Yangi testlar
 
@@ -494,6 +494,19 @@ You MUST respond with a VALID JSON object matching this schema exactly:
   `useState` boshlang'ich qiymati storage'dan olinadigan va saqlash faqat joriy kalitga tegishli
   bo'lganda ishlaydigan qilib tuzatildi. `useVocabPanel.test.tsx` dagi "restores a stored panel
   on mount and leaves it on disk" testi aynan shu regressiyani ushlaydi.
+
+- **"3-4 marta to'g'ri ishlatsa keyingisiga" sanalmayotgan edi.** Prompt uni so'z bilan
+  aytardi, lekin kod hech qachon sanamagan: `correctUses` doim 0 bo'lib qolardi va tutor
+  unit 1 da abadiy qolardi. Endi `replayGrammarProgress` suhbatni boshidan qayta o'ynaydi:
+  joriy unit nomi aytilgan va xato tuzatilmagan javob bitta toza ishlatish, uch shunday
+  javob unitni yopadi. Suhbatdan hisoblangani uchun refresh'dan keyin ham yo'qolmaydi.
+  Ketma-ket o'ynash yagona to'g'ri yo'l edi: unit 1 va 2 ikkalasi ham "am / is / are"
+  deb ataladi, shuning uchun har unitni alohida sanash ikkalasini birdan yopardi (test
+  ushladi). Tutor endi `grammarNote.name` ichiga unit raqamini yozadi.
+- **"Ko'pi bilan 2 so'z" faqat promptda edi.** Model 4 ta qaytarsa, 4 tasi panelga
+  tushardi. Endi `parseCoachResponse` A1/A2 uchun ro'yxatni 2 taga kesadi. Daraja
+  berilmasa kesmaydi: `normalizeCoachLevel` bo'sh qiymatni A1 deb qabul qiladi, va
+  B2 o'quvchining so'zlarini jimgina qirqish xatodan yomonroq (test ushladi).
 
 ### Brauzerda tekshirildi (dev server, port 5199)
 

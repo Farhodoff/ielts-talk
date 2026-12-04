@@ -146,7 +146,15 @@ export const cleanJapaneseTTS = (text: string): string => {
 export const parseCoachResponse = (
   raw: string,
   fallbackLang: 'en' | 'ja' = 'ja',
+  /** Learner level, so the beginner caps can be enforced on the parsed payload. */
+  userLevel?: string,
 ): CoachStructuredResponse => {
+  // Only cap when the caller actually states a level. `normalizeCoachLevel` defaults an
+  // empty value to A1, and silently trimming a B2 learner's words to two would be worse
+  // than leaving the payload alone.
+  const hasStatedLevel = Boolean(userLevel && String(userLevel).trim());
+  const beginnerCaps =
+    fallbackLang === 'en' && hasStatedLevel && isBeginnerLevel(normalizeCoachLevel(userLevel));
   if (!raw || typeof raw !== 'string') {
     const jaFallbacks = [
       'はい、よく分かりました！続けてお話ししましょう。',
@@ -340,6 +348,9 @@ export const parseCoachResponse = (
               example: String(v.example || ''),
             }))
             .filter((v: CoachVocabularyItem) => v.word.trim().length > 0)
+            // The prompt asks for at most 2 words in beginner free conversation. The
+            // model does not always obey, so the cap is enforced here as well.
+            .slice(0, beginnerCaps ? 2 : undefined)
         : [];
 
       // Beginner extras. Everything is optional and everything is sanitized: a model
@@ -890,7 +901,7 @@ export const converseWithCoachStructured = async (
       "AI_EMPTY_RESPONSE: AI xizmati bo'sh javob qaytardi. Iltimos qaytadan gapiring.",
     );
   }
-  return parseCoachResponse(dsResult, language);
+  return parseCoachResponse(dsResult, language, userLevel);
 };
 
 export const converseWithCoach = async (

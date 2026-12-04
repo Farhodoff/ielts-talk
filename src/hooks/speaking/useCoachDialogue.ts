@@ -15,7 +15,12 @@ import { isAcousticEcho } from '../../utils/echoFilter';
 import { ErrorVaultService } from '../../services/ErrorVaultService';
 import { MasteryEngine } from '../../services/MasteryEngine';
 import { toast } from '../use-toast';
-import { resolveBeginnerContext } from '../../utils/ai/beginnerTutor';
+import {
+  resolveBeginnerContext,
+  countCorrectUsesForFocus,
+  getMasteredUnitsFromHistory,
+  getGrammarFocusTopic,
+} from '../../utils/ai/beginnerTutor';
 
 interface UseCoachDialogueOptions {
   chatHistory: CoachChatMessage[];
@@ -158,18 +163,35 @@ export const useCoachDialogue = ({
 
       // Free conversation + beginner: the tutor works one Murphy point at a time and
       // adds an Uzbek help line. A scenario or Japanese session resolves to inactive.
+      //
+      // Progress is read from the conversation itself, not from a counter: a reply that
+      // taught the current point without correcting anything is one clean use, and three
+      // of those finish the unit. That survives a refresh because the history does.
+      const historyForProgress = updatedHistory.map((h) => ({
+        role: h.role,
+        content: h.content,
+        grammarNote: h.grammarNote ?? null,
+        correction: h.correction ?? null,
+      }));
+      const masteredFromHistory = getMasteredUnitsFromHistory(historyForProgress);
+      const focusForProgress = getGrammarFocusTopic(masteredFromHistory);
+      const correctUsesFromHistory = countCorrectUsesForFocus(historyForProgress, focusForProgress);
+      const effectiveMasteredUnits =
+        beginnerMasteredUnits.length > 0 ? beginnerMasteredUnits : masteredFromHistory;
+      const effectiveCorrectUses = Math.max(beginnerCorrectUses, correctUsesFromHistory);
+
       const beginnerContext = resolveBeginnerContext({
         message: cleanText,
         level: userLevel,
         isFreeConversation: !activeScenarioRef.current,
         language: languageRef.current,
-        masteredUnits: beginnerMasteredUnits,
-        correctUses: beginnerCorrectUses,
+        masteredUnits: effectiveMasteredUnits,
+        correctUses: effectiveCorrectUses,
       });
       const beginnerOptions = beginnerContext.active
         ? {
-            masteredUnits: beginnerMasteredUnits,
-            correctUses: beginnerCorrectUses,
+            masteredUnits: effectiveMasteredUnits,
+            correctUses: effectiveCorrectUses,
             forceBeginner: true,
           }
         : undefined;

@@ -7,6 +7,9 @@ import {
   getMurphyGrammarLadder,
   hasMasteredGrammarPoint,
   resolveBeginnerContext,
+  countCorrectUsesForFocus,
+  getMasteredUnitsFromHistory,
+  replayGrammarProgress,
   GRAMMAR_MASTERY_STREAK,
 } from '../beginnerTutor';
 
@@ -267,5 +270,88 @@ describe('Japanese mode is untouched', () => {
     const p = prompt('こんにちは', 'N5', 'ja');
     expect(p).not.toContain('uzbekHelp');
     expect(p).not.toContain('suggestedReply');
+  });
+});
+
+describe('grammar progress is read from the conversation', () => {
+  const taught = (name: string, hasError = false) => ({
+    role: 'assistant' as const,
+    content: 'Hello! What is your name?',
+    grammarNote: { name },
+    correction: hasError ? { hasError: true, corrected: 'I am Ali.' } : { hasError: false },
+  });
+
+  it('counts a clean use of the current point', () => {
+    const history = [taught('am / is / are'), taught('am / is / are')];
+    expect(countCorrectUsesForFocus(history, getGrammarFocusTopic([]))).toBe(2);
+  });
+
+  it('does not count a reply that corrected a mistake', () => {
+    const history = [taught('am / is / are'), taught('am / is / are', true)];
+    expect(countCorrectUsesForFocus(history, getGrammarFocusTopic([]))).toBe(1);
+  });
+
+  it('ignores replies about a different point', () => {
+    const history = [taught('present simple'), taught('present simple')];
+    expect(countCorrectUsesForFocus(history, getGrammarFocusTopic([]))).toBe(0);
+  });
+
+  it('ignores user messages', () => {
+    const history = [
+      { role: 'user' as const, content: 'I am Ali.', grammarNote: { name: 'am / is / are' } },
+    ];
+    expect(countCorrectUsesForFocus(history, getGrammarFocusTopic([]))).toBe(0);
+  });
+
+  it('moves to unit 2 after three clean uses of unit 1', () => {
+    const history = [taught('am / is / are'), taught('am / is / are'), taught('am / is / are')];
+    expect(getMasteredUnitsFromHistory(history)).toContain(1);
+    expect(getGrammarFocusTopic(getMasteredUnitsFromHistory(history)).unit).toBe(2);
+  });
+
+  it('stays on unit 1 with only two clean uses', () => {
+    const history = [taught('am / is / are'), taught('am / is / are')];
+    expect(getMasteredUnitsFromHistory(history)).not.toContain(1);
+    expect(getGrammarFocusTopic(getMasteredUnitsFromHistory(history)).unit).toBe(1);
+  });
+
+  it('returns nothing for an empty history', () => {
+    expect(getMasteredUnitsFromHistory([])).toEqual([]);
+    expect(countCorrectUsesForFocus([], getGrammarFocusTopic([]))).toBe(0);
+  });
+});
+
+describe('the unit number disambiguates units that share a name', () => {
+  it('moves from unit 1 to unit 2 when the tutor states the unit', () => {
+    const history = [
+      { role: 'assistant' as const, content: 'a', grammarNote: { name: 'Unit 1: am / is / are' } },
+      { role: 'assistant' as const, content: 'b', grammarNote: { name: 'Unit 1: am / is / are' } },
+      { role: 'assistant' as const, content: 'c', grammarNote: { name: 'Unit 1: am / is / are' } },
+    ];
+    const { masteredUnits, correctUses } = replayGrammarProgress(history);
+    expect(masteredUnits).toEqual([1]);
+    expect(correctUses).toBe(0);
+    expect(getGrammarFocusTopic(masteredUnits).unit).toBe(2);
+  });
+
+  it('does not credit unit 2 while the tutor is still on unit 1', () => {
+    const history = [
+      { role: 'assistant' as const, content: 'a', grammarNote: { name: 'Unit 2: am / is / are' } },
+      { role: 'assistant' as const, content: 'b', grammarNote: { name: 'Unit 2: am / is / are' } },
+      { role: 'assistant' as const, content: 'c', grammarNote: { name: 'Unit 2: am / is / are' } },
+    ];
+    expect(replayGrammarProgress(history).masteredUnits).toEqual([]);
+  });
+
+  it('counts the clean uses of the new unit after a promotion', () => {
+    const history = [
+      { role: 'assistant' as const, content: 'a', grammarNote: { name: 'Unit 1: am / is / are' } },
+      { role: 'assistant' as const, content: 'b', grammarNote: { name: 'Unit 1: am / is / are' } },
+      { role: 'assistant' as const, content: 'c', grammarNote: { name: 'Unit 1: am / is / are' } },
+      { role: 'assistant' as const, content: 'd', grammarNote: { name: 'Unit 2: am / is / are' } },
+    ];
+    const { masteredUnits, correctUses } = replayGrammarProgress(history);
+    expect(masteredUnits).toEqual([1]);
+    expect(correctUses).toBe(1);
   });
 });

@@ -146,6 +146,14 @@ export const getGrammarFocusTopic = (masteredUnits: number[] = []): GrammarFocus
 export const hasMasteredGrammarPoint = (correctUses: number): boolean =>
   Number.isFinite(correctUses) && correctUses >= GRAMMAR_MASTERY_STREAK;
 
+/** The slice of a coach message the grammar replay needs. */
+export interface BeginnerHistoryMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  grammarNote?: { name?: string } | null;
+  correction?: { hasError?: boolean; corrected?: string } | null;
+}
+
 export interface BeginnerContextInput {
   /** Message the learner just sent. */
   message: string;
@@ -212,6 +220,77 @@ export const resolveBeginnerContext = ({
 };
 
 /**
+ * Replays the conversation and works out where the learner is on the Murphy ladder.
+ *
+ * The tutor only ever teaches one point at a time, so the conversation can be replayed
+ * from unit 1: a reply that names the current point and corrected nothing is one clean
+ * use, and `GRAMMAR_MASTERY_STREAK` of those finish the unit and move to the next one.
+ *
+ * Replaying in order is not just tidier than counting each unit separately, it is the
+ * only thing that works: units 1 and 2 are both named "am / is / are", so a per-unit
+ * count marks both at once. Here only one unit is ever current, so the name is enough.
+ */
+export const replayGrammarProgress = (
+  history: BeginnerHistoryMessage[],
+): { masteredUnits: number[]; correctUses: number } => {
+  const ladder = getMurphyGrammarLadder();
+  const masteredUnits: number[] = [];
+  let index = 0;
+  let correctUses = 0;
+
+  for (const message of Array.isArray(history) ? history : []) {
+    if (!message || message.role !== 'assistant') continue;
+    const current = ladder[index];
+    if (!current) break;
+
+    const noteName = String(message.grammarNote?.name ?? '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!noteName) continue;
+
+    // The tutor is told to write the unit number into the note name. A stated number
+    // always wins, because the names alone are ambiguous for units 1 and 2.
+    const statedUnit = /unit\s*(\d+)/.exec(noteName);
+    const currentBase = current.shortName.split('(')[0].trim().toLowerCase();
+    const matchesCurrent = statedUnit
+      ? Number(statedUnit[1]) === current.unit
+      : noteName.split('(')[0].trim() === currentBase;
+    if (!matchesCurrent) continue;
+
+    // A reply that corrected a mistake does not count as a clean use.
+    const hasError =
+      message.correction?.hasError === true ||
+      Boolean(message.correction?.corrected && message.correction.corrected.trim());
+    if (hasError) continue;
+
+    correctUses += 1;
+    if (correctUses >= GRAMMAR_MASTERY_STREAK) {
+      masteredUnits.push(current.unit);
+      index += 1;
+      correctUses = 0;
+    }
+  }
+
+  return { masteredUnits, correctUses };
+};
+
+/** Clean uses of the given point, or 0 when the learner has already moved past it. */
+export const countCorrectUsesForFocus = (
+  history: BeginnerHistoryMessage[],
+  focus: GrammarFocusTopic | null,
+): number => {
+  if (!focus) return 0;
+  const { masteredUnits, correctUses } = replayGrammarProgress(history);
+  const current = getGrammarFocusTopic(masteredUnits);
+  return current.unit === focus.unit ? correctUses : 0;
+};
+
+/** The Murphy units the learner has already finished, derived from the conversation. */
+export const getMasteredUnitsFromHistory = (history: BeginnerHistoryMessage[]): number[] =>
+  replayGrammarProgress(history).masteredUnits;
+
+/**
  * The prompt block for a beginner turn. Pure text, no side effects, so the tests can
  * assert on the exact wording the model receives.
  */
@@ -235,5 +314,6 @@ export const buildBeginnerScaffold = (context: BeginnerContext, level: string): 
       - When the learner makes a mistake, correct it gently in "correction", and ask them to say the corrected sentence back once.
       - "reply" and "ttsText" stay 100% English. All Uzbek goes in "uzbekHelp", "correction.explanation" and "grammarNote.explanation".
       - Give at most 2 vocabulary items and at most 1 grammar note per reply.
+      - Put the unit number into "grammarNote.name", exactly like "Unit ${focus.unit}: ${focus.shortName}". The app reads that number to know when to move on, and units 1 and 2 share the same name.
     `;
 };

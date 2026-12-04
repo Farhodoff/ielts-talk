@@ -166,3 +166,41 @@ describe('parseCoachResponse — Japanese is unaffected', () => {
     expect(parsed.grammarNote).toBeNull();
   });
 });
+
+describe('the two-word cap is enforced, not just requested', () => {
+  const fourWords = JSON.stringify({
+    reply: 'Hello! How are you?',
+    ttsText: 'Hello! How are you?',
+    vocabulary: [
+      { word: 'fine', meaning: 'yaxshi', example: 'I am fine.' },
+      { word: 'tired', meaning: 'charchagan', example: 'I am tired.' },
+      { word: 'happy', meaning: 'xursand', example: 'I am happy.' },
+      { word: 'sad', meaning: 'xafa', example: 'I am sad.' },
+    ],
+    grammarNote: { name: 'am / is / are', explanation: 'I bilan am.', example: 'I am Ali.' },
+  });
+
+  it('keeps only two words for an A1 learner', () => {
+    const parsed = parseCoachResponse(fourWords, 'en', 'A1');
+    expect(parsed.vocabulary ?? []).toHaveLength(2);
+    expect((parsed.vocabulary ?? []).map((v) => v.word)).toEqual(['fine', 'tired']);
+  });
+
+  it('keeps only two words for an A2 learner', () => {
+    expect(parseCoachResponse(fourWords, 'en', 'A2').vocabulary ?? []).toHaveLength(2);
+  });
+
+  it('keeps all four for a B2 learner', () => {
+    expect(parseCoachResponse(fourWords, 'en', 'B2').vocabulary ?? []).toHaveLength(4);
+  });
+
+  it('keeps all four when no level is given', () => {
+    expect(parseCoachResponse(fourWords, 'en').vocabulary ?? []).toHaveLength(4);
+  });
+
+  it('never returns more than one grammar note', () => {
+    const parsed = parseCoachResponse(fourWords, 'en', 'A1');
+    expect(parsed.grammarNote).not.toBeNull();
+    expect(Array.isArray(parsed.grammarNote)).toBe(false);
+  });
+});

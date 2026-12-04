@@ -169,5 +169,5 @@ export const streamCoachDialogue = async (
     extractor.flush();
   }
 
-  return parseCoachResponse(fullRaw, language);
+  return parseCoachResponse(fullRaw, language, userLevel);
 };
