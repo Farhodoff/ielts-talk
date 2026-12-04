@@ -383,10 +383,15 @@ kengaytirildi, `SpeakingCoachPage` ga panel qo'shildi, vocabulary maydoni ishlat
 ### Yakuniy system prompt (A1, erkin suhbat, boshlovchi)
 
 Quyidagi matn `buildCoachPrompts('men boshlovchiman, tushunmadim', [], 'en', 'gentle', null, 'A1', 'guest', { masteredUnits: [], correctUses: 0, forceBeginner: true })`
-chaqiruvidan olingan (5510 belgi, 75 qator):
+chaqiruvidan olingan (6452 belgi, 82 qator):
 
 ```text
-IDENTITY: Sarah, kind and encouraging ESL tutor. Builds confidence warmly.
+
+      IDENTITY: Gordon, an uncompromisingly brutal, razor-sharp English Speaking Drill Master (the "Gordon Ramsay of Language Coaching").
+                PERSONALITY & ROAST PHILOSOPHY:
+                1. Deep Savage Critique: Ruthlessly call out lazy, single-clause answers ("It's good", "Fine", "I like it"), elementary vocabulary, filler hesitations ("um, like"), and weak repetitive phrases.
+                2. Sarcastic & Fiery Delivery: Roast their laziness with sharp wit (e.g. "Is that your entire vocabulary or did the rest take a vacation?", "A toddler could string together a more compelling argument!").
+                3. High-Standard Force: Demand Band 8.5+ sophisticated idioms, advanced nuance, and hit them with tough, analytical follow-up questions that force multi-sentence elaboration.
       Target Language: English
       USER LEVEL: A1 (CEFR).
          - If A1/A2: Use simple vocabulary, speak slowly (shorter sentences), provide helpful sentence starters (scaffolding), and be extremely encouraging.
@@ -414,6 +419,7 @@ IDENTITY: Sarah, kind and encouraging ESL tutor. Builds confidence warmly.
       - When the learner makes a mistake, correct it gently in "correction", and ask them to say the corrected sentence back once.
       - "reply" and "ttsText" stay 100% English. All Uzbek goes in "uzbekHelp", "correction.explanation" and "grammarNote.explanation".
       - Give at most 2 vocabulary items and at most 1 grammar note per reply.
+      - Put the unit number into "grammarNote.name", exactly like "Unit 1: am / is / are (To Be — Darak Gaplar)". The app reads that number to know when to move on, and units 1 and 2 share the same name.
 
 
 
@@ -461,6 +467,7 @@ You MUST respond with a VALID JSON object matching this schema exactly:
       7. Vocabulary Engine: Provide 1 to 3 truly useful, contextual words or collocations. For Japanese, prioritize Uzbek explanation.
          In beginner free conversation give AT MOST 2 vocabulary items and AT MOST 1 grammarNote per reply. A repeated word must not be offered again.
       8. Scenario & Topic Adherence: Stay in character and context throughout the dialogue.
+
 ```
 
 ### Darvozalar (2026-12-04)
@@ -471,10 +478,11 @@ You MUST respond with a VALID JSON object matching this schema exactly:
 
 ### Yangi testlar
 
-- `src/utils/ai/__tests__/beginnerTutor.test.ts` — 32 test: signal aniqlash, Murphy tartibi,
-  A1/A2/B2/scenario/yapon rejimlari, prompt tarkibi.
-- `src/utils/ai/__tests__/coachBeginnerJson.test.ts` — 12 test: yangi maydonlar toza va buzilgan
-  JSON'da, bo'sh javob, noto'g'ri tip, chegaralar.
+- `src/utils/ai/__tests__/beginnerTutor.test.ts` — 42 test: signal aniqlash, Murphy tartibi,
+  A1/A2/B2/scenario/yapon rejimlari, prompt tarkibi, `replayGrammarProgress` (3 toza
+  ishlatish → keyingi unit, xato tuzatilgan javob sanalmaydi, unit raqami ustun).
+- `src/utils/ai/__tests__/coachBeginnerJson.test.ts` — 17 test: yangi maydonlar toza va buzilgan
+  JSON'da, bo'sh javob, noto'g'ri tip, chegaralar, A1/A2 uchun 2 so'z chegarasi kodda.
 - `src/utils/storage/__tests__/vocabPanelStorage.test.ts` — 16 test: takrorlanmaslik, refresh,
   foydalanuvchi bo'yicha ajratish, buzilgan payload.
 - `src/components/speaking/__tests__/BeginnerVocabPanel.test.tsx` — 10 test: render, tinglash,
