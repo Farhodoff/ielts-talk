@@ -910,6 +910,7 @@ export const IeltsTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           }
         } else if (event === 'SIGNED_IN' || event === 'USER_UPDATED') {
           if (session?.user) {
+            lastFetchTimeRef.current = 0;
             fetchData();
           }
         }

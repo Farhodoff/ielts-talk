@@ -1,6 +1,6 @@
 import { ensurePasswordRecoverySession } from '../services/PasswordRecoveryService';
 import { isPasswordRecoveryLocation } from '../utils/passwordRecovery';
-import { Loader2, Lock, Mail, User, Eye, EyeOff, ArrowLeft, Sparkles } from 'lucide-react';
+import { Loader2, Lock, Mail, User, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -11,14 +11,22 @@ import { safeLocalStorage } from '../utils/storage/safeLocalStorage';
 
 const formatAuthError = (err: unknown): string => {
   if (!err) return 'Xatolik yuz berdi';
-  const message = err instanceof Error ? err.message : String(err);
+  const message =
+    err instanceof Error
+      ? err.message
+      : typeof (err as { message?: unknown })?.message === 'string'
+        ? (err as { message: string }).message
+        : String(err);
   const lower = message.toLowerCase();
 
   if (lower.includes('invalid login credentials') || lower.includes('invalid credentials')) {
     return "Email yoki parol noto'g'ri kiritildi. Iltimos, ma'lumotlarni qaytadan tekshirib kiring.";
   }
   if (lower.includes('email not confirmed')) {
-    return "Email manzilingiz hali tasdiqlanmagan. Pochtangizga yuborilgan tasdiqlash xatini oching yoki quyidagi 'Mehmon sifatida davom etish' orqali darhol foydalaning.";
+    return 'Email manzilingiz hali tasdiqlanmagan. Pochtangizga yuborilgan tasdiqlash xatini oching.';
+  }
+  if (lower.includes('provider is not enabled') || lower.includes('unsupported provider')) {
+    return "Google bilan kirish hozircha Supabase'da yoqilmagan.";
   }
   if (lower.includes('user already registered') || lower.includes('already registered')) {
     return "Bu email manzil bilan allaqachon hisob ochilgan. 'Kirish' bo'limi orqali parolingiz bilan kiring.";
@@ -105,6 +113,7 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
   const [fullName, setFullName] = useState('');
   const [agreedToTerms, setAgreedToTerms] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState('');
 
   // Password visibility toggles
@@ -115,22 +124,21 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
 
-  const handleGuestLogin = () => {
-    const guestId = 'guest-' + Math.random().toString(36).substring(2, 9);
-    const guestUser = {
-      id: guestId,
-      email: 'guest@ieltstalk.uz',
-      user_metadata: {
-        full_name: "Mehmon O'quvchi",
-        avatar_url: `https://api.dicebear.com/7.x/avataaars/svg?seed=${guestId}`,
-      },
-      aud: 'authenticated',
-      role: 'authenticated',
-      created_at: new Date().toISOString(),
-    };
-    safeLocalStorage.setJSON('ielts_talk_user_cache', guestUser);
-    safeLocalStorage.setItem('ielts_talk_user_email', guestUser.email);
-    window.location.href = '/ielts';
+  const handleGoogleLogin = async () => {
+    setError('');
+    setGoogleLoading(true);
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/ielts`,
+        },
+      });
+      if (oauthError) throw oauthError;
+    } catch (authError: unknown) {
+      setError(formatAuthError(authError));
+      setGoogleLoading(false);
+    }
   };
 
   const handleAuth = async (e: React.FormEvent) => {
@@ -300,14 +308,6 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
                 className="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-md shadow-primary/25 transition-all hover:bg-primary/90"
               >
                 Kirish sahifasiga qaytish
-              </button>
-              <button
-                type="button"
-                onClick={handleGuestLogin}
-                className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-secondary/80 text-xs font-semibold text-foreground transition-all hover:bg-secondary"
-              >
-                <Sparkles size={15} className="text-[#C9A961]" />
-                <span>Xat kutmasdan mehmon sifatida darhol boshlash</span>
               </button>
             </div>
           </motion.div>
@@ -591,11 +591,33 @@ const AuthPage: React.FC<{ recovery?: boolean }> = ({ recovery = false }) => {
 
                     <button
                       type="button"
-                      onClick={handleGuestLogin}
-                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-secondary/70 text-xs font-bold text-foreground shadow-xs transition-all hover:border-primary/40 hover:bg-secondary active:scale-[0.99] sm:text-sm"
+                      onClick={handleGoogleLogin}
+                      disabled={loading || googleLoading}
+                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-border bg-secondary/70 text-xs font-bold text-foreground shadow-xs transition-all hover:border-primary/40 hover:bg-secondary active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                     >
-                      <Sparkles size={16} className="text-[#C9A961]" />
-                      <span>Mehmon sifatida davom etish (Tezkor kirish)</span>
+                      {googleLoading ? (
+                        <Loader2 size={18} className="animate-spin" />
+                      ) : (
+                        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                          />
+                          <path
+                            fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                          />
+                          <path
+                            fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                          />
+                          <path
+                            fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                          />
+                        </svg>
+                      )}
+                      <span>Google bilan kirish</span>
                     </button>
                   </>
                 )}
