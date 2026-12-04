@@ -22,7 +22,7 @@ async function getAuthToken(): Promise<string> {
       }
     }
   } catch {}
-  return import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_6g0Ei_1Cw46e1mJLKj_1Ug_sOmhlgoI';
+  return import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_rNfgDKC2o74lR92diwxa8A_HL6-kgPR';
 }
 
 // High-speed In-Memory Audio Cache for 0ms TTS playback on repeated or prefetched text

@@ -234,13 +234,13 @@ export default async function handler(req, res) {
   const supabaseUrl = (
     process.env.VITE_SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    'https://qmuimxnknxwarvnkpnlo.supabase.co'
+    'https://ygikpnvgzsukhrcenzyj.supabase.co'
   ).replace(/\/$/, '');
   const anonKey =
     process.env.VITE_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    'sb_publishable_6g0Ei_1Cw46e1mJLKj_1Ug_sOmhlgoI';
+    'sb_publishable_rNfgDKC2o74lR92diwxa8A_HL6-kgPR';
 
   // --- Primary: Supabase Edge AI gateway ------------------------------------
   try {

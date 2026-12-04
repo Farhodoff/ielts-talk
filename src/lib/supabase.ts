@@ -16,8 +16,8 @@ const isValidUrl = (url?: string) => {
   }
 };
 
-export const DEFAULT_SUPABASE_URL = 'https://qmuimxnknxwarvnkpnlo.supabase.co';
-export const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_6g0Ei_1Cw46e1mJLKj_1Ug_sOmhlgoI';
+export const DEFAULT_SUPABASE_URL = 'https://ygikpnvgzsukhrcenzyj.supabase.co';
+export const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_rNfgDKC2o74lR92diwxa8A_HL6-kgPR';
 
 export const isValidAnonKey = (key?: string | null): boolean => {
   if (!key || typeof key !== 'string') return false;

@@ -5,7 +5,7 @@ import { checkRateLimit } from './_rateLimit.js';
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL ||
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  'https://qmuimxnknxwarvnkpnlo.supabase.co';
+  'https://ygikpnvgzsukhrcenzyj.supabase.co';
 const SERVICE_ROLE = process.env.SERVICE_ROLE || process.env.SUPABASE_SERVICE_ROLE_KEY;
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 

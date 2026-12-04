@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 const getSupabaseUrl = () =>
   process.env.VITE_SUPABASE_URL ||
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  'https://qmuimxnknxwarvnkpnlo.supabase.co';
+  'https://ygikpnvgzsukhrcenzyj.supabase.co';
 const getServiceRole = () => process.env.SERVICE_ROLE || process.env.SUPABASE_SERVICE_ROLE_KEY;
 const getBotToken = () => process.env.TELEGRAM_BOT_TOKEN;
 

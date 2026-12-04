@@ -13,7 +13,7 @@ SELECT cron.schedule(
     $$
     select
         net.http_post(
-            url:='https://qmuimxnknxwarvnkpnlo.supabase.co/functions/v1/daily-notifications',
+            url:='https://ygikpnvgzsukhrcenzyj.supabase.co/functions/v1/daily-notifications',
             headers:=jsonb_build_object(
                 'Content-Type', 'application/json',
                 'Authorization', 'Bearer ' || (

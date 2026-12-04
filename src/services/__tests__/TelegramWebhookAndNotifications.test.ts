@@ -85,22 +85,27 @@ vi.mock('@supabase/supabase-js', () => {
                 target_level: '7.5',
                 daily_minutes: 60,
                 current_week: 1,
-                status: 'active'
+                status: 'active',
               },
-              error: null
-            })
+              error: null,
+            }),
           };
         }
 
         if (table === 'weekly_learning_plans') {
-          const tashkentDay = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tashkent', weekday: 'long' }).format(new Date()).toLowerCase();
+          const tashkentDay = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Tashkent',
+            weekday: 'long',
+          })
+            .format(new Date())
+            .toLowerCase();
           return {
             select: vi.fn().mockReturnThis(),
             eq: vi.fn().mockReturnThis(),
             order: vi.fn().mockReturnThis(),
             limit: vi.fn().mockReturnThis(),
             update: vi.fn().mockReturnValue({
-              eq: vi.fn().mockResolvedValue({ error: null })
+              eq: vi.fn().mockResolvedValue({ error: null }),
             }),
             maybeSingle: vi.fn().mockResolvedValue({
               data: {
@@ -115,16 +120,37 @@ vi.mock('@supabase/supabase-js', () => {
                     {
                       day: tashkentDay,
                       tasks: [
-                        { id: 'plan_task_1', title: 'Oxford 3000 A2 Part 1', type: 'vocabulary', estimatedMinutes: 20, completed: false, status: 'pending' },
-                        { id: 'plan_task_2', title: 'Murphy Unit 1 Present Continuous', type: 'grammar', estimatedMinutes: 25, completed: true, status: 'completed' },
-                        { id: 'plan_task_3', title: 'Speaking Coach IELTS Part 1', type: 'speaking', estimatedMinutes: 15, completed: false, status: 'pending' }
-                      ]
-                    }
-                  ]
-                }
+                        {
+                          id: 'plan_task_1',
+                          title: 'Oxford 3000 A2 Part 1',
+                          type: 'vocabulary',
+                          estimatedMinutes: 20,
+                          completed: false,
+                          status: 'pending',
+                        },
+                        {
+                          id: 'plan_task_2',
+                          title: 'Murphy Unit 1 Present Continuous',
+                          type: 'grammar',
+                          estimatedMinutes: 25,
+                          completed: true,
+                          status: 'completed',
+                        },
+                        {
+                          id: 'plan_task_3',
+                          title: 'Speaking Coach IELTS Part 1',
+                          type: 'speaking',
+                          estimatedMinutes: 15,
+                          completed: false,
+                          status: 'pending',
+                        },
+                      ],
+                    },
+                  ],
+                },
               },
-              error: null
-            })
+              error: null,
+            }),
           };
         }
 
@@ -184,7 +210,7 @@ describe('Telegram Webhook & Notifications End-to-End Suite', () => {
     vi.clearAllMocks();
     process.env.TELEGRAM_BOT_TOKEN = '123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ';
     process.env.SERVICE_ROLE = 'mock-service-role-key';
-    process.env.VITE_SUPABASE_URL = 'https://qmuimxnknxwarvnkpnlo.supabase.co';
+    process.env.VITE_SUPABASE_URL = 'https://ygikpnvgzsukhrcenzyj.supabase.co';
     // Mock global fetch for Telegram API
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
@@ -418,7 +444,12 @@ describe('Telegram Webhook & Notifications End-to-End Suite', () => {
           day: 'monday',
           tasks: [
             { id: 't1', title: 'Oxford 3000 A2 Part 1', type: 'vocabulary', estimatedMinutes: 20 },
-            { id: 't2', title: 'Murphy Unit 1 Present Continuous', type: 'grammar', estimatedMinutes: 25 },
+            {
+              id: 't2',
+              title: 'Murphy Unit 1 Present Continuous',
+              type: 'grammar',
+              estimatedMinutes: 25,
+            },
           ],
         },
       ],

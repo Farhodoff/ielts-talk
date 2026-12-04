@@ -23,7 +23,7 @@ describe('Admin Mobile Responsiveness & Supabase Key Resilience Suite', () => {
 
     it('strictly accepts valid Supabase publishable keys', () => {
       expect(isValidAnonKey(DEFAULT_SUPABASE_ANON_KEY)).toBe(true);
-      expect(isValidAnonKey('sb_publishable_6g0Ei_1Cw46e1mJLKj_1Ug_sOmhlgoI')).toBe(true);
+      expect(isValidAnonKey('sb_publishable_rNfgDKC2o74lR92diwxa8A_HL6-kgPR')).toBe(true);
       expect(isValidAnonKey('sb_publishable_test_valid_key_long_enough_12345')).toBe(true);
     });
 
@@ -39,8 +39,8 @@ describe('Admin Mobile Responsiveness & Supabase Key Resilience Suite', () => {
     });
 
     it('ensures DEFAULT_SUPABASE_ANON_KEY is verified and working', () => {
-      expect(DEFAULT_SUPABASE_ANON_KEY).toBe('sb_publishable_6g0Ei_1Cw46e1mJLKj_1Ug_sOmhlgoI');
-      expect(DEFAULT_SUPABASE_URL).toBe('https://qmuimxnknxwarvnkpnlo.supabase.co');
+      expect(DEFAULT_SUPABASE_ANON_KEY).toBe('sb_publishable_rNfgDKC2o74lR92diwxa8A_HL6-kgPR');
+      expect(DEFAULT_SUPABASE_URL).toBe('https://ygikpnvgzsukhrcenzyj.supabase.co');
     });
   });
 
