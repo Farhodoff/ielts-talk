@@ -20,7 +20,7 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import { toast } from '../../hooks/use-toast';
-import { isAdminEmail, isSuperAdmin } from '../../utils/admin';
+import { isAdminEmail, isSuperAdmin, resolveUserRole } from '../../utils/admin';
 
 import { PersonalizedOnboardingModal } from '../onboarding/PersonalizedOnboardingModal';
 import { LearningTrackStorage } from '../../utils/storage/LearningTrackStorage';
@@ -31,8 +31,9 @@ const AccountSection: React.FC = () => {
   const openRatingModal = useRatingModalStore((s) => s.openModal);
 
   const displayEmail = user?.email || '';
-  const isCurrentSuperAdmin = Boolean(displayEmail && isSuperAdmin(displayEmail));
-  const isCurrentAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, (user as any)?.role));
+  const resolvedRole = resolveUserRole(user);
+  const isCurrentSuperAdmin = Boolean(displayEmail && isSuperAdmin(displayEmail, resolvedRole));
+  const isCurrentAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, resolvedRole));
 
   const [isEditingName, setIsEditingName] = useState(false);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);

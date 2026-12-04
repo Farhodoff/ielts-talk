@@ -33,7 +33,7 @@ import { Button } from '../components/ui/Button';
 import { useStudyData } from '../context/IeltsTalkContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useFlashcardImport } from '../hooks/useFlashcardImport';
-import { isAdminEmail, isSuperAdmin } from '../utils/admin';
+import { isAdminEmail, isSuperAdmin, resolveUserRole } from '../utils/admin';
 import { PRESET_DECKS, PresetDeck, PresetSubDeck } from '../data/presetDecks';
 import { PresetDeckService, DeckPart } from '../services/PresetDeckService';
 import { toast } from '../hooks/use-toast';
@@ -54,7 +54,7 @@ const DecksPage: React.FC = () => {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const isSuper = isSuperAdmin(user?.email, user?.role);
+  const isSuper = isSuperAdmin(user?.email, resolveUserRole(user));
 
   const studyQueryParam = searchParams.get('study');
   const [activeStudySubjectId, setActiveStudySubjectId] = useState<string | null>(studyQueryParam);
@@ -90,7 +90,7 @@ const DecksPage: React.FC = () => {
   const [isImportingPreset, setIsImportingPreset] = useState(false);
   const [standaloneAlbums, setStandaloneAlbums] = useState<PresetSubDeck[]>([]);
 
-  const isAdmin = isAdminEmail(user?.email);
+  const isAdmin = isAdminEmail(user?.email, resolveUserRole(user));
 
   const activeSubjects = subjects.filter((s) => !s.isArchived);
   const archivedSubjects = subjects.filter((s) => !!s.isArchived);

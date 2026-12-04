@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import { FreemiumService, FreemiumQuotaStatus } from '../services/FreemiumService';
 import { useStudyData } from '../context/IeltsTalkContext';
-import { isAdminEmail } from '../utils/admin';
+import { isAdminEmail, resolveUserRole } from '../utils/admin';
 
 export const useFreemiumQuota = () => {
   const { user } = useStudyData();
   const displayEmail = user?.email || '';
-  const isUserAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, (user as any)?.role));
+  const isUserAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, resolveUserRole(user)));
   const isProUser = isUserAdmin; // In future: check subscription tier from Supabase
 
   const [status, setStatus] = useState<FreemiumQuotaStatus>(() =>

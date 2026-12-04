@@ -25,7 +25,7 @@ import { useRatingModalStore } from '../stores';
 import { useFocusTimerContext } from '../context/FocusTimerContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useStudyData } from '../context/IeltsTalkContext';
-import { isAdminEmail } from '../utils/admin';
+import { isAdminEmail, resolveUserRole } from '../utils/admin';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { Button } from './ui/Button';
@@ -54,7 +54,7 @@ const Layout: React.FC = () => {
   const { language, setLanguage } = useLanguage();
   const { user, targetLevel } = useStudyData();
   const displayEmail = user?.email || '';
-  const isAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, (user as any)?.role));
+  const isAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, resolveUserRole(user)));
 
   const userName =
     user?.user_metadata?.full_name ||

@@ -3,7 +3,7 @@ import { Bell, GraduationCap, RefreshCw, Smartphone, Download, CheckCircle2 } fr
 import { PushNotificationService } from '../../services/PushNotificationService';
 import { useStudyData } from '../../context/IeltsTalkContext';
 import { toast } from '../../hooks/use-toast';
-import { isSuperAdmin } from '../../utils/admin';
+import { isSuperAdmin, resolveUserRole } from '../../utils/admin';
 import { useLanguage } from '../../context/LanguageContext';
 import { UzbekistanFlag, UKFlag } from '../common/FlagIcons';
 import AIProviderSection from './AIProviderSection';
@@ -28,7 +28,7 @@ const PreferencesSection: React.FC<PreferencesSectionProps> = ({
   const { language, setLanguage } = useLanguage();
   const { user, targetLevel, targetGoal, setPrimaryFocus } = useStudyData();
 
-  const isSuper = isSuperAdmin(user?.email);
+  const isSuper = isSuperAdmin(user?.email, resolveUserRole(user));
   const { isInstalled, isIOS, promptInstall } = usePWAInstall();
   const [showIOSModal, setShowIOSModal] = useState(false);
 

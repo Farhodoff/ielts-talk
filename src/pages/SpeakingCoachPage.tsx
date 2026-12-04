@@ -6,7 +6,7 @@ import { normalizeCoachLevel } from '../utils/ai/aiCoach';
 import { LearningProgressionService } from '../services/LearningProgressionService';
 import { CoachHistoryStorage } from '../utils/storage/coachHistoryStorage';
 import { useStudyData } from '../context/IeltsTalkContext';
-import { isAdminEmail, isSuperAdmin } from '../utils/admin';
+import { isAdminEmail, isSuperAdmin, resolveUserRole } from '../utils/admin';
 import { useSEO } from '../hooks/useSEO';
 import SessionReportModal from '../components/speaking/SessionReportModal';
 import {
@@ -115,8 +115,9 @@ const SpeakingCoachPage: React.FC = () => {
     awardXP,
   } = useStudyData();
 
-  const isAdmin = isAdminEmail(user?.email);
-  const isSuper = isSuperAdmin(user?.email);
+  const resolvedRole = resolveUserRole(user);
+  const isAdmin = isAdminEmail(user?.email, resolvedRole);
+  const isSuper = isSuperAdmin(user?.email, resolvedRole);
   const isPaidUser = true;
 
   // Clean up legacy cards with manba annotation

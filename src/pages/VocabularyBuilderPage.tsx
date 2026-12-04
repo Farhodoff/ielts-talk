@@ -16,7 +16,7 @@ import { speakText } from '../utils/audioTts';
 import { useStudyData } from '../context/IeltsTalkContext';
 import { supabase } from '../lib/supabase';
 import { toDeterministicUUID } from '../utils/uuid';
-import { isSuperAdmin } from '../utils/admin';
+import { isSuperAdmin, resolveUserRole } from '../utils/admin';
 import { useLanguage } from '../context/LanguageContext';
 import { findLanguageSubject, getOrEnsureLanguageSubject } from '../utils/subjectResolver';
 
@@ -38,7 +38,7 @@ export const VocabularyBuilderPage: React.FC = () => {
   const { user, subjects, addFlashcard, addSubject, primaryLanguage } = useStudyData();
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const isSuper = isSuperAdmin(user?.email, user?.role);
+  const isSuper = isSuperAdmin(user?.email, resolveUserRole(user));
 
   const BUILTIN_VOCAB_DB: Record<string, VocabWordDetails> = {
     comprehensive: {

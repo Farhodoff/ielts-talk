@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useStudyData } from '../context/IeltsTalkContext';
-import { isAdminEmail } from '../utils/admin';
+import { isAdminEmail, resolveUserRole } from '../utils/admin';
 
 export interface UserSubscription {
   tier: 'free' | 'pro' | 'premium';
@@ -23,7 +23,7 @@ export const useSubscription = () => {
   const [subscription] = useState<UserSubscription>(OPEN_STUDENT_SUBSCRIPTION);
 
   const displayEmail = user?.email || '';
-  const isUserAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, (user as any)?.role));
+  const isUserAdmin = Boolean(displayEmail && isAdminEmail(displayEmail, resolveUserRole(user)));
 
   const decrementCredit = useCallback(async () => {
     // No-op for 100% open access platform

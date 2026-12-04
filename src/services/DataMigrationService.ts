@@ -416,6 +416,32 @@ export class DataMigrationService {
       }
     }
 
+    // C. Prune migrated/legacy bloated keys from user_metadata so JWT headers stay small
+    const LEGACY_METADATA_KEYS = [
+      'daily_reflections',
+      'vocab_saved',
+      'vocab_history',
+      'lesson_progress',
+      'learning_signals',
+      'jlpt_mastery',
+    ];
+    const prunePayload: Record<string, null> = {};
+    for (const key of LEGACY_METADATA_KEYS) {
+      if (meta[key] !== undefined && meta[key] !== null) {
+        prunePayload[key] = null;
+      }
+    }
+    if (
+      Object.keys(prunePayload).length > 0 &&
+      typeof (supabase as any)?.auth?.updateUser === 'function'
+    ) {
+      try {
+        await (supabase as any).auth.updateUser({ data: prunePayload });
+      } catch (e) {
+        console.warn('[DataMigrationService] metadata prune notice:', e);
+      }
+    }
+
     return result;
   }
 }

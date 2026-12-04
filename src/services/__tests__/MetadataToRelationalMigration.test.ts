@@ -12,6 +12,9 @@ vi.mock('../../lib/supabase', () => {
   return {
     supabase: {
       from: vi.fn(() => chainable),
+      auth: {
+        updateUser: vi.fn().mockResolvedValue({ data: { user: {} }, error: null }),
+      },
     },
   };
 });
@@ -21,7 +24,7 @@ describe('DataMigrationService.migrateUserMetadataToDB', () => {
     vi.clearAllMocks();
   });
 
-  it('migrates daily_reflections and vocab_saved from user_metadata to relational tables', async () => {
+  it('migrates daily_reflections and vocab_saved from user_metadata to relational tables and prunes legacy keys', async () => {
     const mockUser = {
       id: '00000000-0000-4000-8000-000000000001',
       user_metadata: {
@@ -33,6 +36,7 @@ describe('DataMigrationService.migrateUserMetadataToDB', () => {
             strengths: ['Reading'],
           },
         },
+        learning_signals: [{ id: 'sig-1' }],
         vocab_saved: [
           {
             word: 'Perseverance',
@@ -51,6 +55,13 @@ describe('DataMigrationService.migrateUserMetadataToDB', () => {
     expect(result.migratedVocab).toBe(1);
     expect(supabase.from).toHaveBeenCalledWith('user_daily_reflections');
     expect(supabase.from).toHaveBeenCalledWith('user_saved_vocabulary');
+    expect(supabase.auth.updateUser).toHaveBeenCalledWith({
+      data: {
+        daily_reflections: null,
+        vocab_saved: null,
+        learning_signals: null,
+      },
+    });
   });
 
   it('gracefully returns zeros if user has no metadata to migrate', async () => {

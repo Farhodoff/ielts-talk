@@ -441,7 +441,13 @@ export const IeltsTalkProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         safeLocalStorage.setItem('ielts_talk_user_email', currentUser.email);
       }
       setUser((prev) =>
-        prev?.id === currentUser.id && prev?.email === currentUser.email ? prev : currentUser,
+        prev?.id === currentUser.id &&
+        prev?.email === currentUser.email &&
+        (prev as any)?.role === currentUser.role &&
+        prev?.app_metadata?.custom_role === currentUser.app_metadata?.custom_role &&
+        prev?.app_metadata?.role === currentUser.app_metadata?.role
+          ? prev
+          : currentUser,
       );
       if (currentUser && currentUser.user_metadata) {
         const meta = currentUser.user_metadata;

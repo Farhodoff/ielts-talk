@@ -13,7 +13,7 @@ import {
 import { Button } from '../ui/Button';
 import { useStudyData } from '../../context/IeltsTalkContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { isAdminEmail } from '../../utils/admin';
+import { isAdminEmail, resolveUserRole } from '../../utils/admin';
 import { Flashcard } from '../../types';
 import {
   Rating,
@@ -50,7 +50,7 @@ export const FlashcardStudySession: React.FC<FlashcardStudySessionProps> = ({
   } = useStudyData();
   const { language } = useLanguage();
   const isJa = language === 'ja';
-  const isAdmin = isAdminEmail(user?.email);
+  const isAdmin = isAdminEmail(user?.email, resolveUserRole(user));
   const { isTwa, haptics } = useTelegramWebApp();
 
   // Telegram TWA keyboard viewport handler — track keyboard height so

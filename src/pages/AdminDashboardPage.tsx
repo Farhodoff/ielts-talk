@@ -822,18 +822,24 @@ export default function AdminDashboardPage() {
   const [authEmail, setAuthEmail] = useState<string>('');
   const [authRole, setAuthRole] = useState<string | undefined>(undefined);
   const [authVerified, setAuthVerified] = useState(false);
+  const [authVerifyError, setAuthVerifyError] = useState(false);
+  const [verifyAttempt, setVerifyAttempt] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
+    setAuthVerifyError(false);
 
     // One retry: the client may still be hydrating its stored session right
     // after a cold start, and a transient miss must not lock a real admin out.
-    const resolveVerifiedUser = async () => {
+    const resolveVerifiedUser = async (): Promise<{ user: any; failed: boolean }> => {
+      let hadError = false;
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
-          const { data } = await supabase.auth.getUser();
-          if (data?.user?.email) return data.user;
+          const { data, error } = await supabase.auth.getUser();
+          if (data?.user?.email) return { user: data.user, failed: false };
+          if (error) hadError = true;
         } catch (e: any) {
+          hadError = true;
           console.warn('[AdminDashboard] Session verification failed:', e?.message);
         }
         if (attempt === 0) {
@@ -841,14 +847,14 @@ export default function AdminDashboardPage() {
           await new Promise((resolve) => setTimeout(resolve, 250));
         }
       }
-      return null;
+      return { user: null, failed: hadError };
     };
 
     const verifySession = async () => {
       let verifiedEmail = '';
       let verifiedRole: string | undefined;
 
-      const verifiedUser = await resolveVerifiedUser();
+      const { user: verifiedUser, failed } = await resolveVerifiedUser();
       if (verifiedUser?.email) {
         verifiedEmail = verifiedUser.email;
         verifiedRole = resolveUserRole(verifiedUser);
@@ -860,6 +866,7 @@ export default function AdminDashboardPage() {
       adminAuthRef.current = { authorized, email: verifiedEmail, role: verifiedRole };
       setAuthEmail(verifiedEmail);
       setAuthRole(verifiedRole);
+      setAuthVerifyError(failed && !verifiedUser);
       setAuthVerified(true);
 
       if (!authorized) {
@@ -881,7 +888,7 @@ export default function AdminDashboardPage() {
     return () => {
       isMounted = false;
     };
-  }, [user?.id]);
+  }, [user?.id, verifyAttempt]);
 
   const isAuthorized = Boolean(authEmail && isAdminEmail(authEmail, authRole));
 
@@ -1305,14 +1312,32 @@ export default function AdminDashboardPage() {
   if (!isAuthorized)
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
-        <span className="text-5xl">🔒</span>
-        <h2 className="text-xl font-bold text-foreground">Kirish taqiqlangan</h2>
+        <span className="text-5xl">{authVerifyError ? '⚠️' : '🔒'}</span>
+        <h2 className="text-xl font-bold text-foreground">
+          {authVerifyError ? "Sessiyani tasdiqlab bo'lmadi" : 'Kirish taqiqlangan'}
+        </h2>
         <p className="max-w-sm text-xs text-muted-foreground">
-          Bu sahifaga faqat admin foydalanuvchilari kira oladi.
+          {authVerifyError
+            ? "Tarmoq yoki sessiya tokeni bilan muammo yuz berdi. Qayta urinib ko'ring yoki tizimdan chiqib qayta kiring."
+            : 'Bu sahifaga faqat admin foydalanuvchilari kira oladi.'}
         </p>
-        <Button onClick={() => navigate('/')} className="mt-2 gap-2">
-          <Home className="h-4 w-4" /> Bosh sahifaga
-        </Button>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          {authVerifyError && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setLoading(true);
+                setVerifyAttempt((v) => v + 1);
+              }}
+              className="gap-2"
+            >
+              <RefreshCw className="h-4 w-4" /> Qayta tekshirish
+            </Button>
+          )}
+          <Button onClick={() => navigate('/')} className="gap-2">
+            <Home className="h-4 w-4" /> Bosh sahifaga
+          </Button>
+        </div>
       </div>
     );
 
