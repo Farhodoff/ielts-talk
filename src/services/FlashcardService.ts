@@ -56,14 +56,34 @@ const KNOWN_JLPT_FIXES: Record<string, string> = {
     "ちゅうい (chuui)\n\n📌 Ma'nosi: E'tibor berish, Ogohlantirish (Attention / Caution)\n\n💬 Misol: 「車に注意する」 (Mashinaga e'tiborli bo'lmoq)",
 };
 
+/**
+ * True when the text looks like Japanese. OCR repair must only run on Japanese cards:
+ * every rule below is written against Japanese answer sheets, and running them on an
+ * English word eats its first letters.
+ */
+export function hasJapaneseText(text: string): boolean {
+  if (!text) return false;
+  // Hiragana, Katakana (including the halfwidth block), CJK ideographs and the
+  // fullwidth forms used around Japanese answers.
+  return /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff66-\uff9f]/.test(text);
+}
+
+/**
+ * Repairs OCR noise from a Japanese answer sheet.
+ *
+ * These rules assume the input is Japanese. They must never be applied to an English
+ * card. The leading-choice-letter rule used to carry the global flag, so it stripped
+ * the first letter of every line: "Aniq, to'g'ri" became "niq, to'g'ri". The
+ * multiple-choice marker rule turned "accurate (adj.)" into "ccurate ( t) dj.".
+ * Callers must gate on hasJapaneseText before calling this.
+ */
 export function cleanJapaneseOcrText(text: string): string {
   if (!text) return text;
   return text
     .replace(/^\d+\s*/, '') // Remove OCR leading numbers "6 "
     .replace(/\([a-d]/gi, '（　t）') // Replace OCR markers "(a" with clean brackets
     .replace(/([一-龯ぁ-んァ-ヶ])\s+([一-龯ぁ-んァ-ヶ])/g, '$1$2') // Fix OCR spaces inside words
-    .replace(/([一-龯ぁ-んァ-ヶ])\s+([一-龯ぁ-んァ-ヶ])/g, '$1$2')
-    .replace(/^[a-d]\s*/gi, '') // Fix leading choice letters "b"
+    .replace(/^[a-d]\s*/, '') // Fix leading choice letters "b" (first line only)
     .replace(/\)\s*$/g, '')
     .trim();
 }
@@ -98,17 +118,27 @@ export function sanitizeCardContent(card: Flashcard): { card: Flashcard; wasModi
   }
 
   // 2. Fix OCR fill-in-the-blank questions e.g. "6 た くさん 買 い物 したので、 お金 が (aなよくし ました"
-  if (front.includes('買い物') || front.includes('お金') || front.match(/^\d+\s*た/)) {
+  // Only the shopping blank-fill question matches this. `/^\d+\s*た/` on its own caught
+  // any Japanese card whose front begins with a number and "た" ("6 たすけ" is not that
+  // question), and silently replaced the whole card with the shopping sentence.
+  const isShoppingBlankQuestion =
+    front.includes('買い物') ||
+    (front.includes('お金') && front.includes('ました')) ||
+    /^\d+\s*た\s*くさん\s*買\s*い\s*物/.test(front);
+  if (isShoppingBlankQuestion) {
     front = 'たくさん買い物したので、お金が（　　）ました。';
     back =
       "なくなりました (Nakunarimashita)\n\n📌 Ma'nosi: Yo'qolmoq, Tugamoq (To run out of money)\n\n💬 To'liq gap: 「たくさん買い物したので、お金がなくなりました。」\n(Juda ko'p xarid qildim, shuning uchun pulim tugab qoldi.)";
     wasModified = true;
   } else {
-    // Clean OCR noise from front
-    const cleanedFront = cleanJapaneseOcrText(front);
-    if (cleanedFront !== front) {
-      front = cleanedFront;
-      wasModified = true;
+    // Clean OCR noise from front — Japanese cards only. The OCR rules eat the first
+    // letters of an English word, which is how "accurate (adj.)" became "ccurate （　t）dj."
+    if (hasJapaneseText(front)) {
+      const cleanedFront = cleanJapaneseOcrText(front);
+      if (cleanedFront !== front) {
+        front = cleanedFront;
+        wasModified = true;
+      }
     }
 
     // Clean OCR noise from back
@@ -128,7 +158,8 @@ export function sanitizeCardContent(card: Flashcard): { card: Flashcard; wasModi
         back = "JLPT yaponcha lug'at so'zi / iyeroglifi";
       }
       wasModified = true;
-    } else {
+    } else if (hasJapaneseText(back)) {
+      // Same gate on the back: the leading-letter rule turned "Aniq" into "niq".
       const cleanedBack = cleanJapaneseOcrText(back);
       if (cleanedBack !== back) {
         back = cleanedBack;

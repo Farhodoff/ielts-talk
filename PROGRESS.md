@@ -526,3 +526,46 @@ You MUST respond with a VALID JSON object matching this schema exactly:
 yordam yozilib, sahifa **reload** qilindi: panel joyida qoldi — "YANGI SO'ZLAR 2", `fine • yaxshi`,
 `tired • charchagan`, "GRAMMATIKA am / is / are", o'zbekcha yordam va "My name is Ali." tayyor gap.
 Skrinshot bilan tasdiqlandi.
+
+---
+
+## Fleshkarta matni buzilishi (2026-12-05)
+
+**Ildiz sabab:** `src/services/FlashcardService.ts` dagi `cleanJapaneseOcrText`. Bu yaponcha
+OCR shovqinini tozalash uchun yozilgan, lekin `sanitizeCardContent` uni **tilni tekshirmasdan**
+har bir kartaga qo'llar edi. Ikkita qoida ingliz matnini yeb tashlagan:
+
+1. `.replace(/\([a-d]/gi, '（　t）')` — variantlar belgi deb olib, `Accurate (adj.)` ni
+   `Accurate （　t）j.` ga aylantirdi.
+2. `.replace(/^[a-d]\s*/gi, '')` — **`g` flagi** tufayli `^` har bir qatorda ishlaydi, shuning
+   uchun birinchi harf yeb ketildi: `Accurate` → `ccurate`, `Aniq` → `niq`.
+
+Uchinchisi, test yozayotganda topildi: bo'shliq testini to'ldirish sharti
+`front.match(/^\d+\s*た/)` yolg'iz kelgani uchun fronti raqam + "た" bilan boshlanadigan
+**har qanday** yapon kartasi tanlab, butun kartani "買い物" gapiga almashtirardi.
+
+**Yapon tugmasi shu yerda paydo bo'lgan.** `（　t）` belgisi `isJapanese` tekshiradigan
+`\uff00-\uffef` oralig'iga tushadi (`StudyModePage.tsx:424`) va `speakText` da ham
+(`audioTts.ts:39`). Ya'ni buzilgan ingliz karta o'z-o'zidan "yapon" deb topilib, yapon tugmasi
+va yapon ovozini olgan edi. Tekshirildi: `isJapanese('ccurate （　t）j.')` → `true`,
+`isJapanese('Accurate (adj.)')` → `false`.
+
+**Tuzatish:** `hasJapaneseText()` qo'shildi, ikkala chaqiruv ham shu shart bilan qoplandi,
+`g` flagi olindi, bo'shliq sharti toraytirildi. Baza tegilmadi — `sanitizeCardContent` faqat
+o'qish yo'lida ishlaydi, yozuv yo'li toza deck ma'lumotidan oladi. Batafsil: `CARD_AUDIT.md`.
+
+**Dizayn:** old tomonda so'z katta, ostida so'z turi va IPA kichik; orqa tomonda o'zbekcha
+tarjima katta, pastida misol kichik va oddiy rangda. `splitCardFront` / `stripTrailingPhonetic`
+yordamchilari qo'shildi; talaffuz endi `back` ga yopishtirilmaydi, alohida maydonda turadi.
+
+### Testlar
+
+- `src/services/__tests__/FlashcardServiceOcr.test.ts` — 17 test (OCR + JLPT tuzatishlari saqlandi).
+- `src/pages/__tests__/StudyModeCardLayout.test.ts` — 10 test.
+- `src/pages/__tests__/StudyModePageCard.test.tsx` — 8 render testi: ekranda `Accurate` butun,
+  `adj.` va `/ˈæk.jə.rət/` ostida, orqada tarjima butun, misol kichik, `JP (Yapon)` yo'q,
+  ovoz `ja-JP` emas.
+
+### Darvozalar
+
+`npm run build` ✓ · `npx eslint . --max-warnings 0` exit 0 · `npx vitest run` 187 fayl / 1711 pass, 4 skip.

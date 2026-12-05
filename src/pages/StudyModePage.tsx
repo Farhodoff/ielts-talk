@@ -22,9 +22,43 @@ import { useFlashcardSwipe } from '../hooks/useFlashcardSwipe';
 import { loadCurriculumLessonById } from '../data/curriculum/curriculumLessons';
 import { PRESET_DECKS } from '../data/presetDecks';
 
+/**
+ * Split a card front into the word and its part-of-speech tag.
+ *
+ * Deck sources write "ability (n.)" and "Accurate (adj.)". The word is what belongs in
+ * large type and what gets spoken; the tag is what sits under it. Cards without a tag
+ * (most Japanese ones, and "Abandon") come back untouched.
+ */
+export function splitCardFront(front: string | undefined): {
+  word: string;
+  partOfSpeech: string;
+} {
+  const text = (front || '').trim();
+  // Only a known part-of-speech abbreviation counts as a tag. A loose `[a-z]{1,12}`
+  // also matched phrases like "look after (someone)" and turned "someone" into a tag.
+  const match = text.match(
+    /^(.*?)\s*\((n\.|v\.|adj\.|adv\.|prep\.|conj\.|pron\.|art\.|int\.|det\.|num\.|mn?\.)\)$/i,
+  );
+  if (!match) return { word: text, partOfSpeech: '' };
+  const word = match[1].trim();
+  return { word: word || text, partOfSpeech: match[2] };
+}
+
+/**
+ * The back is the translation. Older seeds glued the IPA onto the end of it, so peel
+ * that off and show it under the word on the front instead.
+ */
+export function stripTrailingPhonetic(back: string | undefined): string {
+  const text = (back || '').trim();
+  const stripped = text.replace(/\s*\(\s*\/?[^()]+?\/?\s*\)$/, '').trim();
+  return stripped || text;
+}
+
 type StudyCard = Flashcard & {
   exampleSentence?: string;
   exampleTranslation?: string;
+  /** IPA transcription straight from the deck source, e.g. "/əʈbæn.dən/" */
+  phonetic?: string;
 };
 
 const StudyModePage: React.FC = () => {
@@ -241,7 +275,8 @@ const StudyModePage: React.FC = () => {
             userId: user?.id || 'guest',
             subjectId: matchedPresetDeck.id,
             front: c.front,
-            back: `${c.back}${c.phonetic ? ` (${c.phonetic})` : ''}`,
+            back: c.back,
+            phonetic: c.phonetic,
             exampleSentence: c.example,
             exampleTranslation: c.exampleTranslation,
             interval: 1,
@@ -412,6 +447,13 @@ const StudyModePage: React.FC = () => {
       console.warn('Could not auto-complete today SRS task in plan:', e);
     }
   };
+
+  const frontWord = useMemo(() => splitCardFront(currentCard?.front).word, [currentCard?.front]);
+  const frontPartOfSpeech = useMemo(
+    () => splitCardFront(currentCard?.front).partOfSpeech,
+    [currentCard?.front],
+  );
+  const backText = useMemo(() => stripTrailingPhonetic(currentCard?.back), [currentCard?.back]);
 
   const isJapanese = useMemo(() => {
     if (!currentCard && !currentSubject) return false;
@@ -1060,10 +1102,23 @@ const StudyModePage: React.FC = () => {
                   <Volume2 size={20} className="sm:h-6 sm:w-6" />
                 </button>
               </div>
-              <div className="my-auto text-center">
-                <p className="text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-                  {currentCard?.front}
+              <div className="my-auto space-y-2 text-center">
+                {/* The word itself, big. Part of speech and phonetics sit under it, small. */}
+                <p className="break-words text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
+                  {frontWord}
                 </p>
+                {(frontPartOfSpeech || currentCard?.phonetic) && (
+                  <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium text-muted-foreground sm:text-sm">
+                    {frontPartOfSpeech && (
+                      <span className="rounded-md bg-muted px-1.5 py-0.5">{frontPartOfSpeech}</span>
+                    )}
+                    {currentCard?.phonetic && (
+                      <span lang="en" translate="no">
+                        {currentCard.phonetic}
+                      </span>
+                    )}
+                  </p>
+                )}
               </div>
               <p className="text-center text-[11px] font-medium text-muted-foreground sm:text-xs">
                 👆 Kartani bosing yoki suring — Javobni ko'rish (Space)
@@ -1081,26 +1136,26 @@ const StudyModePage: React.FC = () => {
                 </button>
               </div>
               <div className="custom-scrollbar my-auto max-h-[180px] space-y-2 overflow-y-auto px-2 text-center sm:max-h-[220px] sm:space-y-3">
-                <div className="whitespace-pre-line text-lg font-black leading-relaxed tracking-wide text-primary sm:text-xl md:text-2xl">
-                  <span translate="no">{currentCard?.back}</span>
+                {/* Uzbek meaning, big */}
+                <div className="whitespace-pre-line break-words text-lg font-black leading-snug tracking-wide text-primary sm:text-xl md:text-2xl">
+                  <span translate="no">{backText}</span>
                 </div>
                 {currentCard?.exampleSentence && (
-                  <div className="space-y-1 rounded-xl bg-background/40 p-3 text-sm" translate="no">
-                    <p className="font-semibold" lang="en">
+                  <div
+                    className="space-y-1 border-t border-border/60 pt-2 text-xs sm:pt-3 sm:text-sm"
+                    translate="no"
+                  >
+                    {/* Example: smaller and muted, as asked */}
+                    <p className="font-normal text-muted-foreground" lang="en">
                       {currentCard.exampleSentence}
                     </p>
                     {currentCard.exampleTranslation && (
-                      <p className="text-muted-foreground" lang="uz">
+                      <p className="text-muted-foreground/70" lang="uz">
                         {currentCard.exampleTranslation}
                       </p>
                     )}
                   </div>
                 )}
-                <div className="border-t border-border pt-2 sm:pt-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">
-                    {currentCard?.front}
-                  </p>
-                </div>
               </div>
               <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground sm:text-xs">
                 <span className="font-extrabold text-primary sm:hidden">👈 Qayta | Yaxshi 👉</span>
